@@ -4,7 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đời sống & Kỹ năng - LucianEdu</title>
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.min.css">
+    <style>
+        .lesson-list { list-style: none; padding: 0; margin: 15px 0 0; }
+        .lesson-list li {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            background: #f8fafc;
+        }
+        .lesson-list li a { font-weight: bold; color: #27ae60; text-decoration: none; font-size: 16px; }
+        .lesson-list li a:hover { text-decoration: underline; }
+        .btn-dl { padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; border: none; cursor: pointer; color: #fff; }
+        .btn-dl-free { background: #1d7a4a; }
+        .btn-dl-free:hover { background: #155d38; }
+        .btn-dl-paid { background: #d35400; }
+        .btn-dl-paid:hover { background: #a04000; }
+    </style>
 </head>
 <body>
     <header class="hero" style="background: linear-gradient(135deg, #4a235a 0%, #8e44ad 100%);">
@@ -18,17 +40,23 @@
         <div class="card" style="border-top-color: #8e44ad;">
             <h2>Góc kỹ năng sống</h2>
             <p>Tổng hợp các bài học thực tế, kỹ năng mềm và ứng dụng khoa học vào đời sống.</p>
-            <ul>
-                <!-- Đường dẫn trỏ trực tiếp vào các file html bên trong thư mục doi-song -->
-                <li><a href="mieng-xe-dan.html" style="font-weight: bold; color: #27ae60;">Mô phỏng Miếng xé dán Velcro</a></li>
-                <li><a href="su-ra-doi-may-bay.html" style="font-weight: bold; color: #27ae60;">Mô phỏng Lịch sử ra đời máy bay</a></li>
-           </ul>
+            <ul class="lesson-list">
+                <li>
+                    <a href="mieng-xe-dan.html">▶ Mô phỏng Miếng xé dán Velcro</a>
+                    <button type="button" class="btn-dl btn-dl-free" onclick="LucianDownload.free('mieng-xe-dan.html', 'LucianEdu-MiengXeDanVelcro.html')">⬇ Tải Miễn phí</button>
+                </li>
+                <li>
+                    <a href="su-ra-doi-may-bay.html">▶ Mô phỏng Lịch sử ra đời máy bay</a>
+                    <button type="button" class="btn-dl btn-dl-paid" onclick="LucianDownload.paid('Mô phỏng Lịch sử ra đời máy bay', '50.000đ', 'DS-MAYBAY')">🔒 Tải Offline</button>
+                </li>
+            </ul>
         </div>
-            <a href="../index.html" class="btn secondary" style="margin-top: 15px; display: inline-block;">⬅ Quay về trang chủ</a>
-        </div>
+        <a href="../index.html" class="btn secondary" style="margin-top: 15px; display: inline-block;">⬅ Quay về trang chủ</a>
     </main>
     <footer>
         <p>&copy; 2026 <strong>LucianEdu</strong>. Phát triển bởi Lucian.</p>
     </footer>
+    <script src="../download-system.min.js"></script>
+    <script src="../anti-copy.min.js"></script>
 </body>
 </html>
