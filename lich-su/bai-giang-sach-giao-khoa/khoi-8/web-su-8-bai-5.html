@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Lịch sử 8 – Bài 5: Cuộc xung đột Nam – Bắc triều và Trịnh – Nguyễn | LucianEdu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+  :root {
+    --bg: #FBF7F0;
+    --panel: #FFFFFF;
+    --panel-soft: #F7F1E5;
+    --ink: #1E293B;
+    --muted: #475569;
+    --ui: #7C2D12;
+    --accent: #B45309;
+    --orange: #F97316;
+    --red: #B91C1C;
+    --blue: #1D4ED8;
+    --teal: #0F766E;
+    --border: #E2D6C3;
+    --shadow: 0 8px 24px rgba(30, 41, 59, 0.12);
+    --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-serif: 'Lora', 'Times New Roman', 'Noto Serif', serif;
+    --font-mono: 'JetBrains Mono', 'Consolas', 'Liberation Mono', monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    font-size: clamp(14px, calc(.35vw + .6vh + 8px), 28px);
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-tap-highlight-color: transparent;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  button, input {
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    border-radius: .65rem;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--ink);
+    padding: .35rem .75rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    transition: background .15s, border-color .15s, transform .1s;
+    user-select: none;
+  }
+
+  button:active { transform: scale(.97); }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 2px;
+  }
+
+  button.primary {
+    background: var(--ui);
+    color: #FFF;
+    border-color: var(--ui);
+  }
+
+  button.active-btn {
+    background: #FEF3C7;
+    border-color: var(--accent);
+    color: var(--ui);
+  }
+
+  #app {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 75% 25%;
+    grid-template-rows: 100%;
+    position: relative;
+  }
+
+  #app[data-mode="model"] {
+    grid-template-columns: 100%;
+    grid-template-rows: 100%;
+  }
+  #app[data-mode="model"] #side { display: none; }
+
+  #app[data-mode="tabs"] {
+    grid-template-columns: 100%;
+    grid-template-rows: 100%;
+  }
+  #app[data-mode="tabs"] #model { display: none; }
+
+  #model {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    background: linear-gradient(180deg, #FBF7F0 0%, #F2EADB 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #topBar {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .45rem .75rem;
+    background: rgba(251, 247, 240, 0.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(6px);
+    flex-shrink: 0;
+  }
+
+  #lessonLine {
+    font-size: .86rem;
+    font-weight: 700;
+    color: var(--ui);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  #toolbar {
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  #toolbar button {
+    min-height: 2.35rem;
+    min-width: 2.35rem;
+    padding: .22rem .55rem;
+    font-size: .76rem;
+    white-space: nowrap;
+  }
+
+  #modelBody {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+  }
+
+  #stageWrap {
+    position: absolute;
+    top: .4rem;
+    right: .5rem;
+    bottom: 2.2rem;
+    left: .5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    overflow: hidden;
+  }
+
+  svg#stage {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: .75rem;
+    border: 1px solid #C8B89E;
+    background: #DCF0FC;
+    box-shadow: var(--shadow);
+  }
+
+  #coordReadout {
+    position: absolute;
+    left: .75rem;
+    bottom: .55rem;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #C8B89E;
+    border-radius: 999px;
+    padding: .18rem .72rem;
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: .72rem;
+    font-weight: 600;
+    color: #0F172A;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    pointer-events: none;
+    z-index: 14;
+    white-space: nowrap;
+  }
+
+  #hud {
+    position: absolute;
+    left: .65rem;
+    bottom: 2.25rem;
+    width: 19.6rem;
+    max-width: calc(100% - 1.3rem);
+    max-height: calc(100% - 3rem);
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--border);
+    border-radius: .85rem;
+    padding: .65rem .75rem;
+    box-shadow: var(--shadow);
+    z-index: 15;
+    backdrop-filter: blur(8px);
+    font-family: var(--font-sans);
+  }
+
+  .hud-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .4rem;
+    margin-bottom: .28rem;
+  }
+
+  .hud-year {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: .86rem;
+    font-weight: 800;
+    color: #FFF;
+    background: var(--ui);
+    padding: .16rem .55rem;
+    border-radius: .45rem;
+    white-space: nowrap;
+  }
+
+  .hud-step-badge {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: .74rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: #FEF3C7;
+    padding: .14rem .5rem;
+    border-radius: .4rem;
+    white-space: nowrap;
+  }
+
+  .hud-title {
+    font-family: var(--font-sans);
+    font-size: .92rem;
+    font-weight: 800;
+    color: var(--ui);
+    margin: .15rem 0 .25rem;
+    line-height: 1.32;
+  }
+
+  .hud-desc {
+    font-family: var(--font-sans);
+    font-size: .77rem;
+    color: var(--muted);
+    margin: 0 0 .45rem;
+    line-height: 1.48;
+  }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin-bottom: .4rem;
+  }
+
+  #timeSlider {
+    flex: 1 1 auto;
+    height: 2.2rem;
+    accent-color: var(--ui);
+    cursor: pointer;
+    margin: 0;
+  }
+
+  .hud-controls {
+    display: grid;
+    grid-template-columns: 1fr 1.45fr 1fr;
+    gap: .35rem;
+    margin-bottom: .45rem;
+  }
+
+  .hud-controls button {
+    min-height: 2.75rem;
+    padding: .25rem .35rem;
+    font-size: .75rem;
+    white-space: nowrap;
+  }
+
+  .step-pills {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: .28rem;
+  }
+
+  .step-pill {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    min-height: 2.1rem;
+    min-width: 0;
+    padding: .18rem .25rem;
+    font-size: .7rem;
+    border-radius: .45rem;
+    white-space: nowrap;
+  }
+
+  .step-pill.last-wide {
+    grid-column: span 2;
+  }
+
+  .step-pill.current {
+    background: var(--ui);
+    color: #FFF;
+    border-color: var(--ui);
+  }
+
+  #hotspotCard {
+    position: absolute;
+    top: .7rem;
+    right: .85rem;
+    width: 17.5rem;
+    max-width: calc(100% - 1.7rem);
+    background: rgba(255, 255, 255, 0.97);
+    border: 2px solid var(--accent);
+    border-radius: .8rem;
+    padding: .65rem .75rem;
+    box-shadow: var(--shadow);
+    z-index: 18;
+    display: none;
+  }
+  #hotspotCard.open { display: block; }
+  .hc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: .4rem;
+    margin-bottom: .25rem;
+  }
+  .hc-title {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: .9rem;
+    color: var(--ui);
+    line-height: 1.25;
+  }
+  .hc-coord {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: .72rem;
+    font-weight: 600;
+    color: #0369A1;
+    margin-top: .12rem;
+  }
+  .hc-close {
+    min-height: 2rem;
+    min-width: 2rem;
+    padding: .1rem .45rem;
+    font-size: .8rem;
+  }
+  .hc-body {
+    font-size: .78rem;
+    color: var(--ink);
+    line-height: 1.48;
+  }
+
+  #zoomControls {
+    position: absolute;
+    right: .85rem;
+    bottom: 2.35rem;
+    display: flex;
+    gap: .3rem;
+    z-index: 14;
+  }
+  #zoomControls button {
+    min-height: 2.4rem;
+    min-width: 2.4rem;
+    padding: .2rem .5rem;
+    font-size: .9rem;
+    background: rgba(255,255,255,0.92);
+  }
+
+  .brand-pill {
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(226, 214, 195, 0.9);
+    border-radius: 999px;
+    padding: .14rem .75rem;
+    font-size: .72rem;
+    color: #334155;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    white-space: nowrap;
+  }
+  .brand-pill b {
+    color: var(--orange);
+    font-weight: 800;
+  }
+
+  #brand {
+    position: absolute;
+    left: 50%;
+    bottom: .35rem;
+    transform: translateX(-50%);
+    z-index: 25;
+  }
+
+  #brand2 {
+    display: none;
+    text-align: center;
+    padding: .3rem .5rem;
+    flex-shrink: 0;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+  }
+  #app[data-mode="tabs"] #brand2 { display: block; }
+
+  #side {
+    min-width: 0;
+    min-height: 0;
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #sideHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .4rem;
+    padding: .4rem .6rem;
+    background: var(--panel-soft);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  #tabs {
+    display: flex;
+    gap: .3rem;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  #tabs button[role="tab"] {
+    flex: 1 1 0;
+    min-height: 2.55rem;
+    padding: .25rem .4rem;
+    font-size: .8rem;
+    border-radius: .55rem;
+    background: rgba(255,255,255,0.7);
+    white-space: nowrap;
+  }
+
+  #tabs button[role="tab"][aria-selected="true"] {
+    background: var(--ui);
+    color: #FFF;
+    border-color: var(--ui);
+  }
+
+  #btnZoomTabs {
+    min-height: 2.55rem;
+    padding: .25rem .55rem;
+    font-size: .78rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .tabpane {
+    display: none;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    padding: .75rem .85rem 1.2rem;
+    cursor: grab;
+  }
+  .tabpane.dragging { cursor: grabbing; }
+  .tabpane.active { display: block; }
+
+  .tabpane-inner { width: 100%; }
+
+  #app[data-mode="tabs"] .tabpane-inner {
+    max-width: 60rem;
+    margin: 0 auto;
+    font-size: 1.2rem;
+  }
+
+  .sec-h {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ui);
+    margin: .9rem 0 .4rem;
+    padding-bottom: .25rem;
+    border-bottom: 2px solid #FDE68A;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+  .sec-h:first-child { margin-top: .1rem; }
+
+  .num-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    border-radius: 50%;
+    background: #0284C7;
+    color: #FFF;
+    font-family: var(--font-sans);
+    font-size: .82rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .sub-h {
+    font-size: .92rem;
+    font-weight: 700;
+    color: #0369A1;
+    margin: .6rem 0 .25rem;
+  }
+
+  .sgk-p {
+    font-size: .86rem;
+    margin: .3rem 0 .5rem;
+    text-align: justify;
+  }
+
+  .sgk-list {
+    margin: .25rem 0 .5rem 1.15rem;
+    padding: 0;
+    font-size: .85rem;
+  }
+  .sgk-list li { margin-bottom: .3rem; }
+
+  .quote-box {
+    background: #F5E6D3;
+    border-left: 4px solid var(--accent);
+    border-radius: .5rem;
+    padding: .55rem .7rem;
+    margin: .5rem 0;
+    font-size: .82rem;
+  }
+  .quote-box cite {
+    display: block;
+    font-style: normal;
+    color: var(--muted);
+    font-size: .76rem;
+    margin-top: .2rem;
+  }
+
+  .lit-box {
+    background: #FEF2F2;
+    border-left: 4px solid var(--red);
+    border-radius: .5rem;
+    padding: .55rem .7rem;
+    margin: .5rem 0;
+    font-size: .82rem;
+  }
+  .lit-box .box-tag {
+    display: inline-block;
+    background: var(--red);
+    color: #FFF;
+    font-weight: 700;
+    font-size: .72rem;
+    padding: .1rem .45rem;
+    border-radius: .3rem;
+    margin-bottom: .3rem;
+  }
+  .poem {
+    font-family: var(--font-serif);
+    font-style: italic;
+    margin: .2rem 0 0;
+    line-height: 1.55;
+  }
+
+  .know-box {
+    background: #EFF6FF;
+    border-left: 4px solid #0284C7;
+    border-radius: .5rem;
+    padding: .55rem .7rem;
+    margin: .5rem 0;
+    font-size: .82rem;
+  }
+  .know-box .box-tag {
+    display: inline-block;
+    background: #0284C7;
+    color: #FFF;
+    font-weight: 700;
+    font-size: .72rem;
+    padding: .1rem .45rem;
+    border-radius: .3rem;
+    margin-bottom: .25rem;
+  }
+
+  .source-note {
+    margin-top: .85rem;
+    padding-top: .5rem;
+    border-top: 1px dashed var(--border);
+    font-size: .76rem;
+    color: var(--muted);
+  }
+
+  .cmp-wrap {
+    overflow-x: auto;
+    margin: .45rem 0 .7rem;
+  }
+  table.cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .8rem;
+    background: #FFF;
+  }
+  .cmp-table th, .cmp-table td {
+    border: 1px solid #CBD5E1;
+    padding: .42rem .48rem;
+    vertical-align: top;
+    text-align: left;
+  }
+  .cmp-table th {
+    background: #0284C7;
+    color: #FFF;
+    font-weight: 700;
+  }
+  .cmp-table td:first-child {
+    font-weight: 700;
+    background: #F1F5F9;
+    width: 22%;
+  }
+  .ans-hidden .ans-cell {
+    color: transparent;
+    text-shadow: 0 0 8px rgba(30,41,59,0.45);
+    user-select: none;
+  }
+  .ans-hidden .ans-cell::before {
+    content: "? (Bấm Hiện đáp án)";
+    color: var(--accent);
+    text-shadow: none;
+    font-weight: 700;
+    display: block;
+    font-size: .74rem;
+  }
+
+  .flash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: .5rem;
+    margin: .5rem 0;
+  }
+  .flashcard {
+    border: 1.5px solid var(--border);
+    border-radius: .65rem;
+    padding: .6rem .7rem;
+    background: var(--panel-soft);
+    text-align: left;
+    min-height: 5.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+  }
+  .flashcard.flipped {
+    background: #FFFBEB;
+    border-color: var(--accent);
+  }
+  .fc-front {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: .95rem;
+    color: var(--ui);
+  }
+  .fc-hint {
+    font-size: .72rem;
+    color: var(--muted);
+    margin-top: .2rem;
+  }
+  .fc-back {
+    display: none;
+    font-size: .8rem;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  .flashcard.flipped .fc-front,
+  .flashcard.flipped .fc-hint { display: none; }
+  .flashcard.flipped .fc-back { display: block; }
+
+  .quiz-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    background: var(--panel-soft);
+    padding: .5rem .7rem;
+    border-radius: .65rem;
+    margin-bottom: .65rem;
+    font-size: .85rem;
+    font-weight: 700;
+  }
+  .q-card {
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    padding: .65rem .75rem;
+    margin-bottom: .75rem;
+    background: #FFF;
+  }
+  .q-stem {
+    font-weight: 700;
+    font-size: .86rem;
+    margin-bottom: .45rem;
+  }
+  .q-opts {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+  }
+  .q-opt {
+    justify-content: flex-start;
+    text-align: left;
+    font-weight: 500;
+    font-size: .82rem;
+    padding: .45rem .65rem;
+    min-height: 2.75rem;
+    white-space: normal;
+  }
+  .q-opt.correct {
+    background: #DCFCE7;
+    border-color: #16A34A;
+    color: #14532D;
+    font-weight: 700;
+  }
+  .q-opt.wrong {
+    background: #FEE2E2;
+    border-color: #DC2626;
+    color: #7F1D1D;
+  }
+  .q-exp {
+    margin-top: .45rem;
+    padding: .45rem .6rem;
+    border-radius: .5rem;
+    background: #F8FAFC;
+    border-left: 3px solid #0284C7;
+    font-size: .78rem;
+    color: var(--ink);
+    display: none;
+  }
+  .q-exp.show { display: block; }
+
+  .dock-btn {
+    position: fixed;
+    top: .45rem;
+    z-index: 50;
+    display: none;
+    background: var(--ui);
+    color: #FFF;
+    border-color: var(--ui);
+    box-shadow: var(--shadow);
+    padding: .35rem .8rem;
+    font-size: .82rem;
+    white-space: nowrap;
+  }
+  #dockSide { right: .6rem; }
+  #dockModel { left: .6rem; }
+  #app[data-mode="model"] ~ #dockSide { display: inline-flex; }
+  #app[data-mode="tabs"] ~ #dockModel { display: inline-flex; }
+
+  .map-lbl {
+    font-family: var(--font-sans);
+    fill: #1E293B;
+    font-weight: 700;
+    paint-order: stroke;
+    stroke: rgba(255, 255, 255, 0.92);
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .sea-lbl {
+    font-family: var(--font-sans);
+    fill: #0369A1;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: .06em;
+    paint-order: stroke;
+    stroke: rgba(224, 242, 254, 0.85);
+    stroke-width: 3px;
+    pointer-events: none;
+  }
+  .river-lbl {
+    font-family: var(--font-sans);
+    fill: #0284C7;
+    font-size: 10.5px;
+    font-weight: 700;
+    font-style: italic;
+    paint-order: stroke;
+    stroke: rgba(255,255,255,0.9);
+    stroke-width: 2.8px;
+    pointer-events: none;
+  }
+  .grat-lbl {
+    font-family: var(--font-sans);
+    fill: #475569;
+    font-size: 10px;
+    font-weight: 600;
+    paint-order: stroke;
+    stroke: rgba(255,255,255,0.85);
+    stroke-width: 2.5px;
+    pointer-events: none;
+  }
+  .hotspot { cursor: pointer; }
+  .hotspot:focus-visible circle.hs-ring {
+    stroke: var(--orange);
+    stroke-width: 4;
+  }
+
+  @media (max-aspect-ratio: 1/1), (max-width: 820px) {
+    #app[data-mode="split"] {
+      grid-template-columns: 100%;
+      grid-template-rows: 55% 45%;
+    }
+    #side {
+      border-left: none;
+      border-top: 1px solid var(--border);
+    }
+    #modelBody {
+      display: flex;
+      flex-direction: column;
+    }
+    #stageWrap {
+      position: relative;
+      inset: auto;
+      left: 0 !important;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      padding: .25rem .4rem;
+    }
+    #coordReadout {
+      left: .6rem;
+      bottom: .45rem;
+      font-size: .64rem;
+      padding: .12rem .55rem;
+    }
+    #hud {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      width: 100%;
+      max-width: 100%;
+      max-height: 40%;
+      border-radius: .75rem .75rem 0 0;
+      padding: .4rem .6rem;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+    }
+    .hud-desc, .step-pills { display: none; }
+    .hud-title { font-size: .82rem; margin: .1rem 0; }
+    .slider-row { margin-bottom: .25rem; }
+    #timeSlider { height: 2rem; }
+    .hud-controls { margin-bottom: 0; }
+    .hud-controls button { min-height: 2.25rem; font-size: .74rem; }
+    #zoomControls {
+      bottom: auto;
+      top: .45rem;
+      right: .6rem;
+    }
+    #hotspotCard {
+      top: .45rem;
+      left: .6rem;
+      right: auto;
+      width: 15rem;
+    }
+    #brand { display: none; }
+    #brand2 { display: block; }
+  }
+</style>
+</head>
+<body>
+<div id="app" data-mode="split">
+  <section id="model" aria-label="Sa bàn lịch sử tương tác">
+    <div id="topBar">
+      <div id="lessonLine" title="Lịch sử 8 - Năm học 2026-2027 – Bài 5: Cuộc xung đột Nam – Bắc triều và Trịnh – Nguyễn">
+        Lịch sử 8 - Năm học 2026-2027 – Bài 5: Cuộc xung đột Nam – Bắc triều và Trịnh – Nguyễn
+      </div>
+      <div id="toolbar">
+        <button id="btnGrid" type="button" class="active-btn" aria-pressed="true" title="Bật/tắt lưới kinh vĩ tuyến">🌐 Kinh vĩ</button>
+        <button id="btnLabels" type="button" class="active-btn" aria-pressed="true" title="Bật/tắt nhãn địa danh">🏷 Nhãn</button>
+        <button id="btnArrows" type="button" class="active-btn" aria-pressed="true" title="Bật/tắt mũi tên diễn biến">↗ Diễn biến</button>
+        <button id="btnReset" type="button" title="Đặt lại chặng đầu và khung nhìn">↺ Đặt lại</button>
+        <button id="btnSound" type="button" aria-pressed="true" title="Bật/tắt âm thanh">🔊</button>
+        <button id="btnFS" type="button" title="Toàn màn hình thiết bị">📺</button>
+        <button id="btnZoomModel" type="button" title="Phóng to mô hình">⛶ Mô hình</button>
+      </div>
+    </div>
+
+    <div id="modelBody">
+      <div id="stageWrap">
+        <svg id="stage" viewBox="0 0 1000 840" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Lược đồ toạ độ Nam – Bắc triều và Đàng Trong – Đàng Ngoài (1527–1672)">
+          <defs>
+            <linearGradient id="seaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E0F2FE"/>
+              <stop offset="55%" stop-color="#BAE6FD"/>
+              <stop offset="100%" stop-color="#7DD3FC"/>
+            </linearGradient>
+            <linearGradient id="landGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F7EEDB"/>
+              <stop offset="55%" stop-color="#EDE3C8"/>
+              <stop offset="100%" stop-color="#E3F0D4"/>
+            </linearGradient>
+            <linearGradient id="neighborGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#F1EFEA"/>
+              <stop offset="100%" stop-color="#E6E3DC"/>
+            </linearGradient>
+            <linearGradient id="macGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="rgba(185, 28, 28, 0.32)"/>
+              <stop offset="100%" stop-color="rgba(220, 38, 38, 0.16)"/>
+            </linearGradient>
+            <linearGradient id="namGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="rgba(29, 78, 216, 0.28)"/>
+              <stop offset="100%" stop-color="rgba(37, 99, 235, 0.14)"/>
+            </linearGradient>
+            <linearGradient id="trongGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="rgba(180, 83, 9, 0.25)"/>
+              <stop offset="100%" stop-color="rgba(217, 119, 6, 0.13)"/>
+            </linearGradient>
+            <filter id="landShadow" x="-5%" y="-5%" width="110%" height="110%">
+              <feDropShadow dx="1.5" dy="2.5" stdDeviation="3.5" flood-color="#0369A1" flood-opacity="0.22"/>
+            </filter>
+            <clipPath id="clipFrame">
+              <rect x="0" y="0" width="1000" height="840"/>
+            </clipPath>
+            <clipPath id="clipVietnam">
+              <path id="clipVietnamPath" d=""/>
+            </clipPath>
+            <marker id="arrowRed" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 1 2 L 10 6 L 1 10 z" fill="#B91C1C"/>
+            </marker>
+            <marker id="arrowBlue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 1 2 L 10 6 L 1 10 z" fill="#1D4ED8"/>
+            </marker>
+            <marker id="arrowAmber" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 1 2 L 10 6 L 1 10 z" fill="#B45309"/>
+            </marker>
+            <marker id="arrowGreen" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 1 2 L 10 6 L 1 10 z" fill="#0F766E"/>
+            </marker>
+          </defs>
+
+          <rect x="0" y="0" width="1000" height="840" fill="url(#seaGrad)"/>
+
+          <g id="mapViewport" clip-path="url(#clipFrame)">
+            <g id="graticuleLayer"></g>
+            <g id="neighborsLayer"></g>
+            <g filter="url(#landShadow)">
+              <path id="daiVietLand" d="" fill="url(#landGrad)" stroke="#64748B" stroke-width="1.6"/>
+            </g>
+            <g id="territoriesLayer" clip-path="url(#clipVietnam)">
+              <path id="terr-mac" d="" fill="url(#macGrad)" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="5 3" opacity="0"/>
+              <path id="terr-nam" d="" fill="url(#namGrad)" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="5 3" opacity="0"/>
+              <path id="terr-dangngoai" d="" fill="url(#namGrad)" opacity="0"/>
+              <path id="terr-dangtrong" d="" fill="url(#trongGrad)" opacity="0"/>
+            </g>
+            <g id="riversLayer" fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" opacity="0.86"></g>
+            <g id="bordersLayer" fill="none" stroke="#64748B" stroke-width="1.35" stroke-dasharray="8 3 2 3"></g>
+            <g id="islandsLayer"></g>
+            <g id="gianhWallLayer"></g>
+            <g id="battleZonesLayer"></g>
+            <g id="arrowsLayer"></g>
+            <g id="animBeads" pointer-events="none"></g>
+            <g id="landmarksLayer"></g>
+            <g id="labelsLayer"></g>
+          </g>
+
+          <g transform="translate(18, 18)">
+            <rect x="0" y="0" width="258" height="208" rx="10" fill="rgba(255,255,255,0.94)" stroke="#C8B89E" stroke-width="1.3"/>
+            <text x="14" y="22" font-size="12" font-weight="800" fill="#7C2D12">CHÚ GIẢI SA BÀN</text>
+            <line x1="12" y1="30" x2="246" y2="30" stroke="#E2D6C3" stroke-width="1"/>
+
+            <circle cx="24" cy="47" r="6" fill="#B91C1C" stroke="#FFF" stroke-width="1.5"/>
+            <text x="38" y="51" font-size="11" fill="#1E293B" font-weight="600">Kinh đô Bắc triều (Thăng Long)</text>
+
+            <circle cx="24" cy="69" r="6" fill="#1D4ED8" stroke="#FFF" stroke-width="1.5"/>
+            <text x="38" y="73" font-size="11" fill="#1E293B" font-weight="600">Kinh đô Nam triều (Tây Đô)</text>
+
+            <line x1="14" y1="91" x2="34" y2="91" stroke="#DC2626" stroke-width="3" stroke-dasharray="5 3"/>
+            <text x="38" y="95" font-size="11" fill="#1E293B" font-weight="600">Ranh giới Đàng Ngoài – Trong</text>
+
+            <path d="M 14 113 L 34 113" stroke="#7C2D12" stroke-width="5" stroke-linecap="round"/>
+            <text x="38" y="117" font-size="11" fill="#1E293B" font-weight="600">Luỹ Thầy (Quảng Trị)</text>
+
+            <line x1="14" y1="135" x2="31" y2="135" stroke="#B91C1C" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+            <text x="38" y="139" font-size="11" fill="#1E293B" font-weight="600">Tiến công Bắc triều / rút lui</text>
+
+            <line x1="14" y1="157" x2="31" y2="157" stroke="#1D4ED8" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+            <text x="38" y="161" font-size="11" fill="#1E293B" font-weight="600">Tiến công Nam triều / Trịnh</text>
+
+            <line x1="14" y1="179" x2="31" y2="179" stroke="#0F766E" stroke-width="2.5" stroke-dasharray="4 2" marker-end="url(#arrowGreen)"/>
+            <text x="38" y="183" font-size="11" fill="#1E293B" font-weight="600">Di dân khai phá phương Nam</text>
+
+            <text id="geoSourceTag" x="14" y="200" font-size="9.2" fill="#475569" font-weight="600">Hệ chiếu: Mercator WGS84</text>
+          </g>
+
+          <g transform="translate(942, 54)">
+            <circle cx="0" cy="0" r="23" fill="rgba(255,255,255,0.88)" stroke="#C8B89E" stroke-width="1.2"/>
+            <polygon points="0,-18 4,-3 0,-6 -4,-3" fill="#B91C1C"/>
+            <polygon points="0,18 4,3 0,6 -4,3" fill="#64748B"/>
+            <polygon points="-18,0 -3,-4 -6,0 -3,4" fill="#94A3B8"/>
+            <polygon points="18,0 3,-4 6,0 3,4" fill="#94A3B8"/>
+            <text x="0" y="-26" text-anchor="middle" font-size="11" font-weight="800" fill="#7C2D12">B</text>
+          </g>
+
+          <g id="scaleBar" transform="translate(612, 796)">
+            <rect x="-12" y="-20" width="122" height="30" rx="6" fill="rgba(255,255,255,0.9)" stroke="#C8B89E" stroke-width="1"/>
+            <path id="scaleBarLine" d="M 0 0 L 82 0 M 0 -5 L 0 0 M 41 -4 L 41 0 M 82 -5 L 82 0" stroke="#1E293B" stroke-width="2" fill="none"/>
+            <text x="0" y="-7" font-size="9" font-weight="700" fill="#1E293B">0</text>
+            <text id="scaleBarMid" x="41" y="-7" text-anchor="middle" font-size="9" font-weight="700" fill="#1E293B">100</text>
+            <text id="scaleBarEnd" x="82" y="-7" text-anchor="middle" font-size="9" font-weight="700" fill="#1E293B">200 km</text>
+          </g>
+
+          <g transform="translate(766, 588)">
+            <rect x="0" y="0" width="214" height="232" rx="10" fill="#E0F2FE" stroke="#64748B" stroke-width="1.4"/>
+            <rect x="4" y="4" width="206" height="224" rx="7" fill="none" stroke="#93C5FD" stroke-width="0.8"/>
+            <g id="insetContent"></g>
+          </g>
+        </svg>
+
+        <div id="coordReadout" aria-live="polite">Toạ độ: 16°06'B – 107°24'Đ</div>
+
+        <div id="zoomControls" aria-label="Thu phóng bản đồ">
+          <button id="btnZoomIn" type="button" title="Phóng to bản đồ">+</button>
+          <button id="btnZoomOut" type="button" title="Thu nhỏ bản đồ">−</button>
+        </div>
+
+        <div id="hotspotCard" role="dialog" aria-live="polite">
+          <div class="hc-head">
+            <div>
+              <div class="hc-title" id="hcTitle">Địa danh</div>
+              <div class="hc-coord" id="hcCoord">Toạ độ</div>
+            </div>
+            <button id="hcClose" class="hc-close" type="button" aria-label="Đóng thông tin địa danh">✕</button>
+          </div>
+          <div class="hc-body" id="hcBody"></div>
+        </div>
+      </div>
+
+      <div id="hud" aria-label="Thanh thời gian lịch sử">
+        <div class="hud-head">
+          <span class="hud-year" id="hudYear">1527</span>
+          <span class="hud-step-badge" id="hudStepBadge">Chặng 1 / 7</span>
+        </div>
+        <div class="hud-title" id="hudTitle">Vương triều Mạc ra đời</div>
+        <p class="hud-desc" id="hudDesc"></p>
+
+        <div class="slider-row">
+          <input id="timeSlider" type="range" min="0" max="6" step="1" value="0" aria-label="Chọn chặng thời gian lịch sử">
+        </div>
+
+        <div class="hud-controls">
+          <button id="btnPrev" type="button" title="Chặng trước">◀ Trước</button>
+          <button id="btnPlay" type="button" class="primary" title="Chạy tự động diễn biến">▶ Tự động</button>
+          <button id="btnNext" type="button" title="Chặng tiếp theo">Sau ▶</button>
+        </div>
+
+        <div class="step-pills" id="stepPills" role="group" aria-label="Các mốc năm chính"></div>
+      </div>
+
+      <div id="brand" class="brand-pill">Produced by <b>LucianEdu</b></div>
+    </div>
+  </section>
+
+  <aside id="side" aria-label="Nội dung bài học">
+    <div id="sideHead">
+      <div id="tabs" role="tablist" aria-label="Các mục học tập">
+        <button role="tab" id="tab-desc" aria-selected="true" aria-controls="pane-desc" type="button">Mô tả</button>
+        <button role="tab" id="tab-review" aria-selected="false" aria-controls="pane-review" type="button">Ôn tập</button>
+        <button role="tab" id="tab-quiz" aria-selected="false" aria-controls="pane-quiz" type="button">Trắc nghiệm</button>
+      </div>
+      <button id="btnZoomTabs" type="button" title="Phóng to khung tab để chép bài">⛶ Tab</button>
+    </div>
+
+    <div id="pane-desc" class="tabpane active" role="tabpanel" aria-labelledby="tab-desc">
+      <div class="tabpane-inner">
+        <div class="sec-h"><span class="num-badge">1</span> Sự ra đời Vương triều Mạc</div>
+        <p class="sgk-p">Đầu thế kỉ XVI, nhà Lê lâm vào tình trạng khủng hoảng. Sự tranh chấp giữa các phe phái phong kiến diễn ra ngày càng quyết liệt. Các cuộc khởi nghĩa nông dân nổ ra ở nhiều nơi trong cả nước. Mạc Đăng Dung, một võ quan trong Triều Lê, đã lợi dụng xung đột giữa các phe phái để tiêu diệt các thế lực đối địch và thâu tóm mọi quyền hành.</p>
+        <p class="sgk-p">Nhận thấy sự bất lực của nhà Lê, <b>năm 1527</b>, Mạc Đăng Dung ép vua Lê nhường ngôi, lập ra <b>Triều Mạc</b>, thực hiện một số chính sách về chính trị, kinh tế, xã hội nhằm ổn định và phát triển đất nước.</p>
+
+        <div class="quote-box">
+          <b>Tư liệu 1:</b><br>
+          • <i>“Quân lực của Đăng Dung ngày càng nhiều, công danh ngày càng thịnh, triều đình ai cũng phục.”</i> <cite>(Lê Quý Đôn, Đại Việt thông sử, NXB Khoa học xã hội, 1978, tr. 36)</cite>
+          • <i>“Đăng Dung uy quyền ngày một lớn, lòng người đều hướng theo.”</i> <cite>(Ngô Sỹ Liên, Đại Việt sử ký toàn thư, Tập III, NXB Khoa học xã hội, 1993, tr. 96)</cite>
+        </div>
+
+        <div class="know-box">
+          <span class="box-tag">Em có biết?</span><br>
+          Mạc Đăng Dung quê ở làng Cổ Trai (nay thuộc xã Kiến Thuỵ, TP Hải Phòng), cháu bảy đời của Trạng nguyên Mạc Đĩnh Chi. Thi đỗ Đô lực sĩ, được sung vào đội Túc vệ, thăng chức dần và năm 1527 được phong An Hưng Vương.
+        </div>
+
+        <div class="sec-h"><span class="num-badge">2</span> Xung đột Nam – Bắc triều (1533 – 1592)</div>
+        <div class="sub-h">a) Nguyên nhân bùng nổ</div>
+        <p class="sgk-p">Một bộ phận quan lại trung thành với Triều Lê ra sức chống lại nhà Mạc nhằm khôi phục vương triều. <b>Năm 1533</b>, Nguyễn Kim vào Thanh Hoá, lấy danh nghĩa <i>“phù Lê diệt Mạc”</i> đưa một người con của vua Lê lên ngôi, sử cũ gọi là <b>Nam triều</b> để phân biệt với <b>Bắc triều</b> (của nhà Mạc ở phía bắc). Mâu thuẫn dẫn đến cuộc xung đột trong gần 60 năm (1533 – 1592).</p>
+
+        <div class="sub-h">b) Diễn biến chính</div>
+        <ul class="sgk-list">
+          <li><b>1533 – 1570 (Hai bên cầm cự):</b> Quân Nam triều xây dựng căn cứ ở vùng Thanh – Nghệ, tấn công vùng Sơn Nam và trung du, đồng bằng Bắc Bộ nhưng không thay đổi được tình thế.</li>
+          <li><b>1570 – 1583:</b> Quân Bắc triều nhiều lần đánh vào đất Thanh – Nghệ. Vùng bờ biển từ Thanh Hoá đến Thuận Hoá trở thành chiến trường khốc liệt.</li>
+          <li><b>1583 – 1592:</b> Sau khi củng cố lực lượng, quân Nam triều đánh ra Bắc. <b>Năm 1592</b>, quân Nam triều tổng phản công, chiếm được Thăng Long (Đông Kinh), nhà Mạc chạy lên Cao Bằng. Xung đột chấm dứt.</li>
+        </ul>
+
+        <div class="sub-h">c) Hệ quả</div>
+        <p class="sgk-p">Đất nước bị chia cắt; vùng Thanh – Nghệ và đồng bằng Bắc Bộ thành chiến trường; làng mạc tàn phá, sản xuất đình trệ, trao đổi buôn bán khó khăn; nhân dân khốn cùng vì nạn đói, bắt lính, đi phu, nhiều gia đình li tán.</p>
+
+        <div class="lit-box">
+          <span class="box-tag">Kết nối với văn học</span>
+          <p class="poem">Trong bài thơ <i>Thương loạn</i>, Nguyễn Bỉnh Khiêm miêu tả:<br>
+          “Cả một vùng từ đông sang tây<br>
+          Đồng ruộng chẳng có gì cày cấy<br>
+          Chiến tranh cứ nối tiếp nhau<br>
+          Tai hoạ thật là cùng cực.”</p>
+        </div>
+
+        <div class="sec-h"><span class="num-badge">3</span> Xung đột Trịnh – Nguyễn (1627 – 1672)</div>
+        <div class="sub-h">a) Nguyên nhân bùng nổ</div>
+        <p class="sgk-p"><b>Năm 1545</b>, Nguyễn Kim chết, con rể là <b>Trịnh Kiểm</b> lên thay, nắm toàn bộ binh quyền. Mâu thuẫn giữa hai dòng họ Trịnh – Nguyễn ngày càng gay gắt. <b>Nguyễn Hoàng</b> (con thứ của Nguyễn Kim) xin vào trấn thủ ở Thuận Hoá; sau khi ông mất, con trai là <b>Nguyễn Phúc Nguyên</b> lên thay, dần cắt đứt quan hệ lệ thuộc với họ Trịnh.</p>
+        <div class="quote-box">
+          <b>Tư liệu 2:</b> Hai dòng họ Trịnh, Nguyễn đều mượn danh vua Lê để lấn át, tiêu diệt lẫn nhau. Họ Trịnh bắt họ Nguyễn nộp thuế đều đặn và thần phục Triều đình Trung ương (thực quyền nằm trong tay họ Trịnh). Họ Nguyễn tuyên bố chống lại họ Trịnh, mong tiêu diệt họ Trịnh để khôi phục quyền lợi cho vua Lê.
+          <cite>(Theo Trần Thị Vinh chủ biên, Lịch sử Việt Nam, Tập 4, NXB Khoa học xã hội, 2017, tr. 43)</cite>
+        </div>
+        <p class="sgk-p"><b>Năm 1627</b>, lấy cớ họ Nguyễn không chịu nộp thuế, họ Trịnh đem quân đánh vào Thuận Hoá, xung đột Trịnh – Nguyễn bùng nổ.</p>
+
+        <div class="sub-h">b) Diễn biến chính</div>
+        <p class="sgk-p">Trong gần nửa thế kỉ (<b>1627 – 1672</b>), hai thế lực trải qua <b>bảy lần giao chiến</b>: quân Trịnh sáu lần tấn công quy mô lớn vào phía nam sông Gianh; quân Nguyễn một lần vượt sông Gianh chiếm giữ vùng phía nam sông Lam (Nghệ An) mấy năm rồi rút về. Do quân Trịnh bất lợi khi điều quân đi xa, còn quân Nguyễn có hệ thống phòng ngự kiên cố (<b>Luỹ Thầy</b>) nên không bên nào thắng quyết định. Vùng Quảng Bình (nay thuộc tỉnh Quảng Trị), Hà Tĩnh trở thành chiến trường ác liệt.</p>
+        <p class="sgk-p">Cuối cùng, hai bên lấy <b>sông Gianh (tỉnh Quảng Trị)</b> làm ranh giới, chia cắt đất nước thành <b>Đàng Ngoài</b> (vua Lê – chúa Trịnh, Trịnh Tùng dựng vương phủ bên cạnh Triều đình vua Lê) và <b>Đàng Trong</b> (chúa Nguyễn).</p>
+
+        <div class="know-box">
+          <span class="box-tag">Luỹ Thầy &amp; Ca dao</span><br>
+          Luỹ Thầy (hay luỹ Đào Duy Từ) ở sát cửa sông Nhật Lệ (thuộc tỉnh Quảng Trị), là bức tường thành vững chắc ngăn đôi đất nước:<br>
+          <i>“Khôn ngoan qua được Thanh Hà,<br>Dẫu rằng có cánh khó qua Luỹ Thầy”</i>
+        </div>
+
+        <div class="sub-h">c) Hệ quả</div>
+        <p class="sgk-p">Suy kiệt sức người, sức của; tàn phá đồng ruộng, xóm làng; giết hại nhiều dân vô tội; chia cắt đất nước, ảnh hưởng phát triển chung của quốc gia – dân tộc. Tuy nhiên, nhiều đợt di dân từ Đàng Ngoài vào Đàng Trong đã đẩy nhanh quá trình khai phá vùng đất phía Nam, mở rộng lãnh thổ Đại Việt.</p>
+
+        <p class="source-note"><b>Căn cứ:</b> SGK <i>Lịch sử và Địa lí 8</i> (Bộ Kết nối tri thức với cuộc sống), Chương 3 – Bài 5: Cuộc xung đột Nam – Bắc triều và Trịnh – Nguyễn, trang 23–27.</p>
+      </div>
+    </div>
+
+    <div id="pane-review" class="tabpane" role="tabpanel" aria-labelledby="tab-review">
+      <div class="tabpane-inner">
+        <div class="sec-h">Bảng hệ thống so sánh (Luyện tập tr. 27)</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-bottom:.35rem;">
+          <span style="font-size:.78rem; color:var(--muted);">Tự kiểm tra kiến thức trước khi xem đáp án:</span>
+          <button id="btnToggleAns" type="button" style="min-height:2.2rem; font-size:.76rem;">👁 Ẩn đáp án</button>
+        </div>
+
+        <div class="cmp-wrap">
+          <table class="cmp-table" id="cmpTable">
+            <thead>
+              <tr>
+                <th>Nội dung</th>
+                <th>Xung đột Nam – Bắc triều</th>
+                <th>Xung đột Trịnh – Nguyễn</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Người đứng đầu</td>
+                <td class="ans-cell"><b>Bắc triều:</b> Mạc Đăng Dung (nhà Mạc).<br><b>Nam triều:</b> Nguyễn Kim (tôn phò vua Lê).</td>
+                <td class="ans-cell"><b>Đàng Ngoài:</b> họ Trịnh (Trịnh Kiểm, Trịnh Tùng…).<br><b>Đàng Trong:</b> họ Nguyễn (Nguyễn Hoàng, Nguyễn Phúc Nguyên…).</td>
+              </tr>
+              <tr>
+                <td>Nguyên nhân</td>
+                <td class="ans-cell">Quan lại trung thành với nhà Lê chống nhà Mạc, lập Nam triều với danh nghĩa “phù Lê diệt Mạc” (1533).</td>
+                <td class="ans-cell">Mâu thuẫn quyền lực giữa hai dòng họ Trịnh – Nguyễn; họ Nguyễn dần cắt đứt lệ thuộc, không nộp thuế (1627).</td>
+              </tr>
+              <tr>
+                <td>Diễn biến chính</td>
+                <td class="ans-cell">1533–1592 (~60 năm): Cầm cự (1533–1570) → Bắc triều đánh Thanh – Nghệ (1570–1583) → Nam triều phản công chiếm Thăng Long (1592), nhà Mạc chạy lên Cao Bằng.</td>
+                <td class="ans-cell">1627–1672 (~50 năm): 7 lần giao chiến (Trịnh đánh vào nam sông Gianh 6 lần, Nguyễn đánh ra nam sông Lam 1 lần); bất phân thắng bại trước Luỹ Thầy.</td>
+              </tr>
+              <tr>
+                <td>Hệ quả</td>
+                <td class="ans-cell">Đất nước chia cắt, đồng ruộng tàn phá, sản xuất đình trệ, nhân dân đói khổ, li tán.</td>
+                <td class="ans-cell">Chia cắt Đàng Ngoài – Đàng Trong lấy sông Gianh làm ranh giới; suy kiệt sức người sức của; nhưng thúc đẩy di dân khai phá vùng đất phía Nam.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sec-h">Thẻ ghi nhớ mốc thời gian (Bấm để lật)</div>
+        <div class="flash-grid" id="flashGrid"></div>
+
+        <div class="sec-h">Gợi ý Vận dụng (tr. 27)</div>
+        <div class="know-box">
+          <b>1. Lí do người dân thế kỉ XVI – XVII phản đối xung đột:</b> Chiến tranh kéo dài tàn phá đồng ruộng, làng mạc; dân bị bắt đi lính, đi phu, đói khổ và gia đình li tán vì lợi ích tranh giành quyền lực của các phe phái phong kiến.<br><br>
+          <b>2. Ý nghĩa di tích Luỹ Thầy &amp; sông Gianh (Quảng Trị):</b> Là chứng tích lịch sử về gần 50 năm nội chiến Trịnh – Nguyễn chia cắt đất nước, đồng thời nhắc nhở bài học về khát vọng hoà bình, thống nhất dân tộc.
+        </div>
+      </div>
+    </div>
+
+    <div id="pane-quiz" class="tabpane" role="tabpanel" aria-labelledby="tab-quiz">
+      <div class="tabpane-inner">
+        <div class="quiz-bar">
+          <span id="quizScore">Điểm: 0 / 5</span>
+          <button id="btnRetryQuiz" type="button" style="min-height:2.2rem; font-size:.78rem;">↺ Làm lại</button>
+        </div>
+        <div id="quizList"></div>
+      </div>
+    </div>
+
+    <div id="brand2"><span class="brand-pill">Produced by <b>LucianEdu</b></span></div>
+  </aside>
+</div>
+
+<button id="dockSide" class="dock-btn" type="button">▼ Xổ tab nội dung</button>
+<button id="dockModel" class="dock-btn" type="button">▼ Xổ mô hình</button>
+
+<script>
+function a0_0x2f78(_0x2eff3e,_0x2a8b67){_0x2eff3e=_0x2eff3e-(-0x4eb+0xe*0x2a5+-0x1f1b);const _0x4871a6=a0_0x214f();let _0x2bb9b5=_0x4871a6[_0x2eff3e];if(a0_0x2f78['mVGGAE']===undefined){var _0x1124d6=function(_0x2da683){const _0x3c9c24='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0xec628e='',_0x8a3d3b='',_0xbb45f3=_0xec628e+_0x1124d6,_0x1ea171=(''+function(){return-0x2d+-0x1273*0x1+0x12a0;})['indexOf']('\x0a')!==-(0x1f48+0x431*0x3+0xe9e*-0x3);for(let _0x1a3f34=-0x2*-0x11a1+-0xb94+-0xbd7*0x2,_0x617e7a,_0x2ac162,_0x500cb9=-0xf4*0x11+0xde9*-0x1+-0x1*-0x1e1d;_0x2ac162=_0x2da683['charAt'](_0x500cb9++);~_0x2ac162&&(_0x617e7a=_0x1a3f34%(0x6*-0x43a+-0x92b*-0x1+0x1035)?_0x617e7a*(0x1a*0x12b+0x1ea2+-0x3cc0)+_0x2ac162:_0x2ac162,_0x1a3f34++%(-0x25ce+-0xd*0x199+-0x35*-0x11b))?_0xec628e+=_0x1ea171||_0xbb45f3['charCodeAt'](_0x500cb9+(-0x24c4*0x1+0x257*0xa+0xd68))-(-0x153b*-0x1+0x1c9f+-0x31d0)!==0x1a9e+0x16e4+-0x1*0x3182?String['fromCharCode'](0x7*0x16+-0xf1*0x22+0x5*0x67b&_0x617e7a>>(-(-0x1*0x913+0x1600+-0xceb*0x1)*_0x1a3f34&-0x64e+0x2195+0x1*-0x1b41)):_0x1a3f34:0x865+0x10f*0x1f+-0x2936){_0x2ac162=_0x3c9c24['indexOf'](_0x2ac162);}for(let _0x326952=0x1*-0xd79+0xf7e+-0x205*0x1,_0x414ac6=_0xec628e['length'];_0x326952<_0x414ac6;_0x326952++){_0x8a3d3b+='%'+('00'+_0xec628e['charCodeAt'](_0x326952)['toString'](-0x301*-0xb+0x1b23*0x1+-0x3c1e))['slice'](-(0x230e*0x1+-0x2409+0xfd*0x1));}return decodeURIComponent(_0x8a3d3b);};const _0x2de850=function(_0x5e78b7,_0x55a077){let _0x502eb1=[],_0x51bc7c=-0x1*0x1863+0x1*0x149b+-0x8*-0x79,_0x2c8943,_0x3c9653='';_0x5e78b7=_0x1124d6(_0x5e78b7);let _0xaebd2a;for(_0xaebd2a=0x1*0x1786+0x77*0x3d+0x2bb*-0x13;_0xaebd2a<0x1*-0x2a6+0x5*0x14b+0x2d1*-0x1;_0xaebd2a++){_0x502eb1[_0xaebd2a]=_0xaebd2a;}for(_0xaebd2a=-0xc44+-0x2d*0x57+0x1b8f;_0xaebd2a<-0xe*0x9f+0x4f*0x5f+-0x139f*0x1;_0xaebd2a++){_0x51bc7c=(_0x51bc7c+_0x502eb1[_0xaebd2a]+_0x55a077['charCodeAt'](_0xaebd2a%_0x55a077['length']))%(-0x5d8+0xe0*-0xe+0x1318),_0x2c8943=_0x502eb1[_0xaebd2a],_0x502eb1[_0xaebd2a]=_0x502eb1[_0x51bc7c],_0x502eb1[_0x51bc7c]=_0x2c8943;}_0xaebd2a=-0xd58+0x20da+-0x1382,_0x51bc7c=-0xb85+0x14dd+0x8*-0x12b;for(let _0x593763=0xdd7+0x4a2*0x5+-0x2501*0x1;_0x593763<_0x5e78b7['length'];_0x593763++){_0xaebd2a=(_0xaebd2a+(-0x1ea4+0x2ad*-0x3+-0xc6*-0x32))%(-0x7c5+0x1*0x229d+-0x19d8),_0x51bc7c=(_0x51bc7c+_0x502eb1[_0xaebd2a])%(0x16e+-0x1d88+0xe8d*0x2),_0x2c8943=_0x502eb1[_0xaebd2a],_0x502eb1[_0xaebd2a]=_0x502eb1[_0x51bc7c],_0x502eb1[_0x51bc7c]=_0x2c8943,_0x3c9653+=String['fromCharCode'](_0x5e78b7['charCodeAt'](_0x593763)^_0x502eb1[(_0x502eb1[_0xaebd2a]+_0x502eb1[_0x51bc7c])%(0xfce+0x1*-0x137f+-0x1*-0x4b1)]);}return _0x3c9653;};a0_0x2f78['WJvUtS']=_0x2de850,a0_0x2f78['NvjwlH']={},a0_0x2f78['mVGGAE']=!![];}const _0x5109cb=_0x4871a6[0x22e8+0xbd3+-0x2ebb];a0_0x2f78['BnzYUX']!==_0x5109cb&&(a0_0x2f78['NvjwlH']={},a0_0x2f78['BnzYUX']=_0x5109cb);const _0x31d018=a0_0x2f78['NvjwlH'][_0x2eff3e];if(_0x31d018===undefined){if(a0_0x2f78['JGAjvr']===undefined){const _0x2a8591=function(_0x47e269){this['OemKPP']=_0x47e269,this['vHtGFQ']=[-0x3*-0x35c+-0x17a2+-0xd8f*-0x1,-0xa31+-0x65d+-0x1*-0x108e,-0x38*-0x50+-0x1*0x25bd+0x143d],this['uhLQnh']=function(){return'newState';},this['lQsGfx']='\x5c\x77\x2b\x20\x2a\x5c\x28\x5c\x29\x20\x2a\x7b\x5c\x77\x2b\x20\x2a',this['Uisfaj']='\x5b\x27\x7c\x22\x5d\x2e\x2b\x5b\x27\x7c\x22\x5d\x3b\x3f\x20\x2a\x7d';};_0x2a8591['prototype']['ESgEhR']=function(){const _0x3ac290=new RegExp(this['lQsGfx']+this['Uisfaj']),_0x1c0f58=_0x3ac290['test'](this['uhLQnh']['toString']())?--this['vHtGFQ'][0x1412+0x1*0x236+-0x1647]:--this['vHtGFQ'][-0x4*0x1ac+-0x2445+0x2af5];return this['GHFZEe'](_0x1c0f58);},_0x2a8591['prototype']['GHFZEe']=function(_0x342e46){if(!Boolean(~_0x342e46))return _0x342e46;return this['gGXAaQ'](this['OemKPP']);},_0x2a8591['prototype']['gGXAaQ']=function(_0x4ef2d4){for(let _0x4325e2=-0xd*-0x1c9+-0x64e+-0x10e7,_0x1f9849=this['vHtGFQ']['length'];_0x4325e2<_0x1f9849;_0x4325e2++){this['vHtGFQ']['push'](Math['round'](Math['random']())),_0x1f9849=this['vHtGFQ']['length'];}return _0x4ef2d4(this['vHtGFQ'][0x3d3*-0x9+-0x1*0x1b83+0x3dee]);},(''+function(){return-0x20ef*0x1+0x1a0c+0x6e3;})['indexOf']('\x0a')===-(-0x185*-0x2+-0xa58*-0x1+-0xd61)&&new _0x2a8591(a0_0x2f78)['ESgEhR'](),a0_0x2f78['JGAjvr']=!![];}_0x2bb9b5=a0_0x2f78['WJvUtS'](_0x2bb9b5,_0x2a8b67),a0_0x2f78['NvjwlH'][_0x2eff3e]=_0x2bb9b5;}else _0x2bb9b5=_0x31d018;return _0x2bb9b5;}(function(_0x16fc79,_0x9bbd58){const _0x144dab=a0_0x2f78,_0x40875f=_0x16fc79();while(!![]){try{const _0x30e6fd=-parseInt(_0x144dab(0x156,'olCt'))/(-0x29*0xb7+-0x71*0x2c+0x30bc)+-parseInt(_0x144dab(0x103,'Rd9w'))/(0x8*-0x4af+0x1d3c+0xd3*0xa)*(parseInt(_0x144dab(0x4e1,'Zasr'))/(-0x4d*-0x37+0x46*0x44+-0x8*0x464))+parseInt(_0x144dab(0x4eb,'anke'))/(0x3*0xadf+-0x2022+-0x77*0x1)+parseInt(_0x144dab(0x199,'deuB'))/(0x2647+0x1d*-0xae+0x4a3*-0x4)+parseInt(_0x144dab(0x4b1,'r&4j'))/(0x13*-0x57+-0xb87+0x1202)+parseInt(_0x144dab(0x2e8,']Pfz'))/(-0x28*0x43+0x1c75+-0x11f6)*(-parseInt(_0x144dab(0x37e,'JmhC'))/(0xb7e+-0x1*-0x471+-0xfe7))+-parseInt(_0x144dab(0x387,'7A9B'))/(-0x333+-0x201*0xd+0x1d49)*(-parseInt(_0x144dab(0x2f3,']qG5'))/(0x46*0x72+0xd76+-0x1*0x2c98));if(_0x30e6fd===_0x9bbd58)break;else _0x40875f['push'](_0x40875f['shift']());}catch(_0x376676){_0x40875f['push'](_0x40875f['shift']());}}}(a0_0x214f,-0x9981*-0x16+-0x33c65+0x3b11*0x11),(function(){const _0x1c6f8c=a0_0x2f78,_0x29ddfd=(function(){let _0x1bd69d=!![];return function(_0x5bcb12,_0x3b362c){const _0x4fbd18=_0x1bd69d?function(){const _0x3d8906=a0_0x2f78;if(_0x3b362c){const _0x3b7036=_0x3b362c[_0x3d8906(0x1db,'gc6Z')](_0x5bcb12,arguments);return _0x3b362c=null,_0x3b7036;}}:function(){};return _0x1bd69d=![],_0x4fbd18;};}()),_0x567481=_0x29ddfd(this,function(){const _0x345828=a0_0x2f78;if(_0x567481['bind']()[_0x345828(0x3f7,'Rd9w')]()['indexOf']('\x0a')!==-(0x431*0x3+0x4ff*-0x5+-0x3*-0x423))return;return _0x567481[_0x345828(0x1c1,'HZhi')]()[_0x345828(0x3c7,'[S3u')](_0x345828(0x31b,'VSdG'))[_0x345828(0x3cf,'wQ2M')]()['constructor'](_0x567481)[_0x345828(0x1f1,'JmhC')](_0x345828(0x4a5,'kyYF'));});_0x567481();const _0x4cc041=[_0x1c6f8c(0x321,'gc6Z'),_0x1c6f8c(0x1c8,']qG5'),'www.lucianedu.vn'],_0x200ed7=window[_0x1c6f8c(0x3b6,'xoki')][_0x1c6f8c(0x10d,'CPZC')];if(_0x200ed7&&!_0x4cc041[_0x1c6f8c(0x120,'RKC(')](_0x200ed7)){window[_0x1c6f8c(0x207,'r&4j')](),document['documentElement'][_0x1c6f8c(0x1e9,'fFPD')]=_0x1c6f8c(0x243,'zN(b');throw new Error(_0x1c6f8c(0x140,'zN(b'));}}()),(function(){'use strict';const _0x19e014=a0_0x2f78;const _0x238f04=_0x19e014(0x527,'N2IR'),_0x278949=Math['PI']/(0x1c91+-0x159*0xe+-0x8ff),_0x1bd3d6=-0xde9+0x97c*0x3+-0x4*0x388+0.4000000000000057,_0x5be9fd=0x6*-0x43a+-0x92b*-0x1+0x1041+0.10000000000000142,_0x3efd37=0x1a*0x12b+0x1ea2+-0x333c,_0x486415=-0x25ce+-0xd*0x199+-0x1d*-0x217,_0x149ff6=-0x24c4*0x1+0x257*0xa+0xf07;function _0x1df800(_0x3dc533){const _0x48d060=_0x19e014;return Math['log'](Math[_0x48d060(0x10c,'Cyt7')](Math['PI']/(-0x153b*-0x1+0x1c9f+-0x31d6)+_0x3dc533*_0x278949/(0x1a9e+0x16e4+-0x12*0x2c0)));}const _0x340f17=_0x1df800(_0x5be9fd);function _0x995723(_0x527ff9,_0x22f07a){const _0x1119c1=_0x486415+(_0x527ff9-_0x1bd3d6)*_0x278949*_0x3efd37,_0x2e297b=_0x149ff6-(_0x1df800(_0x22f07a)-_0x340f17)*_0x3efd37;return[_0x1119c1,_0x2e297b];}function _0x293373(_0x353127,_0x1955ad){const _0x15f5eb=_0x19e014,_0x5a6d8a=_0x1bd3d6+(_0x353127-_0x486415)/(_0x278949*_0x3efd37),_0x1f5d32=_0x340f17-(_0x1955ad-_0x149ff6)/_0x3efd37,_0x8761d2=((0x7*0x16+-0xf1*0x22+0x1*0x1f6a)*Math[_0x15f5eb(0x1ec,'y9O0')](Math[_0x15f5eb(0x363,'N2IR')](_0x1f5d32))-Math['PI']/(-0x1*0x913+0x1600+-0xceb*0x1))/_0x278949;return[_0x5a6d8a,_0x8761d2];}function _0x770431(_0x34e814,_0x269755){const _0x337a17=_0x19e014,_0x804256=_0x269755>=-0x64e+0x2195+0x1*-0x1b47?'B':'N',_0x440421=_0x34e814>=0x865+0x10f*0x1f+-0x2936?'Đ':'T',_0x4666d6=Math[_0x337a17(0x422,'kyYF')](_0x269755),_0x5c1cf0=Math[_0x337a17(0x11a,'^XGw')](_0x34e814),_0x184f82=Math[_0x337a17(0x343,'CPZC')](_0x4666d6),_0x39a04e=Math['floor']((_0x4666d6-_0x184f82)*(0x1*-0xd79+0xf7e+-0x1c9*0x1)),_0x1c1b9a=Math['floor'](_0x5c1cf0),_0x4d7367=Math[_0x337a17(0x322,']m5U')]((_0x5c1cf0-_0x1c1b9a)*(-0x301*-0xb+0x1b23*0x1+-0x3bf2));return''[_0x337a17(0x347,'yI8d')](_0x184f82,'°')[_0x337a17(0x22c,'JmhC')](String(_0x39a04e)[_0x337a17(0x3c6,'VSdG')](0x230e*0x1+-0x2409+0xfd*0x1,'0'),'\x27')['concat'](_0x804256,_0x337a17(0x1a3,'@aIM'))[_0x337a17(0x27f,'@aIM')](_0x1c1b9a,'°')[_0x337a17(0x488,'CPZC')](String(_0x4d7367)[_0x337a17(0x38f,']qG5')](-0x1*0x1863+0x1*0x149b+-0x5*-0xc2,'0'),'\x27')[_0x337a17(0x252,'%H1m')](_0x440421);}function _0x3c659c(_0x53b4b1,_0x1436eb){const _0x15eb86=_0x19e014;return _0x53b4b1[_0x15eb86(0x4bf,'Cyt7')]((_0x60608b,_0x439cd8)=>{const _0x361d77=_0x15eb86,[_0x16c07c,_0x3e2e22]=_0x995723(_0x60608b[0x1*0x1786+0x77*0x3d+0x2bb*-0x13],_0x60608b[0x1*-0x2a6+0x5*0x14b+0xf4*-0x4]);return(_0x439cd8===-0xc44+-0x2d*0x57+0x1b8f?'M\x20':'L\x20')+_0x16c07c[_0x361d77(0x1dd,'RjST')](-0xe*0x9f+0x4f*0x5f+-0x196*0xd)+'\x20'+_0x3e2e22['toFixed'](-0x5d8+0xe0*-0xe+0x1219);})['join']('\x20')+(_0x1436eb?'\x20Z':'');}function _0x1a12fc(_0x1d5958){const _0x36df12=_0x19e014,_0x90e0b6=_0x1d5958[_0x36df12(0x4bf,'Cyt7')](_0x26ffb5=>_0x995723(_0x26ffb5[-0xd58+0x20da+-0x1382],_0x26ffb5[-0xb85+0x14dd+0x1*-0x957]));if(_0x90e0b6[_0x36df12(0x491,'[S3u')]<0xdd7+0x4a2*0x5+-0xc55*0x3)return'';let _0x416148='M\x20'['concat'](_0x90e0b6[-0x1ea4+0x2ad*-0x3+-0x209*-0x13][-0x7c5+0x1*0x229d+-0x1ad8][_0x36df12(0x36a,'xoki')](0x16e+-0x1d88+0x1c1b*0x1),'\x20')[_0x36df12(0x2f2,'Rd9w')](_0x90e0b6[0xfce+0x1*-0x137f+-0x15*-0x2d][0x22e8+0xbd3+-0x2eba][_0x36df12(0x1b1,'[S3u')](-0x3*-0x35c+-0x17a2+-0xd8f*-0x1));for(let _0x3c96a5=-0xa31+-0x65d+-0x1*-0x108f;_0x3c96a5<_0x90e0b6[_0x36df12(0x138,'W!7A')]-(-0x38*-0x50+-0x1*0x25bd+0x143e);_0x3c96a5++){const _0x57cffd=(_0x90e0b6[_0x3c96a5][0x1412+0x1*0x236+-0x1648]+_0x90e0b6[_0x3c96a5+(-0x4*0x1ac+-0x2445+0x2af6)][-0xd*-0x1c9+-0x64e+-0x10e7])/(0x3d3*-0x9+-0x1*0x1b83+0x3df0),_0x5ab20e=(_0x90e0b6[_0x3c96a5][-0x20ef*0x1+0x1a0c+0x6e4]+_0x90e0b6[_0x3c96a5+(-0x185*-0x2+-0xa58*-0x1+-0xd61)][-0x1*0x91+-0x437+0x1*0x4c9])/(-0x22*0xb+-0x1ab+0x323);_0x416148+=_0x36df12(0x4ee,'kyYF')[_0x36df12(0x334,'2zk$')](_0x90e0b6[_0x3c96a5][-0xdfa+-0x1191+0x1*0x1f8b][_0x36df12(0x1dd,'RjST')](-0x736*-0x2+-0x1*-0x2655+-0x698*0x8),'\x20')['concat'](_0x90e0b6[_0x3c96a5][0xa*0x367+-0x43c+0x131*-0x19][_0x36df12(0x439,'wQ2M')](0xff2+0xd3*-0x10+-0x2c1),'\x20')[_0x36df12(0x4f1,'[S3u')](_0x57cffd['toFixed'](-0x13b4+0xc1e+0x797*0x1),'\x20')[_0x36df12(0x22c,'JmhC')](_0x5ab20e[_0x36df12(0x31a,'*5FB')](-0x41*-0x8b+-0xae*0x27+-0x4*0x232));}const _0x41a6f1=_0x90e0b6[_0x90e0b6[_0x36df12(0x228,'VSdG')]-(-0x107*-0x25+-0x2288+-0x37a)];return _0x416148+='\x20L\x20'['concat'](_0x41a6f1[0x1614+0x15d6+-0x2bea][_0x36df12(0x3aa,'kyYF')](0x1df2+-0x113b*0x1+-0xcb6),'\x20')[_0x36df12(0x130,'xoki')](_0x41a6f1[-0xb97+0x1*0xe56+-0x2be][_0x36df12(0x161,'2Sch')](0x1bfa+0x29*-0x47+-0x1*0x109a)),_0x416148;}const _0x3566c8=-0xa*0x149+0x22c*-0x11+0x1*0x3232+0.7999999999999972,_0x3cd08a=_0x1df800(0x1d5b+0x141b*-0x1+-0x931+0.5999999999999996),_0x16d64d=-0x23b+-0x1fd+-0x5*-0x166;function _0x57bead(_0x4be1f9,_0x22e0e1){return[-0x7*0x50b+0x1560+0x1*0xe4d+(_0x4be1f9-_0x3566c8)*_0x278949*_0x16d64d,0xc6a*0x3+-0x1*0x3fb+-0x3c*0x8c-(_0x1df800(_0x22e0e1)-_0x3cd08a)*_0x16d64d];}const _0x437eab=[[0x7*0x3cf+-0xd5b+0x4*-0x33a+0.14000000000000057,0x1*-0x18fd+0x18e5+-0x1*-0x2e+0.3999999999999986],[0x25*-0x95+-0xb*-0x61+0x11c4+0.75,-0x168f+0x200a+-0x965+0.6499999999999986],[-0x17de+-0x427+0x1c6c*0x1+0.5499999999999972,-0x107d+-0x4*0x463+-0x221f*-0x1+0.7800000000000011],[0x1142+0x20ef+-0x31ca+0.980000000000004,-0x218*0x9+-0x5*0x167+0x19f1*0x1+0.5],[-0xdc+0x645+-0x501+0.5999999999999943,0x16b8+-0x2132+-0x8*-0x152+0.8500000000000014],[-0x49*-0x3d+0x1*0x10b2+-0x6*0x59d+0.3199999999999932,-0x4e3+-0x3*-0x9bb+-0x1*0x1837+0.39000000000000057],[0x4cb+0x15c0+-0x5*0x53a+0.9000000000000057,-0x8a9+-0x2586+-0x1*-0x2e46+0.019999999999999574],[-0xe1d+-0x1e16+0x3*0xedf+0.2600000000000051,0x2bd+-0x36c+-0x1*-0xc5+0.9200000000000017],[0xfd+0x3*0x981+-0x1d16+0.7199999999999989,0x7*0x566+0x5bf+-0x2b73+0.6999999999999993],[0x21c2+-0xadb+-0x167d+0.7600000000000051,0x6*-0x57+0xcd0+-0xab0+0.019999999999999574],[0x1fb*0x7+-0x11fb+0x489+0.15000000000000568,-0x1*0xb89+0x3cb*0x1+0x1*0x7d3+0.8200000000000003],[-0x1f58+-0x175c+0x371f+0.6200000000000045,0x3a9*0x2+-0x1*0x7e+0x6bf*-0x1+0.620000000000001],[0x1e2b+-0x112e+-0xc91+0.04999999999999716,0x1*-0x182c+-0x10cd*0x1+0x836*0x5+0.5300000000000011],[0x156*0x12+0x178d*-0x1+-0x1*0x14+0.8799999999999955,0x1703+0xc1c*0x1+-0x17*0x186+0.3000000000000007],[-0xe*-0x24d+-0x1c7b+-0x350+0.25,-0x113f+-0x12db+0x242f+0.019999999999999574],[0x333+0x1*0x371+-0x63a+0.8199999999999932,0x116+0x1da5+-0x1ea7+0.7800000000000011],[0x719+0x4d*-0x74+-0xf9*-0x1d+0.6200000000000045,0x26e6+-0x18b2*0x1+-0xe20+0.4800000000000004],[0x138f+-0x118c+-0x199+0.20000000000000284,0x5bb*0x1+-0x2*0x832+0xabd+0.05999999999999872],[-0xa55+-0xd58+0x1816+0.9500000000000028,0x229*-0x5+-0x11f1+0x1cd1+0.75],[-0x2*0xaaf+-0xeba+-0x2481*-0x1+0.7900000000000063,-0x5*-0x2de+-0x15d3+0x790+0.3000000000000007],[0x9f7*0x1+0x14c1+0x1e4f*-0x1+0.75,0x1377*-0x1+-0x1f1c+0x32a5+0.7800000000000011],[0x184a+0x94a*0x2+-0x2a74+0.21999999999999886,-0xcb3+0x15fd*0x1+-0x8*0x127+0.28000000000000114],[0xc*0x13c+-0x15a0*0x1+0x73a+0.480000000000004,-0x2ae+-0x22b1+0x2*0x12b8+0.7100000000000009],[-0x2*-0x3d9+0x1048+-0x1790+0.6299999999999955,0x1d94+-0x6*0x5ad+0x1*0x48b+0.4800000000000004],[-0xd34+-0x14da+0x6e5*0x5+0.15000000000000568,-0xd38+-0x11b+0xe64],[-0x1404+-0x2*-0x104+0x1267*0x1+0.6500000000000057,-0x2b*0x89+-0x1*-0x669+0x10aa+0.5599999999999987],[-0x1*-0xa96+0x6*0xf6+-0xfee+0.21999999999999886,-0x1f3d+0x85*-0x11+0x16*0x1d3+0.07000000000000028],[-0xf81+0x6*0x14+0xf75*0x1+0.6200000000000045,-0x6dd*0x1+-0xf*0x265+0x3e5*0xb+0.5600000000000005],[-0x14c0+0xdf*-0x2c+-0x88*-0x70+0.9200000000000017,0x1*0x16cf+0xf57+-0x571*0x7+0.22000000000000064],[0x2149+0x479+-0x1f7*0x13+0.18000000000000682,0x1f6d+-0x19af+-0xd0*0x7+0.34999999999999964],[-0x1812+0x1*-0x1f61+-0x12a*-0x30+0.25,0x158e+0x29e*0x4+-0x1*0x1ff9+0.7799999999999994],[0x14ec+-0xce1+-0x79e+0.3199999999999932,-0x7*0x511+0xc4b+0x1739+0.09999999999999964],[-0x11be+0x2483+-0x1258+0.45999999999999375,0xe95+0x236c*0x1+-0x31f5+0.8800000000000008],[0xd6d+0x2034+0x1*-0x2d34+0.45999999999999375,0x192a+0x229c+-0x3bba+0.6500000000000004],[-0x7*0x17+-0x1a21*0x1+0x1b2f+0.21999999999999886,-0x4f4*-0x6+-0x2e*-0x6a+-0x4*0xc2e+0.23000000000000043],[0x1a49*-0x1+0x12d1+-0x1*-0x7e5+0.21999999999999886,-0x440+-0x1485+0xc68*0x2+0.8800000000000008],[0x20ee+0x10c7+-0x18a4*0x2+0.01999999999999602,-0xa9*-0xa+0x17*-0x185+0x5c*0x4f+0.5500000000000007],[-0x6da*-0x1+-0x623*0x1+0x19*-0x3+0.7199999999999989,0x13c5+0x430*0x8+0x3*-0x11be+0.1999999999999993],[-0x253*-0x3+0x1d48+-0x23d5*0x1+0.28000000000000114,0x8*-0x264+-0x826+0x1b50+0.9399999999999995],[-0x1239+-0xeb*-0x5+0x7*0x202+0.0799999999999983,-0x463*0x6+-0x6*-0x531+-0x4ca+0.9000000000000004],[-0x2b2*0x1+0xb00+-0x7e3*0x1+0.5999999999999943,-0x72e+-0x161b+0x1d53+0.6500000000000004],[0xb77+0x22ab*0x1+-0x3*0xf3d+0.06999999999999318,-0x17*-0x14e+-0x11f*0xe+-0xe46+0.33000000000000007],[0x3*0x8fe+-0x26d7+-0x1c1*-0x7+0.7800000000000011,-0x1579+-0x12d4*0x1+0x17*0x1c1+0.41999999999999993],[-0xd12+-0xc*-0x305+0xd*-0x1c0+0.7199999999999989,0x21b8+0x12*-0x139+-0x1f2*0x6+0.05000000000000071],[-0x22fa*0x1+-0x38f*-0x5+0x1199+0.5600000000000023,0x5fc+-0x148*0x9+0x1*0x595+0.7200000000000006],[0x1*-0x9ef+-0x8*-0x17c+0x17*-0x11+0.21999999999999886,0x1aa5+-0xaef*-0x1+-0x55d*0x7+0.4800000000000004],[0x4*0x17f+-0xec6+0x311*0x3+0.6200000000000045,0x2*0x499+0xc7*0xb+-0x11b6+0.15000000000000036],[0x4eb*0x4+0x151e+0x1*-0x2861+0.20000000000000284,0x26e+-0x1a2+-0xc4+0.6999999999999993],[-0x20d1*0x1+0x1*-0x178d+0x38c6+0.8299999999999983,0x1*0xc2d+-0x1179*-0x2+-0x2f17+0.5600000000000005],[-0xf31+-0xdf6+-0x17*-0x149+0.7800000000000011,-0x39*0x35+-0x176d*-0x1+0x8*-0x173+0.8499999999999996],[0x12ea+-0x1c1c+0x99a+0.8799999999999955,-0x9*-0x3b5+-0x8d7*-0x1+-0x1*0x2a2b+0.34999999999999964],[0x191+-0x26df+0x25b7+0.0799999999999983,-0x25ae+-0x18a8+0x3e60],[0x4*0x1e7+-0x21*0x97+0xc43+0.480000000000004,0x1b05+-0x630+-0x14cb+0.3800000000000008],[-0x4a2*-0x1+-0x41f+-0x1b*0x1+0.9500000000000028,0xa2b+0x4ca+-0x39*0x43+0.75],[-0x19*-0x17e+-0x1480+-0x1065+0.8499999999999943,0xfef*0x2+0x19c9+-0x399d+0.9800000000000004],[0x1ffa+-0x4db*0x1+-0x1ab5+0.15000000000000568,0x115*-0xa+0x18c5+-0xde8+0.5500000000000007],[-0x5ea+-0xfb3*0x2+0x25bb+0.519999999999996,0x1654+-0x10e7*0x2+0xb86+0.15000000000000036],[-0x8*-0x20+-0x38d*-0x4+0xec9*-0x1+0.5499999999999972,-0x165c+-0x56c+0x1bd5+0.5],[0x18ad+0x1a84+0xc2*-0x43+0.45000000000000284,0x1591+0x1708*0x1+-0x7*0x65d+0.6799999999999997],[0x1*-0xc5+-0xb9b*0x2+0x1866+0.29999999999999716,0x2690+0x13bf+-0x3a40+0.8000000000000007],[0x9c6*-0x2+-0x10b9*0x1+0x1*0x24af+0.5799999999999983,0x1b*0xe9+-0x24c6+0xc43+0.5799999999999983],[0x1ae2+0x1ea5+-0x391e+0.75,0x23f*0x3+-0x10da*0x1+0xa2e+0.7800000000000011],[-0x13f5+0x1e38+0x61*-0x1a+0.12000000000000455,-0xb3b+-0x4e*0x78+0x2fdd+0.4200000000000017],[0x40c*-0x8+-0x161*0x1+0x2229+0.21999999999999886,0x5*-0x6dd+-0x23c8+0x5d9*0xc+0.379999999999999],[-0x1*0x1c89+0x131+0x1bc0+0.5999999999999943,-0x1794*-0x1+-0x9e8+-0xd98+0.14999999999999858],[-0xf7d+-0x12*-0x161+-0x8ee+0.8499999999999943,-0x225f*-0x1+0x25a2*-0x1+0x357+0.8200000000000003],[-0x1192*-0x1+-0x10b9+-0x73+0.980000000000004,0x1659+-0x1*0x15f7+0xb*-0x7+0.379999999999999]],_0x5c6c3a=[[-0x3d7*-0x9+0x1dae+-0x3fdb*0x1,-0x1*-0x913+-0x1*-0x1de+-0xad8],[-0x6*-0x4f7+0xe*-0xb+-0x1cbb,0x9e8*0x1+-0x1d9a+0x13cb],[0x23e+0x1b*-0xe5+0x165e,-0x20b5*0x1+0x22a4+-0x1da+0.8000000000000007],[0x973+-0x1c3f*-0x1+0x12a*-0x20+0.20000000000000284,-0x546+0x9d+0x4bf+0.1999999999999993],[-0x840+0x11f7+0x5f*-0x19+0.5,0x1874+-0x930+-0xf2f+0.6000000000000014],[-0x323*-0x3+-0x3*0xcac+0x1*0x1d09+0.4000000000000057,0x743*0x3+0x1fd+-0x17b2+0.1999999999999993],[-0x10b*-0x4+0x3fa*0x6+-0x1b9b*0x1+0.7999999999999972,0x1*-0xa85+-0x1d3*0x3+0x337*0x5],[-0x14a9+0x1bcf+-0x6b9+0.09999999999999432,0x2b*-0x55+-0x17*0x13+0x1011+0.5],[-0x1b88+0xcc6+0xf2e+0.04999999999999716,0xe20+-0xbd7*-0x1+-0x19e2+0.5300000000000011],[0x1376*-0x1+-0x1b1b+-0xbbf*-0x4+0.6200000000000045,-0x3*0x87a+0x97*0xd+-0x1*-0x11d8+0.620000000000001],[0x22de+0x9*-0x15f+0xa*-0x236+0.15000000000000568,-0x1*-0x25af+0x1f3*0x8+-0x3532+0.8200000000000003],[0x125f+-0x6e9+0xe*-0xca+0.7600000000000051,-0x7*0x30d+0x335*-0x3+0x1f10+0.019999999999999574],[0xadc+0x5a6*-0x3+0x680+0.7199999999999989,0x2*0x7eb+0x4*0x6ec+0x15b8*-0x2+0.6999999999999993],[-0x1726*-0x1+-0x1147*0x2+0xbd2*0x1+0.2600000000000051,0xd8a+-0x1107*0x1+0x393+0.9200000000000017],[-0x1*-0x1c21+0x2*-0x788+0xb4*-0x12+0.9000000000000057,0x3*0xcf7+0xf*-0x113+-0x16b1+0.019999999999999574],[-0x8bb+-0x124*-0x1a+-0x65*0x34+0.3199999999999932,-0x1*-0x23c1+-0x926+0x6a1*-0x4+0.39000000000000057],[0x1571+-0xdb0+-0x759*0x1+0.5999999999999943,0x155f*-0x1+-0x1*0x21d3+0x74*0x7a+0.8500000000000014],[0x1ea+0x1*-0x1372+-0x1*-0x11ef+0.980000000000004,0xd9*0x20+-0x401*0x7+0xfd*0x1+0.5],[-0xbb*-0x25+0x1*0x1965+-0x3405+0.5499999999999972,-0x14f+-0x655*0x4+0x1ab9*0x1+0.7800000000000011],[-0x26ec+-0x1fb0+0x4702+0.75,-0x152d+-0x1*0x135d+0x5*0x820+0.6499999999999986],[-0x104d*-0x2+-0x11f7+0x3*-0x4bf+0.14000000000000057,-0x2*0x133a+0x14f0+-0x2*-0x8cd+0.3999999999999986],[0xeca+0x1c14+0x83*-0x53+0.09999999999999432,-0x1bbd+0x1*0xd31+0xea1+0.5],[0xe9e*0x1+0xd*0xb6+-0x3*0x7d3+0.5,0xc34+-0x4*-0x6f7+0xee*-0x2b],[-0x20d2+0x2*-0xe2c+0x3d8c,-0x4*0x85f+-0xd*-0x17f+0xe20+0.5]],_0x2b33a8=[[-0xaa+-0xda5+0x52*0x2e+0.20000000000000284,-0x26*-0x64+-0x1cbb+0xdf6+0.8999999999999986],[-0xe*-0x165+0x1*0x823+-0x1*0x1b3b+0.29999999999999716,0x11ae+0x253*0x2+-0x1640*0x1+0.10000000000000142],[-0xcf1+0x1a1e+-0x7*0x1d2,0x1be2+-0x15a8+-0x15*0x4b+0.6000000000000014],[-0xa96*-0x1+0x1aa7+-0x24cf+0.5,0x1b05+0x1*0x1e8+-0x53*0x59+0.6999999999999993],[-0x429+-0x1d1d+-0x21b3*-0x1+0.5,0x1*-0xf95+-0xb4b+0x1af2+0.1999999999999993],[0x1a6d+0x22*-0xb9+-0x1*0x16f+0.5999999999999943,0x2*-0x129e+-0x2*0x1369+0x4c20+0.5],[0x827+-0x1*-0xedb+-0x1696+0.5999999999999943,-0xa7+0xe*0x24f+0x151*-0x18+0.3000000000000007]],_0x126ec7=[[0x90c+0x1*-0x12d8+0xa2e,-0x3b*0x55+0x115a+0x12a*0x2+0.5],[0x131*-0x5+0x1*-0xdfa+-0x1452*-0x1+0.5,0x884+-0x17f0+0xa*0x18d],[0x2153*0x1+-0x18c1*0x1+-0x17*0x5b+0.09999999999999432,-0x57e*0x2+0xb*-0xa+-0x147*-0x9+0.5],[-0xa9b+-0x48b*0x1+0xf8c+0.14000000000000057,-0x16db+-0x1c3d+-0x332e*-0x1+0.3999999999999986],[-0xc3e*-0x2+0x61*-0x10+0x3*-0x602+0.980000000000004,-0x472+-0x20*-0x56+-0x639*0x1+0.379999999999999],[-0xf6*0xd+0x1e1c+-0x27*0x71+0.8499999999999943,-0xad*0x30+0x2451+0x3cd*-0x1+0.8200000000000003],[-0x1*-0xe67+-0x10f4+0x2f5+0.5999999999999943,-0x399+-0x1*-0x14a7+0x2*-0x87d+0.14999999999999858],[0xf9c+-0x9e*-0x3+-0x110e*0x1+0.21999999999999886,0x102e*0x2+0x80c*-0x1+-0x183d+0.379999999999999],[-0x11*0x12c+0x1b4e+-0x6f9+0.12000000000000455,0x7*-0x374+0x2315+0xb9*-0xf+0.4200000000000017],[-0x12f2+0x162c+-0x2d1*0x1+0.75,0x2*0xcb6+-0x2f*-0xb0+-0x2bf*0x15+0.7800000000000011],[0x20a4+-0x1634+-0xa06+0.5799999999999983,-0x175c+0x6*0xe2+0x1220+0.5799999999999983],[-0x18f*-0x13+-0x1da2+0x70*0x1+0.29999999999999716,-0x218b+-0x230c+-0x2253*-0x2+0.8000000000000007],[-0x1e99+0x2138+-0x234+0.45000000000000284,0x1*0x1cc9+0x2bb+-0x1f76+0.6799999999999997],[-0x7b4+0x1*-0x26b3+0x1a*0x1cd+0.5499999999999972,-0x1c53+0x95*0x3d+0x721*-0x1+0.5],[-0x1377*0x2+-0x1392+0x3aeb+0.519999999999996,-0x25e8+-0x1*0x1b41+0x1*0x4135+0.15000000000000036],[-0x1d0e*-0x1+-0xb32+-0x1172+0.15000000000000568,0x330*0x2+0x1*0x1391+-0x19e6+0.5500000000000007],[0x5*-0x265+-0xe3*0x7+0x1*0x1297+0.8499999999999943,0x1a5b+0x16*-0x13d+-0x1*-0xed+0.9800000000000004],[0x2228+-0x10c9+-0x10f7+0.9500000000000028,0x3*-0x251+0x2*0x3ea+-0xd7+0.75],[0x13e5+-0x2*0x395+-0xc53*0x1+0.480000000000004,-0x254*-0x2+-0x2f5*-0xc+-0x6af*0x6+0.3800000000000008],[0x1*0x22bb+0x375+-0x25c9+0.5,0xbc8+0x1069*-0x1+-0x4ab*-0x1+0.5999999999999996],[-0x1a*0x161+-0x74*0x36+0x43*0xe8+0.7999999999999972,-0x1492+-0x651*-0x6+0x1148*-0x1],[0x10af+0x184+-0x11ce*0x1+0.5,0x496+-0x890+0x406+0.5999999999999996],[-0x5*0x4e+0x9b6*0x1+-0x1*0x7cc+0.7999999999999972,0x5e7*-0x5+-0x5*0x3ee+-0x1*-0x3136+0.40000000000000036],[0xe22+-0x573+-0x84b+0.09999999999999432,-0x875*-0x4+-0x1*-0x17b1+-0x1*0x3979+0.8000000000000007],[0xd19+-0x2551+0x189b*0x1+0.5999999999999943,-0x2*-0x23+-0x2077+0x203b+0.5],[0x220b+0x1*-0x2f5+-0x3*0xa3c,0xe4d*0x1+-0xb*0x26d+0xc6c+0.5]],_0x284867=[[0x105d*0x1+0x714+-0x170b+0.14000000000000057,-0x1d98+-0x5*0x2f0+-0x765*-0x6+0.3999999999999986],[0x1*0x1a3d+-0x55+0xcc1*-0x2+0.75,0x1864+-0x8*-0x496+-0xd3*0x4a+0.6499999999999986],[0x4c6+0x7ef+-0x4b*0x2a+0.5499999999999972,0x1d04+-0x259a+-0xf*-0x94+0.7800000000000011],[-0x15*0xd8+0x351*0x1+0x1*0xece+0.980000000000004,-0x211b+0x1e7d+0x2b4+0.5],[0x2240+0x485+-0x265d+0.5999999999999943,0x61c+0x8*-0x2f1+-0x9*-0x1f2+0.8500000000000014],[0x1d*0xab+0x6*-0xea+-0xd7a+0.3199999999999932,0x5*0x78e+0x56b+-0x2b1a+0.39000000000000057],[0x8d*0x16+-0x50f*0x7+0x17b4+0.9000000000000057,-0x4a*0x52+0x3e4+-0x3fb*-0x5+0.019999999999999574],[0xde9+0x1150+-0x1ecf+0.2600000000000051,0x2f2+-0xed7+0xbfb+0.9200000000000017],[0x17*0x9e+0x1*-0x917+-0x4b1*0x1+0.7199999999999989,-0x1ee1+0xd5a+0x119d+0.6999999999999993],[0xc13*0x1+0x2e9+-0xe92+0.7600000000000051,0x55f*0x7+0x1*0x1253+-0x37d6+0.019999999999999574],[0x1*0x1ad5+-0x25*0x7c+-0x2*0x43f+0.15000000000000568,-0x2030+0x2*0x771+0x1163+0.8200000000000003],[0xbe3+-0x157*-0x7+-0x14d9+0.6200000000000045,0x2b3*-0x7+-0xb3*0x15+0x21a9+0.620000000000001],[0x2b6+-0xe26*-0x2+0x5a*-0x57+0.04999999999999716,0x125e+-0x1622+0x1*0x3d9+0.5300000000000011]],_0x548d25=[[-0x446*0x3+-0x22a6*-0x1+-0x156e+0.14000000000000057,-0x1cb6+-0x24d9*-0x1+0x3*-0x2af+0.3999999999999986],[0x1077+-0x26c9+0x2d7*0x8+0.980000000000004,-0xb53*0x1+-0x3b9*-0x5+0x267*-0x3+0.379999999999999],[-0x6*-0x15b+0x1b58+-0x2313+0.8499999999999943,0x1*0x1e35+0xa*0x17e+0x25f*-0x13+0.8200000000000003],[0x6*-0x272+0x2*0xf8c+-0x1004+0.5999999999999943,0x5*-0x315+-0x15a*0x2+0x1231+0.14999999999999858],[0x8a8+0x897*-0x2+0x8ee+0.21999999999999886,-0x1*0x1825+0xaf1+0xd47+0.379999999999999],[0x1*0xbf7+0xdf6+-0x2*0xcc2+0.12000000000000455,0x2068+0x1541+-0x3597+0.4200000000000017],[-0x25e+0x125*-0x12+0x1761+0.75,0x1d*-0x109+-0x1*0x50a+-0x1*-0x2320+0.7800000000000011],[0x12e4+-0x5ef+-0xc8b+0.5799999999999983,-0x3*0x8e1+0x262b+0x16f*-0x8+0.5799999999999983],[0x2a2*-0x1+0x5*0x30b+0x6*-0x207+0.29999999999999716,-0x20*-0x56+-0x506*0x1+-0x5ab+0.8000000000000007],[-0x1079+-0xf22*-0x2+-0xd60+0.45000000000000284,-0x422*0x7+-0x1e2*-0xf+0xbe+0.6799999999999997],[-0x14*0xf1+-0xb*-0x1e3+-0x182+0.5499999999999972,-0x93f*-0x4+0x750+0x2c3f*-0x1+0.5],[-0x1*-0x142a+0x19*0x15d+-0x35d4+0.519999999999996,-0x5cd+-0x17*0x19+0x818+0.15000000000000036],[-0x28b*0x5+-0x1439+0x215a*0x1+0.15000000000000568,0x1e28+0x1*0x19ba+-0x37d7+0.5500000000000007],[-0x1fd4+0x17*-0xdf+-0x1*-0x3446+0.8499999999999943,-0x45d*0x1+-0xce7*0x1+0x114e*0x1+0.9800000000000004],[0xf67+0xd*-0x28d+0x122a+0.9500000000000028,0x2278+0x1*0xff3+-0x3261+0.75],[-0x16a1+-0xa3d+-0x10a3*-0x2+0.480000000000004,-0x2074+-0xc1c+0x2c9a+0.3800000000000008]],_0x3801ec=[[-0x1707+-0x3*-0x739+0x20*0xe+0.09999999999999432,-0x14da+0x1*0x1061+0x5*0xe9+0.3999999999999986],[-0xab7+0xda3+0x287*-0x1+0.20000000000000284,-0x83+0x11c4+-0x112e+0.5],[0xa17+0xfe5+-0x1997*0x1+0.5,0x1*-0x2471+0x6*-0x48e+-0x1*-0x3fd7+0.1999999999999993],[0x5d7+0x83e+-0xdaf+0.5999999999999943,-0x21a0+0x12bc+0xef5+0.8999999999999986],[0x1*-0x20b1+-0x2236+0x6bb*0xa+0.9000000000000057,0x116b+-0x1ede+0xd84+0.8000000000000007],[0x1*-0xb0f+0x3c3*0x5+-0x758+0.7999999999999972,0x1*-0xaed+-0x1b34*-0x1+-0x1036+0.10000000000000142],[-0x838+0xd7f+0x2*-0x26f+0.5,-0x37c*0x2+-0x1db9+0x24c0+0.5],[0x1*-0x162e+0x203b*-0x1+0x6*0x923+0.5999999999999943,0x167d+-0x251a+0x1*0xeab+0.3000000000000007],[-0x2544+-0x2170+0x7b*0x94+0.7999999999999972,-0x1dcc+-0x131a+0x4*0xc3d+0.3000000000000007],[-0x172a+-0xd83*-0x2+-0x375,-0x22b8+0x3a*0x1a+-0x1ce1*-0x1+0.8000000000000007],[-0xe8d*-0x1+0x7*0x38+-0xfaf+0.5,0x1a1c+-0x760*0x4+-0x6e*-0x8+0.1999999999999993],[0xbd2+-0x2335+0x17c9+0.9000000000000057,-0x1*0x27b+-0x1*0x1258+0xa6f*0x2+0.5999999999999996]],_0x5112cd=[{'name':_0x19e014(0x1da,'RjST'),'w':2.3,'pts':[[-0x1f25+0x19e*-0x8+0x2c7c+0.980000000000004,-0x12d1+-0xc3+0x13aa+0.5],[-0x527+-0x252d+0x14*0x223+0.8499999999999943,0x14a9*-0x1+-0x22b0+0x376e+0.75],[0x21bf+0x10d3+-0x1*0x3229+0.3499999999999943,0xfa3*0x1+-0x1907+0x979*0x1+0.25],[-0x3ab*-0x1+-0x38*-0x67+-0xce5*0x2+0.8499999999999943,0x2513+-0x11b4+-0x134a+0.030000000000001137],[0xc*-0xc5+-0xbd1+0x1577+0.25,0xcb6+0x7a2+0x4*-0x511+0.5199999999999996],[0x2590+0xa67*0x2+0x4*-0xe7d+0.5799999999999983,-0x1*0x18b7+-0x6*-0x2ae+0x8b7+0.28000000000000114]]},{'name':'S.\x20Đà','w':1.7,'pts':[[-0x892+-0xfae+0x1*0x18a6+0.75,-0x61*0x59+0x255*0x7+0x117c+0.3500000000000014],[0xad3+0x2389+-0x389*0xd+0.45000000000000284,0x1d10*-0x1+0x1*-0x270a+-0x1*-0x442f+0.6499999999999986],[-0x1931*0x1+-0x29*0x7f+0x2df0+0.45000000000000284,-0x2613+0x24e2+-0xa3*-0x2+0.1999999999999993],[-0x2*0xb25+-0x2*0xec3+0x1*0x3439+0.3499999999999943,-0xb*-0x344+0x43*-0x65+0x1*-0x968+0.25]]},{'name':_0x19e014(0x221,'KS(T'),'w':1.7,'pts':[[-0x177a+0x10c*0x1b+-0x463+0.9000000000000057,0x1994+0x1c*0x13+0xdca*-0x2+0.8000000000000007],[-0x121+0xbce*-0x1+-0x2ab*-0x5+0.8499999999999943,0x23e3+-0x1a7b+0x31c*-0x3+0.4200000000000017],[0x1739+0x1*-0x1891+0x1c1*0x1+0.5999999999999943,-0x24cc+0x15a3+0x53*0x2f+0.0799999999999983],[-0xf*0x239+-0x5*0x347+0x3223+0.9399999999999977,0x40*0x55+-0x5bf+-0xf6e+0.7899999999999991]]},{'name':'S.\x20Cả','w':1.7,'pts':[[0x7*-0x503+-0x15d+0x24da*0x1+0.25,-0x1ea0+-0x2620+0x44d3+0.3500000000000014],[0xd89+0x1bc*0xd+0xbe4*-0x3+0.04999999999999716,-0x161d+-0x218a+0x37b9+0.9200000000000017],[0x197*0x13+-0xaab+-0x53*0x3b+0.6800000000000068,-0xaa8+-0x1*0xfc5+0x1a7f+0.6799999999999997],[0x2a1*-0xb+0x2085+-0x331+0.769999999999996,-0xdb5+-0x1471+0x2238+0.7600000000000016]]},{'name':_0x19e014(0x4b9,'7A9B'),'w':2.6,'color':_0x19e014(0x177,'KS(T'),'pts':[[-0x15a0*-0x1+-0x2*0x416+-0xd0b+0.8199999999999932,-0x1d3b+0x1c0f+0x13d+0.8500000000000014],[0x1e1a+-0xb*0xbc+-0x159c+0.21999999999999886,-0x1dd+0x1*0x1d51+-0x1b63+0.7399999999999984],[-0x9e0+0xe9b+-0x451+0.480000000000004,0x1075+-0xa85+-0x9*0xa7+0.7100000000000009]]},{'name':_0x19e014(0x381,'RKC('),'w':2.2,'pts':[[0x1*-0x6a+-0x10d+-0x1db*-0x1+0.7999999999999972,-0x2*0x1240+-0x12c0+0x1*0x3754+0.1999999999999993],[0x21b2+0x1532+-0x1*0x367f+0.7000000000000028,-0xcb+-0xc2*-0x1a+0x96b*-0x2+0.1999999999999993],[-0x1*-0x1b55+-0x2066+-0x577*-0x1+0.5999999999999943,-0x24f7*-0x1+0xd46+-0x322c+0.9499999999999993],[-0xed3*-0x1+-0xef8+0x8d+0.7000000000000028,0x1*-0x20d5+0x8de*-0x3+0x1dc0*0x2+0.3000000000000007],[0x23ea+-0x13b0+-0xfd1+0.6500000000000057,-0x3*-0x172+0x1*0x419+-0x860+0.5],[-0x719+-0x145*0x9+0x10*0x12f,0x21ec+-0xc5*-0x9+-0x1466*0x2+0.5],[0x1f29+0x189*0x5+0x445*-0x9+0.5,0x186c+-0x1a*-0x11+-0x1a1a+0.09999999999999964],[-0x1c*0xb+-0x2b5+-0x5*-0xdd+0.9200000000000017,0x1852+-0x1*-0x53b+-0xec1*0x2+0.5500000000000007],[-0x6*-0x525+0x1*-0x2702+0x88d+0.12000000000000455,0x3*-0xad+-0x2*0x1325+0x285b+0.8499999999999996]]},{'name':_0x19e014(0x19b,'N2IR'),'w':1.9,'pts':[[0x2*-0xeda+-0x22d7+-0x40f4*-0x1+0.12000000000000455,-0xa20+-0x2423+0x2e4d+0.8499999999999996],[-0x1ca3+-0x245e+0x416a+0.7000000000000028,-0xc1*-0x1d+-0x5db*-0x1+-0x3*0x93a+0.4499999999999993],[-0x2*-0xd22+0x130*-0x13+-0x34a+0.3499999999999943,0x7*-0x25c+0x1*0xf45+-0x1*-0x149+0.22000000000000064],[-0x439*-0x1+-0x1*-0x1049+-0x506*0x4+0.7199999999999989,0x2330+0x1cd*0x1+0x3*-0xc51+0.019999999999999574]]},{'name':_0x19e014(0x2c6,'%H1m'),'w':1.9,'pts':[[-0x749*-0x3+-0x21d7+0xc65+0.12000000000000455,-0x7ef+-0x1cd1+0x24ca*0x1+0.8499999999999996],[-0x1c90+-0x8dd*0x4+0x406d*0x1+0.45000000000000284,0x1647+-0x6ad*-0x1+0x1*-0x1cea+0.34999999999999964],[-0xb60+-0x2133*0x1+0x2cfc+0.8199999999999932,-0xc00+-0x69*0x1a+0x1*0x16b4+0.019999999999999574],[-0x1191+0x1346+-0x14b+0.21999999999999886,0x1f2e+0x110b+-0x18*0x202+0.4800000000000004]]},{'name':_0x19e014(0x231,'2Sch'),'w':1.7,'pts':[[0x14ca+0x139*0x9+0x1f5f*-0x1+0.09999999999999432,0x4a9*0x7+-0x14*-0x1df+-0x4600+0.6999999999999993],[-0x8b*0x2f+0x6f*0x43+0x31d*-0x1+0.29999999999999716,0x1826+0x1*0x84f+-0x206a+0.3000000000000007],[0x2f*-0x43+-0x1e66+0x1*0x2b1d+0.8199999999999932,-0xc04+0xf76+-0x368+0.9499999999999993],[0xa*0x2a1+0x1ed8+-0x38b8+0.7800000000000011,0x15*0x9a+-0x13*-0x6b+-0x1489+0.4800000000000004]]}],_0x386b03=[{'name':_0x19e014(0x20d,'HZhi'),'lon':107.76,'lat':20.98,'r':3.2,'dx':0x7,'dy':0x3},{'name':_0x19e014(0x4d3,'7A9B'),'lon':107.73,'lat':20.13,'r':0x3,'dx':0x7,'dy':0x4},{'name':_0x19e014(0x294,'anke'),'lon':107.34,'lat':17.16,'r':2.8,'dx':0x7,'dy':0x3},{'name':_0x19e014(0x367,'JmhC'),'lon':109.12,'lat':15.38,'r':0x3,'dx':0x7,'dy':0x4},{'name':_0x19e014(0x4bc,'Ec^k'),'lon':108.94,'lat':10.52,'r':3.2,'dx':0x7,'dy':0x4},{'name':_0x19e014(0x4c9,'deuB'),'lon':109.07,'lat':9.96,'r':2.2,'dx':0x6,'dy':0x4},{'name':'QĐ.\x20Côn\x20Sơn','lon':106.6,'lat':8.69,'r':3.8,'dx':0x8,'dy':0x4},{'name':_0x19e014(0x34f,'AVQh'),'lon':103.98,'lat':10.22,'r':4.5,'dx':-(0x14b3+0x1182+-0x25ed),'dy':0x3},{'name':_0x19e014(0x13a,'Ec^k'),'lon':103.47,'lat':9.3,'r':2.6,'dx':-(-0x1*-0x1f0f+-0x2*-0x62a+-0x53*0x85),'dy':0x8},{'name':_0x19e014(0x4a2,'wQ2M'),'lon':104.88,'lat':8.38,'r':2.2,'dx':0x7,'dy':0x5}],_0x203ba5=[[-0x5ab*-0x3+-0x2*-0xed1+-0x2e34+0.5499999999999972,0x1960+0x1*-0xc2f+-0xd21+0.5300000000000011],[-0x1495+0x9b3+0xb52+0.3299999999999983,-0x1043+-0x33*-0x3+0xfba+0.8299999999999983],[0x356+0x836+-0xb1c+0.730000000000004,-0x7*-0x326+-0x3*0x74d+-0x1*0x13+0.6600000000000001],[-0x2c9+0x1529+-0x1*0x11f1+0.20000000000000284,0x1869+-0x1613+-0x247+0.7799999999999994],[-0x3fa+0x2*0x9c8+-0xf26+0.09999999999999432,-0x384*-0x3+0x529*0x2+0xa67*-0x2+0.10000000000000142]],_0x2c62b8=[{'id':_0x19e014(0x357,']m5U'),'lon':105.85,'lat':21.03,'r':9.5,'color':_0x19e014(0x489,'*5FB'),'crown':_0x19e014(0x3b9,'JmhC'),'label':_0x19e014(0x271,']m5U'),'ldx':0xe,'ldy':-(0x1*0x2fe+-0x37*0x6+-0x6*0x48),'title':_0x19e014(0x1fb,'olCt'),'body':_0x19e014(0x3c0,'@H1[')},{'id':_0x19e014(0x37a,'yI8d'),'lon':105.6,'lat':20.08,'r':0x9,'color':_0x19e014(0x238,'fFPD'),'crown':_0x19e014(0x31f,'AVQh'),'label':_0x19e014(0x2fe,'%d0*'),'ldx':0xd,'ldy':0x5,'title':_0x19e014(0x416,'#ZM$'),'body':_0x19e014(0x341,'kyYF')},{'id':_0x19e014(0x234,'[S3u'),'lon':106.26,'lat':22.67,'r':6.8,'color':_0x19e014(0x18b,'2zk$'),'label':'Cao\x20Bằng','ldx':0xa,'ldy':-(-0x98b+-0x1771*0x1+-0x1*-0x20ff),'title':_0x19e014(0x505,'Ec^k'),'body':_0x19e014(0x421,'^XGw')},{'id':_0x19e014(0x25a,'W!7A'),'lon':106.48,'lat':17.71,'r':6.8,'color':_0x19e014(0x192,'@H1['),'label':'Sông\x20Gianh','ldx':0xc,'ldy':-(-0x2*0x1174+-0x34d*0x7+0x3a08),'title':'Sông\x20Gianh\x20(tỉnh\x20Quảng\x20Trị)','body':_0x19e014(0x50b,'AVQh')},{'id':_0x19e014(0x30a,']qG5'),'lon':106.62,'lat':17.46,'r':7.2,'color':_0x19e014(0x2ac,'^XGw'),'label':_0x19e014(0x2fd,'zN(b'),'ldx':0xe,'ldy':0xa,'title':_0x19e014(0x3c9,'@H1['),'body':_0x19e014(0x112,'fFPD')},{'id':_0x19e014(0x2ec,']qG5'),'lon':107.58,'lat':16.47,'r':7.8,'color':_0x19e014(0x393,'[S3u'),'label':_0x19e014(0x3fd,'$]!w'),'ldx':0xc,'ldy':0x4,'title':'Thuận\x20Hoá\x20–\x20Thủ\x20phủ\x20Đàng\x20Trong','body':_0x19e014(0x114,'W!7A')},{'id':'phuongnam','lon':106.7,'lat':10.78,'r':7.8,'color':_0x19e014(0x3fe,'*5FB'),'label':_0x19e014(0x283,'Cyt7'),'ldx':0xc,'ldy':0x4,'title':_0x19e014(0x34d,'r&4j'),'body':'Trong\x20thời\x20gian\x20xung\x20đột\x20và\x20chia\x20cắt,\x20nhiều\x20đợt\x20di\x20dân\x20từ\x20Đàng\x20Ngoài\x20vào\x20Đàng\x20Trong\x20đã\x20đẩy\x20nhanh\x20quá\x20trình\x20khai\x20phá\x20vùng\x20đất\x20phía\x20Nam,\x20làm\x20cho\x20lãnh\x20thổ\x20Đại\x20Việt\x20được\x20mở\x20rộng.'}],_0x468d4c={'arrows-s2':[{'pts':[[-0x1*-0x51+0x30*0x4e+-0xe88+0.5999999999999943,-0x197c+0x230e*0x1+-0x97e+0.0799999999999983],[-0x1088+0x2470+-0x137e+0.09999999999999432,0x1e37+-0x1a7*0x1+-0xe3e*0x2+0.379999999999999],[-0x2*-0x8+-0x22db+0x2335+0.3499999999999943,0x1b*-0x144+-0x4ae*0x1+-0x1c5*-0x16+0.75]],'color':_0x19e014(0x14d,'W!7A'),'marker':_0x19e014(0x1b6,'N2IR'),'w':3.5},{'pts':[[0x1b34+-0x470*0x1+-0x165b+0.5499999999999972,0x3*-0x16d+-0x43*0x3b+0x13cc+0.14999999999999858],[-0xe4d+0x1*-0x1f4f+-0x9*-0x51d+0.25,0x9fc+-0xb25+0x13d+0.6499999999999986],[0x1d2c+-0x1*0x8ce+-0x13f5+0.75,-0x1*0x1b8b+0x2470+-0x8d1+0.9600000000000009]],'color':_0x19e014(0x2a1,']Pfz'),'marker':_0x19e014(0x4f0,'anke'),'w':0x3,'dash':_0x19e014(0x172,'2zk$')}],'arrows-s3':[{'pts':[[-0x9*-0x1e+0x960+-0xa05+0.8799999999999955,0x9c8+-0x16ec+0xd38+0.9499999999999993],[-0x27*0x17+0x1609*0x1+0x60a*-0x3+0.15000000000000568,0x6ed*-0x1+0x1*0x21d9+0x2*-0xd6c+0.4200000000000017],[0x8ba+-0x3*0xb59+-0xb2*-0x25+0.75,0x2*-0x9a3+0x2d+0x4cb*0x4+0.8500000000000014]],'color':_0x19e014(0x489,'*5FB'),'marker':_0x19e014(0x27c,'G@&k'),'w':0x4},{'pts':[[-0x1317+-0x41*-0x3b+0x486+0.5499999999999972,-0x773*0x4+-0x9ca+-0x1*-0x27aa+0.4499999999999993],[-0xa8e+0x7*-0x3e6+0x2642+0.75,0x4*-0x5ba+0x1*-0x2677+0x3d72+0.1999999999999993],[-0x1*0xf0c+0x2204+-0x128d+0.25,0x4b5*-0x4+-0x11b*0x1d+0x32f4+0.5]],'color':'#B91C1C','marker':_0x19e014(0x3df,'zN(b'),'w':3.4}],'arrows-s4':[{'pts':[[0xb*-0x1e9+0x9a*-0x10+0x1*0x1f0c+0.5999999999999943,0xbef+-0x1acb+-0xef0*-0x1+0.0799999999999983],[-0x1304+-0x919*-0x1+-0x2*-0x52a+0.6800000000000068,-0x224+-0xeb2+0x10ea+0.5500000000000007],[-0x13*-0x135+-0x1881+0x1fb+0.8400000000000034,-0xb43+0x1d49+-0x11f2+0.9499999999999993]],'color':_0x19e014(0x238,'fFPD'),'marker':'arrowBlue','w':4.5},{'pts':[[-0x403*-0x7+0x1*0xf4f+-0x2afb+0.8799999999999955,0x1f4a+-0x1*-0x1e73+-0x3da8+0.120000000000001],[0x1*-0x11ba+0xc95+0x1*0x58f+0.0799999999999983,0x1737*-0x1+0x1*-0x59f+-0xb*-0x2a1+0.879999999999999],[0x76b*0x3+-0x14e0*-0x1+0x87*-0x51+0.25,0x2637+0x3d3*-0x2+-0x1e7b+0.5799999999999983]],'color':'#B91C1C','marker':_0x19e014(0x278,']qG5'),'w':0x3,'dash':_0x19e014(0x1b0,']qG5')}],'arrows-s5':[{'pts':[[-0x13c1+-0x5*0x44b+0x29a1+0.8499999999999943,0x26af+0x33*0x7e+-0x3fb5*0x1+0.9499999999999993],[-0x1378+-0xd2+0x14b3+0.8499999999999943,-0x1f1a+-0x65*-0x5+0x9bc*0x3+0.3500000000000014],[0x769+-0x394+-0x36b+0.3499999999999943,-0x1f3*0x5+0x133b+0x1*-0x96b+0.7800000000000011]],'color':'#1D4ED8','marker':_0x19e014(0x295,'2Sch'),'w':0x4},{'pts':[[0x839+0x127*0xb+0x147b*-0x1+0.519999999999996,-0x21e5*-0x1+0x1c88+-0x3e5d+0.5199999999999996],[0xf93+-0x3*0xbbf+0x1414+0.45000000000000284,0xa1*0xe+-0x84b+-0x2*0x39+0.6499999999999986],[0x1115+-0xdd*-0x21+-0x41b*0xb+0.75,-0x74+0x11*0x4a+-0x464+0.620000000000001]],'color':_0x19e014(0x21a,'7A9B'),'marker':_0x19e014(0x100,'Ec^k'),'w':3.2,'dash':'6\x203'}],'arrows-s6':[{'pts':[[0xb4*-0x33+-0x1*0xa1b+0x2e62+0.6500000000000057,-0x662+0x2378+-0x1d06+0.3999999999999986],[0x2467+0x19ff+-0xc65*0x5+0.25,-0x1*-0x89+-0x17*0x92+-0x31*-0x42+0.8499999999999996],[-0x14d9+0x2*-0xb1+-0x16a7*-0x1+0.4000000000000057,0xb58+0xf4d*0x1+-0x1a9a+0.1999999999999993],[0xac5*-0x2+-0x506*0x7+0x391e+0.7800000000000011,-0x234+0x6b1*0x1+-0x473+0.7799999999999994]],'color':'#0F766E','marker':'arrowGreen','w':3.5,'dash':_0x19e014(0x4f7,']Pfz')},{'pts':[[-0x17b3+0xdb3+0xa6a+0.6500000000000057,0x1e9*0x13+-0x583*0x5+-0x3*0x2e6+0.7200000000000006],[0x1f6+0x1f8d*-0x1+-0x280*-0xc+0.8499999999999943,-0xcee+0x11*-0x1ae+0x2986+0.05000000000000071],[0xe09+0xfa8+-0x1d48+0.04999999999999716,-0x9*-0x5f+-0x14fc+0x11ae+0.3000000000000007]],'color':_0x19e014(0x517,'CPZC'),'marker':_0x19e014(0x21d,'gc6Z'),'w':3.2,'dash':_0x19e014(0x2da,'2Sch')}]};function _0x408465(_0x15e966,_0x545c27,_0x29551c){const _0x3912df=_0x19e014,_0x35bcb5=document[_0x3912df(0x1b9,'2zk$')](_0x238f04,_0x15e966);for(const _0x5ee597 in _0x545c27)_0x35bcb5[_0x3912df(0x4a7,'KS(T')](_0x5ee597,_0x545c27[_0x5ee597]);if(_0x29551c)_0x29551c['appendChild'](_0x35bcb5);return _0x35bcb5;}function _0x3a79fe(){const _0x130ec9=_0x19e014,_0x3825bb=document[_0x130ec9(0x371,'VSdG')](_0x130ec9(0x279,'VSdG'));_0x3825bb[_0x130ec9(0x113,'[S3u')]='';for(let _0x103e53=0x1*0x245b+0xcee+-0x30e5;_0x103e53<=0xaa8+0x3*-0x43b+0x27b;_0x103e53+=0x52+0x74c+0x79c*-0x1){const [_0x28eee3]=_0x995723(_0x103e53,0xa7a+0x9f7+-0x1459+0.1999999999999993),[_0x2a7011]=_0x995723(_0x103e53,-0x1*-0x1079+0x1627+0x2699*-0x1+0.5999999999999996);_0x408465(_0x130ec9(0x13f,'e)np'),{'x1':_0x28eee3[_0x130ec9(0x125,'HZhi')](0x61*0x67+-0xc62+-0x554*0x5),'y1':0x0,'x2':_0x2a7011[_0x130ec9(0x3e0,'@aIM')](0x15b5+-0x8a5+-0xd0f),'y2':0x348,'stroke':_0x130ec9(0x1af,'anke'),'stroke-width':0x1,'stroke-dasharray':'4\x204'},_0x3825bb),_0x408465('text',{'x':(_0x28eee3+(-0x2359*0x1+0x227d+0xdf*0x1))[_0x130ec9(0x4a6,'r&4j')](0x1cb2*-0x1+-0x1*0x1bcf+0x3882),'y':0xe,'class':_0x130ec9(0x179,'[S3u')},_0x3825bb)[_0x130ec9(0x520,'kyYF')]=''[_0x130ec9(0x3ee,'*5FB')](_0x103e53,'°Đ');}for(let _0x542c87=0x1*0x1c7b+-0x2428+-0x7b5*-0x1;_0x542c87<=-0x17c1+0x133*-0x17+0x336c;_0x542c87+=-0x1e*-0xa3+-0x17af+0x497*0x1){const [,_0x3e4ecf]=_0x995723(-0x4*-0x14e+-0x1*-0x230b+-0x27e1,_0x542c87);_0x408465(_0x130ec9(0x25f,'#ZM$'),{'x1':0x0,'y1':_0x3e4ecf[_0x130ec9(0x1dd,'RjST')](0x79f+0x469+0xc07*-0x1),'x2':0x3e8,'y2':_0x3e4ecf['toFixed'](-0x4b2*-0x8+0x46+-0x25d5),'stroke':_0x130ec9(0x3b2,'RKC('),'stroke-width':0x1,'stroke-dasharray':'4\x204'},_0x3825bb),_0x408465('text',{'x':0x3c6,'y':(_0x3e4ecf-(0x17*0x14e+0x4*-0x2bc+0x2b9*-0x7))['toFixed'](0x18*0x16a+-0x2*-0x728+-0x303f),'class':_0x130ec9(0x33c,'VSdG')},_0x3825bb)[_0x130ec9(0x3d7,'CPZC')]=''[_0x130ec9(0x2f2,'Rd9w')](_0x542c87,'°B');}}function _0x3d50bf(_0x3e383d){const _0x18a3aa=_0x19e014;document[_0x18a3aa(0x4b2,'W!7A')]('daiVietLand')[_0x18a3aa(0x232,'r&4j')]('d',_0x3e383d),document[_0x18a3aa(0x355,'KS(T')](_0x18a3aa(0x31c,'olCt'))[_0x18a3aa(0x3c4,'7A9B')]('d',_0x3e383d);}function _0x5384a1(){const _0x457aa6=_0x19e014,_0x9d421c=document[_0x457aa6(0x301,'JmhC')](_0x457aa6(0x2d7,'wQ2M'));_0x9d421c['innerHTML']='',[_0x5c6c3a,_0x2b33a8,_0x126ec7][_0x457aa6(0x2a4,'Z*rj')](_0x147885=>{const _0x4626c1=_0x457aa6;_0x408465(_0x4626c1(0x3dd,'%d0*'),{'d':_0x3c659c(_0x147885,!![]),'fill':_0x4626c1(0x3e4,'deuB'),'stroke':_0x4626c1(0x419,'N2IR'),'stroke-width':1.2},_0x9d421c);}),_0x3d50bf(_0x3c659c(_0x437eab,!![]));const _0x3dce61=document['getElementById'](_0x457aa6(0x4e2,'yI8d'));_0x3dce61[_0x457aa6(0x443,'y9O0')]='',[_0x284867,_0x548d25,_0x3801ec][_0x457aa6(0x49c,'%d0*')](_0xd2bcf2=>{const _0x5b4df6=_0x457aa6;_0x408465(_0x5b4df6(0x203,'2zk$'),{'d':_0x3c659c(_0xd2bcf2,![])},_0x3dce61);});}function _0x366d74(){const _0x4df3e1=_0x19e014;document[_0x4df3e1(0x4bb,'zN(b')](_0x4df3e1(0x4a9,'y9O0'))[_0x4df3e1(0x1be,'jT$4')]('d',_0x3c659c([[-0x5*-0x7c3+-0x23b8+0x2b3*-0x1,0x1*0x102a+0x1fd2+-0x2fe4+0.5],[0x1d21+-0x2133+-0x80*-0x9,0x202d*0x1+-0x23*0x34+-0x853*0x3+0.5],[0xa65+-0x1b7*0x4+-0x31b,0xd*-0x175+0x9aa+0x95b+0.14999999999999858],[0x5e*-0x1f+0xb8f*0x3+-0x16e7,-0x12c6+-0x5e7+0x18c1+0.14999999999999858]],!![])),document[_0x4df3e1(0x3e8,'G@&k')](_0x4df3e1(0x3f1,'[S3u'))[_0x4df3e1(0x23b,'AVQh')]('d',_0x3c659c([[0x82a+-0x1*0x1cbd+-0x3*-0x6fd,0x1c73+-0x5*-0x77+-0x1*0x1eb2+0.25],[-0x191a+0x206f*-0x1+-0xb*-0x545,0x624+-0x69b+0x8b+0.25],[0xf80+0x4a2+-0x1a*0xc2,0xd*0x131+-0x176b+0x7fe+0.05000000000000071],[0x5*0x757+0x1ba8+0x83*-0x7d,-0x1603+0x1258+0x3bb+0.05000000000000071]],!![])),document[_0x4df3e1(0x4bb,'zN(b')](_0x4df3e1(0x2b7,'zZmI'))['setAttribute']('d',_0x3c659c([[0x3*-0xcc7+-0x48*-0x89+0x7*0x7,0x1152+-0x4*-0x95+0x1*-0x138e+0.5],[0x8c0+-0x421*-0x7+-0x2539,-0x26e*0x1+-0x4*-0x321+0x2*-0x4ff+0.5],[0x1*0x977+0x814*0x2+-0x1931,0x2*-0x1313+-0x1b98+0x41cf+0.7100000000000009],[0x248e+-0x5*-0x25c+-0x2ff6,0x1015+0x1dfe+-0x2e02*0x1+0.7100000000000009]],!![])),document[_0x4df3e1(0x355,'KS(T')](_0x4df3e1(0x382,'wQ2M'))[_0x4df3e1(0x4a7,'KS(T')]('d',_0x3c659c([[-0x4*-0x3f+-0xd6*-0x1+-0x16e,0x20b6+0x3c*-0xa0+0x4db+0.7100000000000009],[0x3*0x64+-0xeb3+0x9*0x18d,-0x1*-0x1b5a+-0x2183+0x63a+0.7100000000000009],[-0x135e+-0x761+0x305*0x9,-0x1757+0x124+-0x163b*-0x1],[0x1979*-0x1+-0x9d*0x2+-0x13*-0x16d,-0x1*0x126+0x2130+-0x2002*0x1]],!![]));}function _0x383a2f(){const _0x2972ba=_0x19e014,_0x2b68d2=document[_0x2972ba(0x24a,'^XGw')]('riversLayer');_0x2b68d2[_0x2972ba(0x277,'N2IR')]='',_0x5112cd['forEach'](_0x4056cd=>{const _0x611b81=_0x2972ba;_0x408465('path',{'d':_0x1a12fc(_0x4056cd['pts']),'stroke-width':_0x4056cd['w'],'stroke':_0x4056cd[_0x611b81(0x106,'*5FB')]||_0x611b81(0x396,'zZmI')},_0x2b68d2);});}function _0x11e983(){const _0x551a44=_0x19e014,_0x1c0bf3=document[_0x551a44(0x4bd,'N2IR')](_0x551a44(0x261,'W!7A'));_0x1c0bf3['innerHTML']='',_0x386b03['forEach'](_0x4f1088=>{const _0x3f8353=_0x551a44,[_0x251045,_0x296f6b]=_0x995723(_0x4f1088[_0x3f8353(0x24b,'olCt')],_0x4f1088[_0x3f8353(0x298,'RjST')]);_0x408465(_0x3f8353(0x188,'Z*rj'),{'cx':_0x251045[_0x3f8353(0x165,'(7NN')](0x5f*-0x16+0x34a*0x2+0x197),'cy':_0x296f6b[_0x3f8353(0x380,']qG5')](-0x1715+-0x1*-0x529+0x11ed*0x1),'r':_0x4f1088['r'],'fill':'#EDE3C8','stroke':_0x3f8353(0x425,'y9O0'),'stroke-width':0x1},_0x1c0bf3);}),_0x203ba5['forEach'](([_0x2585dc,_0xd6b8a1])=>{const _0x3339d3=_0x551a44,[_0x2525d5,_0x5a6041]=_0x995723(_0x2585dc,_0xd6b8a1);_0x408465(_0x3339d3(0x28d,'jT$4'),{'cx':_0x2525d5[_0x3339d3(0x147,']m5U')](0x2*-0x3f3+-0x5c7+0xdae),'cy':_0x5a6041[_0x3339d3(0x3be,'N2IR')](0xf06+0x12c2+0x21c7*-0x1),'r':2.8,'fill':_0x3339d3(0x383,'deuB'),'stroke':_0x3339d3(0x110,'y9O0'),'stroke-width':0x1},_0x1c0bf3);});}function _0x5beee9(){const _0x296465=_0x19e014,_0x6c0b67=document[_0x296465(0x1c0,'zZmI')]('gianhWallLayer');_0x6c0b67[_0x296465(0x406,'JmhC')]='';const [_0x5cf836,_0x51c4df]=_0x995723(0x11c4+-0x15a+-0x1001+0.75,0xd3*0x2a+0xaa4+0x2d31*-0x1+0.7100000000000009),[_0x329c89,_0x5d8369]=_0x995723(0x1300+0x17f4+-0x2a8a+0.8499999999999943,0x1885+0x6*-0x468+0x1fc+0.7100000000000009);_0x408465(_0x296465(0x25f,'#ZM$'),{'id':_0x296465(0x50e,'!Dhc'),'x1':_0x5cf836['toFixed'](0x5*-0x438+0x28d*-0xe+0x38cf),'y1':_0x51c4df[_0x296465(0x37c,'W!7A')](-0x1de4+0x8f6+-0x17*-0xe9),'x2':_0x329c89[_0x296465(0x3be,'N2IR')](-0x20b3+-0x4fd*0x1+0x25b1),'y2':_0x5d8369[_0x296465(0x1bd,'zZmI')](-0x1*-0xb38+0x17*-0xfd+0x43*0x2c),'stroke':_0x296465(0x144,']Pfz'),'stroke-width':3.5,'stroke-dasharray':_0x296465(0x4aa,'fFPD'),'opacity':0x0},_0x6c0b67);const _0x28c741=_0x3c659c([[-0x20ef+-0x1*-0x24fb+-0x3a2+0.4200000000000017,0x1*0x1f59+0x1322+-0x2cd*0x12+0.4299999999999997],[0x2b*-0x1+-0xc45*-0x1+-0x2c*0x44+0.6200000000000045,0x2468+0x191f+-0x3d76*0x1+0.46000000000000085],[-0x6b*0x1+0x970+-0x89b*0x1+0.7199999999999989,-0x1*-0x15e1+0x1c14+0x2*-0x18f2+0.5100000000000016]],![]),_0x3c3a52=_0x408465('g',{'id':_0x296465(0x3ed,'olCt'),'opacity':0x0},_0x6c0b67);_0x408465(_0x296465(0x24f,'4u&*'),{'d':_0x28c741,'fill':_0x296465(0x417,'(7NN'),'stroke':_0x296465(0x29f,'e)np'),'stroke-width':0x6,'stroke-linecap':_0x296465(0x3a4,'HZhi')},_0x3c3a52),_0x408465(_0x296465(0x48e,'N2IR'),{'d':_0x28c741,'fill':_0x296465(0x30d,'AVQh'),'stroke':_0x296465(0x438,'@aIM'),'stroke-width':0x2,'stroke-dasharray':'4\x203','stroke-linecap':_0x296465(0x3bb,'Z*rj')},_0x3c3a52);}function _0x243772(){const _0x5670fd=_0x19e014,_0x27d8b4=document['getElementById'](_0x5670fd(0x3a5,'yI8d'));_0x27d8b4[_0x5670fd(0x4ca,'Yg(4')]='';const _0xb005cb=[{'id':_0x5670fd(0x23c,']m5U'),'lon':106.05,'lat':20.85,'r':0x1a},{'id':_0x5670fd(0x51c,'N2IR'),'lon':105.68,'lat':19.45,'r':0x1c},{'id':_0x5670fd(0x292,']m5U'),'lon':106.55,'lat':17.58,'r':0x18}];_0xb005cb[_0x5670fd(0x2a4,'Z*rj')](_0x104bb0=>{const _0x5c3ca9=_0x5670fd,[_0x292a3a,_0x56ebb1]=_0x995723(_0x104bb0[_0x5c3ca9(0x280,'^XGw')],_0x104bb0[_0x5c3ca9(0x351,'Ec^k')]);_0x408465(_0x5c3ca9(0x188,'Z*rj'),{'id':_0x104bb0['id'],'cx':_0x292a3a[_0x5c3ca9(0x4be,'jT$4')](0x2305+0x3d7*0x5+0x3637*-0x1),'cy':_0x56ebb1[_0x5c3ca9(0x45d,'#ZM$')](0x1*-0x21c1+-0x14*-0x137+0x976),'r':_0x104bb0['r'],'fill':_0x5c3ca9(0x3f2,'anke'),'stroke':_0x5c3ca9(0x40b,'RjST'),'stroke-width':0x2,'stroke-dasharray':_0x5c3ca9(0x2ad,']m5U'),'opacity':0x0},_0x27d8b4);});}function _0x259d63(){const _0x19b565=_0x19e014,_0x3e64a9=document[_0x19b565(0x307,'Cyt7')](_0x19b565(0x2be,'%d0*'));_0x3e64a9[_0x19b565(0x1e9,'fFPD')]='',Object['keys'](_0x468d4c)[_0x19b565(0x42d,'Rd9w')](_0x31a23d=>{const _0x3a650e=_0x19b565,_0x20cad8=_0x408465('g',{'id':_0x31a23d,'opacity':0x0},_0x3e64a9);_0x468d4c[_0x31a23d][_0x3a650e(0x451,'!Dhc')](_0x35ada3=>{const _0x121d8c=_0x3a650e,_0x377822={'class':_0x121d8c(0x4da,'r&4j'),'data-color':_0x35ada3[_0x121d8c(0x26f,'%d0*')],'d':_0x1a12fc(_0x35ada3[_0x121d8c(0x17d,'kyYF')]),'fill':_0x121d8c(0x315,'anke'),'stroke':_0x35ada3[_0x121d8c(0x20e,'HZhi')],'stroke-width':_0x35ada3['w'],'marker-end':'url(#'[_0x121d8c(0x4ff,'wQ2M')](_0x35ada3['marker'],')')};if(_0x35ada3[_0x121d8c(0x214,'zN(b')])_0x377822['stroke-dasharray']=_0x35ada3['dash'];_0x408465('path',_0x377822,_0x20cad8);});});}function _0x59a33b(){const _0xef035=_0x19e014,_0x3db94a=document['getElementById'](_0xef035(0x48a,'Z*rj'));_0x3db94a['innerHTML']='',_0x2c62b8[_0xef035(0x3d6,'yI8d')](_0x11b920=>{const _0xb5ce7d=_0xef035,[_0x3611f6,_0x64ea4c]=_0x995723(_0x11b920[_0xb5ce7d(0x4f5,'$]!w')],_0x11b920[_0xb5ce7d(0x44a,'2zk$')]),_0x4b410d=_0x408465('g',{'class':_0xb5ce7d(0x414,'r&4j'),'data-id':_0x11b920['id'],'tabindex':'0','role':_0xb5ce7d(0x392,'HZhi'),'aria-label':_0x11b920[_0xb5ce7d(0x36e,'RjST')]},_0x3db94a);_0x408465('circle',{'cx':_0x3611f6[_0xb5ce7d(0x2ce,'CPZC')](0x65d+-0x474+0x1*-0x1e8),'cy':_0x64ea4c['toFixed'](-0x8*-0x1d1+-0x2*-0xb03+-0x248d),'r':0x13,'fill':'transparent'},_0x4b410d),_0x408465(_0xb5ce7d(0x254,'[S3u'),{'class':'hs-ring','cx':_0x3611f6[_0xb5ce7d(0x3af,'VSdG')](0x1a27+-0x20ff+-0x6d9*-0x1),'cy':_0x64ea4c['toFixed'](-0x53f*-0x4+-0x832+-0xcc9),'r':_0x11b920['r'],'fill':_0x11b920['color'],'stroke':'#FFF','stroke-width':2.2},_0x4b410d);if(_0x11b920[_0xb5ce7d(0x218,'olCt')]){const _0x561d1d='M\x20'[_0xb5ce7d(0x3ee,'*5FB')]((_0x3611f6-(-0x687+-0x907*-0x4+-0x1d90+0.5))[_0xb5ce7d(0x45e,'yI8d')](0x1*-0x161b+-0x20*0x11c+0x6*0x99a),'\x20')[_0xb5ce7d(0x10a,'jT$4')]((_0x64ea4c+(-0x104f+0x3*0x305+0x743))[_0xb5ce7d(0x1eb,'RKC(')](0x94d*0x3+-0xc0c+-0x1*0xfda),_0xb5ce7d(0x1e0,'kyYF'))[_0xb5ce7d(0x1c7,']qG5')]((_0x3611f6-(-0x7e1*0x2+0x1*0x655+-0x3e*-0x27+0.5))[_0xb5ce7d(0x439,'wQ2M')](0xb*0x37f+-0x1*0x142+0x19e*-0x17),'\x20')[_0xb5ce7d(0x239,'anke')]((_0x64ea4c-(0x868+-0x3e0+-0x485))['toFixed'](-0x1713+-0x13e+0x1852),_0xb5ce7d(0x49e,'@aIM'))['concat']((_0x3611f6-(-0x22*-0x5+0x1*-0x221+0x1*0x179+0.5))[_0xb5ce7d(0x1a5,'Yg(4')](0x2362+0x124b+0x4*-0xd6b),'\x20')[_0xb5ce7d(0x460,'RjST')](_0x64ea4c[_0xb5ce7d(0x37c,'W!7A')](-0x2fb+-0x2e7+-0xb*-0x89),_0xb5ce7d(0x41c,'*5FB'))[_0xb5ce7d(0x488,'CPZC')](_0x3611f6['toFixed'](-0xfa4+-0x367*-0x7+-0x82c),'\x20')['concat']((_0x64ea4c-(0x5*0x39a+-0x818+-0x9e5))[_0xb5ce7d(0x1eb,'RKC(')](-0x2369+-0x1737+0x138b*0x3),_0xb5ce7d(0x2a8,'W!7A'))[_0xb5ce7d(0x12e,'zZmI')]((_0x3611f6+(0x1*0x1bbb+0xadd+-0x382*0xb+0.5))[_0xb5ce7d(0x2d5,'e)np')](0x334+0x10aa+-0x13dd*0x1),'\x20')['concat'](_0x64ea4c[_0xb5ce7d(0x3a0,'Ec^k')](0xd8b+-0x5b7*0x5+0xf09),_0xb5ce7d(0x233,'2Sch'))[_0xb5ce7d(0x460,'RjST')]((_0x3611f6+(0x3f5*-0x2+0x1dcf+0x64*-0x38+0.5))[_0xb5ce7d(0x226,'KS(T')](0x383*0x4+-0x1297+0x48c*0x1),'\x20')[_0xb5ce7d(0x4a3,'r&4j')]((_0x64ea4c-(-0x936+0x1c81+-0x1348))[_0xb5ce7d(0x455,'fFPD')](0xb0e+0x790+-0x129d),_0xb5ce7d(0x2e5,'!Dhc'))[_0xb5ce7d(0x43e,'AVQh')]((_0x3611f6+(0x253c+0x3cb+-0x2902+0.5))[_0xb5ce7d(0x2bc,'2zk$')](-0x6*-0xfc+-0x232e+0x1*0x1d47),'\x20')[_0xb5ce7d(0x4c4,'kyYF')]((_0x64ea4c+(0x195c+-0xc57+-0xd02))['toFixed'](0x1*0x1362+0x1273*0x1+-0xc*0x327),'\x20Z');_0x408465(_0xb5ce7d(0x3a7,'Zasr'),{'d':_0x561d1d,'fill':_0x11b920[_0xb5ce7d(0x526,'JmhC')]},_0x4b410d);}});}function _0x298664(){const _0x281e12=_0x19e014,_0x59f584=document[_0x281e12(0x122,'#ZM$')](_0x281e12(0x12d,'7A9B'));_0x59f584[_0x281e12(0x157,'olCt')]='';const _0x5d88ed=[{'txt':'TRUNG\x20QUỐC','lon':109.2,'lat':0x17,'size':0xe,'ls':1.5},{'txt':'LÀO','lon':103.3,'lat':18.9,'size':0xd,'ls':0x1},{'txt':_0x281e12(0x2d1,'y9O0'),'lon':100.8,'lat':15.6,'size':0xd,'ls':0x1},{'txt':_0x281e12(0x1a9,'7A9B'),'lon':103.5,'lat':12.7,'size':0xd,'ls':0x1},{'txt':_0x281e12(0x3c5,']qG5'),'lon':103.5,'lat':21.4,'size':10.5,'fill':_0x281e12(0x30e,'2Sch')}];_0x5d88ed[_0x281e12(0x1d9,'CPZC')](_0x208e5f=>{const _0x304a5c=_0x281e12,[_0x21865c,_0x589122]=_0x995723(_0x208e5f[_0x304a5c(0x23e,'G@&k')],_0x208e5f[_0x304a5c(0x298,'RjST')]),_0x289884=_0x408465(_0x304a5c(0x485,'yI8d'),{'x':_0x21865c['toFixed'](-0x1ca*0x7+0x1a82+-0xdfb),'y':_0x589122['toFixed'](0x174e+-0x1c*0x125+0x8bf),'class':'map-lbl','font-size':_0x208e5f[_0x304a5c(0x1c4,'7A9B')]},_0x59f584);if(_0x208e5f['ls'])_0x289884[_0x304a5c(0x1ca,'(7NN')](_0x304a5c(0x4e0,'Rd9w'),_0x208e5f['ls']);if(_0x208e5f[_0x304a5c(0x282,'(7NN')])_0x289884[_0x304a5c(0x43a,'Z*rj')](_0x304a5c(0x48b,'fFPD'),_0x208e5f[_0x304a5c(0x2b6,'Ec^k')]);_0x289884[_0x304a5c(0x424,'gc6Z')]=_0x208e5f[_0x304a5c(0x41d,'r&4j')];});const [_0x3dbddb,_0x379d59]=_0x995723(0x139c+0xcb*-0x25+-0x4*-0x289,0x2499*0x1+-0x1eed+-0x1*0x599+0.1999999999999993),_0x2ba5f4=_0x408465('text',{'id':'lbl-dangngoai','x':_0x3dbddb[_0x281e12(0x316,'gc6Z')](-0xf2*-0x16+0xad*0x39+-0x3b50),'y':_0x379d59[_0x281e12(0x1b1,'[S3u')](-0xced*-0x1+-0x14e0*0x1+0x7f4),'class':_0x281e12(0x248,'RjST'),'font-size':12.5,'fill':_0x281e12(0x466,'[S3u'),'transform':_0x281e12(0x2e9,'$]!w')[_0x281e12(0x22c,'JmhC')](_0x3dbddb['toFixed'](0xc77+-0x1*-0x18df+-0x1f7*0x13),'\x20')[_0x281e12(0x4c4,'kyYF')](_0x379d59[_0x281e12(0x34e,'zN(b')](0x1*0xafc+0xe3*-0x5+0x68c*-0x1),')')},_0x59f584);_0x2ba5f4[_0x281e12(0x20f,']m5U')]='ĐÀNG\x20NGOÀI';const [_0x1128f6,_0x513b68]=_0x995723(0x3*0x209+0x21a3+-0x1*0x2752+0.09999999999999432,0x22b*0x1+0xd08+-0x1*0xf25+0.3000000000000007),_0x4dfb3a=_0x408465(_0x281e12(0x2dd,'@aIM'),{'id':'lbl-dangtrong','x':_0x1128f6[_0x281e12(0x4be,'jT$4')](0x11af*0x2+-0xe5f+-0x14fe*0x1),'y':_0x513b68['toFixed'](-0x37*-0x5a+0xe*0x10+0x1435*-0x1),'class':'map-lbl','font-size':12.5,'fill':_0x281e12(0x1fe,'zZmI'),'transform':_0x281e12(0x472,'RKC(')[_0x281e12(0x4f1,'[S3u')](_0x1128f6[_0x281e12(0x165,'(7NN')](0x1*0xb55+0x2349+0x2e9d*-0x1),'\x20')['concat'](_0x513b68[_0x281e12(0x45d,'#ZM$')](0x239c+0x26a7*-0x1+0x1a*0x1e),')')},_0x59f584);_0x4dfb3a[_0x281e12(0x4f3,'(7NN')]=_0x281e12(0x287,'G@&k'),_0x2c62b8[_0x281e12(0x22f,'W!7A')](_0x3a5fa3=>{const _0x4afd30=_0x281e12,[_0x234da7,_0x4dde37]=_0x995723(_0x3a5fa3['lon'],_0x3a5fa3[_0x4afd30(0x479,'7A9B')]);_0x408465(_0x4afd30(0x4c3,'e)np'),{'x':(_0x234da7+_0x3a5fa3[_0x4afd30(0x478,'fFPD')])['toFixed'](-0xe99+-0x21dc+0x3076),'y':(_0x4dde37+_0x3a5fa3['ldy'])[_0x4afd30(0x21e,'Rd9w')](0xc41*0x2+-0x151a+-0x367),'class':'map-lbl','font-size':0xb,'fill':_0x3a5fa3[_0x4afd30(0x468,'4u&*')]},_0x59f584)[_0x4afd30(0x291,'fFPD')]=_0x3a5fa3[_0x4afd30(0x272,']Pfz')];});const _0x56eeb5=[{'txt':'S.\x20Hồng','lon':104.55,'lat':21.85},{'txt':_0x281e12(0x300,'Rd9w'),'lon':103.55,'lat':21.48},{'txt':_0x281e12(0x221,'KS(T'),'lon':104.6,'lat':20.52},{'txt':'S.\x20Cả','lon':104.65,'lat':19.02},{'txt':_0x281e12(0x124,'olCt'),'lon':103.85,'lat':17.55},{'txt':_0x281e12(0x368,'Rd9w'),'lon':106.05,'lat':10.35},{'txt':_0x281e12(0x28c,'2zk$'),'lon':105.35,'lat':9.85},{'txt':_0x281e12(0x4ea,'KS(T'),'lon':107.25,'lat':11.42}];_0x56eeb5[_0x281e12(0x242,'^XGw')](_0x29a2dd=>{const _0x24492d=_0x281e12,[_0x6d0d4b,_0x3a8856]=_0x995723(_0x29a2dd[_0x24492d(0x47c,'RjST')],_0x29a2dd[_0x24492d(0x3d3,'[S3u')]);_0x408465(_0x24492d(0x458,'fFPD'),{'x':_0x6d0d4b[_0x24492d(0x3a0,'Ec^k')](-0x1*-0xcaf+0x1936+-0x25e4),'y':_0x3a8856['toFixed'](-0x186a+-0x1*0xaba+0x3*0xbb7),'class':_0x24492d(0x185,'KS(T')},_0x59f584)['textContent']=_0x29a2dd['txt'];});const [_0x1aa7a9,_0x2ee408]=_0x995723(0x27*0x73+0x8*-0x112+-0x73*0x13+0.09999999999999432,0xb05+-0x9*-0x24e+0x9c*-0x34+0.8000000000000007);_0x408465(_0x281e12(0x46d,'#ZM$'),{'x':_0x1aa7a9[_0x281e12(0x47e,'4u&*')](0x24eb+0xc73*0x1+-0x315d),'y':_0x2ee408[_0x281e12(0x45d,'#ZM$')](0x1cd9*0x1+-0x143*0xb+-0x1*0xef7),'class':'sea-lbl','font-size':0xd,'transform':_0x281e12(0x512,'VSdG')[_0x281e12(0x43d,'gc6Z')](_0x1aa7a9['toFixed'](-0x20ec+-0x1949+0x1*0x3a36),'\x20')[_0x281e12(0x3ee,'*5FB')](_0x2ee408[_0x281e12(0x3aa,'kyYF')](-0xa7+0x1fc5*0x1+0x3*-0xa5f),')')},_0x59f584)[_0x281e12(0x17c,'@H1[')]='VỊNH\x20BẮC\x20BỘ';const [_0x385c14,_0x21fba0]=_0x995723(0x4*0x944+-0x263*0x3+-0x1d79+0.7999999999999972,-0x24ba+0xfec*-0x1+0x34b3+0.40000000000000036);_0x408465(_0x281e12(0x386,'HZhi'),{'x':_0x385c14[_0x281e12(0x4d7,'deuB')](-0x5a2*-0x4+-0x6d*-0xb+-0x1b36),'y':_0x21fba0[_0x281e12(0x2b3,'%d0*')](-0x2*0x664+0x49*-0x1e+0x1557),'class':_0x281e12(0x3d0,'%d0*'),'font-size':0x10,'transform':_0x281e12(0x43c,'y9O0')[_0x281e12(0x377,'4u&*')](_0x385c14[_0x281e12(0x34e,'zN(b')](-0x185*-0x6+0x1ff2+-0x1*0x290f),'\x20')[_0x281e12(0x3ee,'*5FB')](_0x21fba0[_0x281e12(0x36a,'xoki')](-0x17a9+-0xa81*0x3+0x372d),')')},_0x59f584)[_0x281e12(0x444,'y9O0')]=_0x281e12(0x4a1,'gc6Z');const [_0x26f021,_0x1d9fbc]=_0x995723(0x2677+0xce5+-0x32f7*0x1+0.20000000000000284,-0x8+0x2395+0x4*-0x8e1+0.5999999999999996);_0x408465(_0x281e12(0x346,'7A9B'),{'x':_0x26f021[_0x281e12(0x3aa,'kyYF')](0x1773+0x43c+-0x1bae),'y':_0x1d9fbc['toFixed'](0x10c2+0x1888+0x10f*-0x27),'class':_0x281e12(0x480,'N2IR'),'font-size':0xc},_0x59f584)['textContent']='VỊNH\x20THÁI\x20LAN';const [_0x365b61,_0x5d0231]=_0x995723(0x2c5+-0x7af*0x4+0x9e*0x2e+0.09999999999999432,-0x2*-0xc+-0x13b1+0x4eb*0x4+0.1999999999999993);_0x408465(_0x281e12(0x3a2,'RjST'),{'x':_0x365b61['toFixed'](-0x8d*0x5+0xa8+0x21a),'y':_0x5d0231[_0x281e12(0x3be,'N2IR')](0x4e1*0x6+0xcbb+0x380*-0xc),'class':_0x281e12(0x28f,'zZmI'),'font-size':10.5},_0x59f584)['textContent']=_0x281e12(0x2ca,'deuB'),_0x386b03[_0x281e12(0x101,'Cyt7')](_0x16a1d9=>{const _0x5e7af1=_0x281e12,[_0x56a60d,_0x465c54]=_0x995723(_0x16a1d9[_0x5e7af1(0x35c,'e)np')],_0x16a1d9['lat']);_0x408465(_0x5e7af1(0x2d8,'%H1m'),{'x':(_0x56a60d+_0x16a1d9['dx'])['toFixed'](0x5bb+-0x10a7+-0x1*-0xaed),'y':(_0x465c54+_0x16a1d9['dy'])[_0x5e7af1(0x125,'HZhi')](0x2*-0x751+0x512+0x991),'class':_0x5e7af1(0x308,'Ec^k'),'font-size':9.3},_0x59f584)[_0x5e7af1(0x264,']Pfz')]=_0x16a1d9['name'];});const [_0x5c4b6d,_0x5f5cbc]=_0x995723(0x4*-0x494+-0x1b65+0x2e24+0.29999999999999716,0x13*-0x1b5+-0x1207+0x3285+0.4499999999999993);_0x408465('text',{'x':_0x5c4b6d[_0x281e12(0x349,'!Dhc')](-0x132e*0x2+0x55c+0x2101),'y':_0x5f5cbc[_0x281e12(0x475,'%H1m')](-0x2105+-0x1*-0x9a3+-0x1763*-0x1),'class':_0x281e12(0x50d,'olCt'),'font-size':10.2,'fill':_0x281e12(0x3a1,'yI8d')},_0x59f584)[_0x281e12(0x3d7,'CPZC')]=_0x281e12(0x432,'N2IR'),_0x408465(_0x281e12(0x246,'*5FB'),{'x':(_0x5c4b6d-(0x76*0x2c+-0x3b2*-0x8+0x4*-0xc73))[_0x281e12(0x31a,'*5FB')](-0x35c*0x7+-0x1f*0x89+0x22*0x12e),'y':(_0x5f5cbc+(-0x4f*-0x3d+-0x1f01*0x1+0x61d*0x2))['toFixed'](-0x23e3+0x1553+0xe91),'class':'map-lbl','font-size':8.6,'fill':_0x281e12(0x1aa,'r&4j')},_0x59f584)[_0x281e12(0x4b0,'xoki')]=_0x281e12(0x3fc,'VSdG');const [_0x73a8a2,_0x3823e4]=_0x995723(-0x19eb+0x59*0x52+-0x22a+0.45999999999999375,-0x2661+-0x2046+-0x9*-0x7db+0.8800000000000008);_0x408465(_0x281e12(0x3b3,'AVQh'),{'x':(_0x73a8a2+(-0x22c9+-0x2066+0x219b*0x2))[_0x281e12(0x45e,'yI8d')](-0x5a7*0x6+0x2*-0x2a5+-0x2735*-0x1),'y':_0x3823e4[_0x281e12(0x16e,'$]!w')](0x257*0x7+-0xc5b*-0x1+0x1cbb*-0x1),'class':'map-lbl','font-size':9.3},_0x59f584)['textContent']=_0x281e12(0x1e7,'xoki');const [_0x1a537a,_0x5f0754]=_0x995723(-0x1ff+0xc0*-0x30+-0x153*-0x1d+0.8299999999999983,-0x2025+0x4*-0x739+0x3d11+0.5600000000000005);_0x408465(_0x281e12(0x29b,'Cyt7'),{'x':(_0x1a537a-(0x13fc*0x1+0x2296+-0x365c*0x1))[_0x281e12(0x36a,'xoki')](0x1b5e+-0x1085+-0xad8),'y':(_0x5f0754+(-0x16b5+0x1255+0x232*0x2))[_0x281e12(0x3f0,'JmhC')](0xc9d*-0x3+0x59e*-0x4+-0xc10*-0x5),'class':'map-lbl','font-size':9.3},_0x59f584)['textContent']=_0x281e12(0x450,'deuB');}function _0x1f3ad1(_0x39fb10,_0x1877a9){const _0x1efab2=_0x19e014,_0x5cca06=document[_0x1efab2(0x4ef,']m5U')](_0x1efab2(0x35b,'2Sch'));_0x5cca06[_0x1efab2(0x37d,'7A9B')]='';let _0x90432b;_0x39fb10&&_0x1877a9?_0x90432b=_0x1877a9(_0x39fb10):_0x90432b=_0x437eab[_0x1efab2(0x4bf,'Cyt7')]((_0x518bf8,_0x5758e4)=>{const _0x4936f2=_0x1efab2,[_0x1841b8,_0x1796e4]=_0x57bead(_0x518bf8[-0x145*0x1+0x2637*-0x1+-0x4c*-0x85],_0x518bf8[0x2203+-0xcf2+-0x1510]);return(_0x5758e4===0xaaf+-0x2*-0x134e+-0x314b?'M\x20':'L\x20')+_0x1841b8[_0x4936f2(0x3ae,'Cyt7')](0x1574+0x2292+0x1*-0x3805)+'\x20'+_0x1796e4[_0x4936f2(0x27e,'AVQh')](0x124d+-0x1cd2+0xa86);})[_0x1efab2(0x19c,'$]!w')]('\x20')+'\x20Z';_0x408465(_0x1efab2(0x25c,'olCt'),{'id':'insetVnPath','d':_0x90432b,'fill':'#FDE68A','stroke':_0x1efab2(0x31d,'RjST'),'stroke-width':0x1},_0x5cca06),_0x203ba5[_0x1efab2(0x389,'jT$4')](([_0x40c365,_0x4921bb])=>{const _0x4a23c5=_0x1efab2,[_0x381571,_0x4a311d]=_0x57bead(_0x40c365,_0x4921bb);_0x408465(_0x4a23c5(0x2a2,'$]!w'),{'cx':_0x381571[_0x4a23c5(0x380,']qG5')](-0x78f+0x1*-0xbcf+-0x227*-0x9),'cy':_0x4a311d[_0x4a23c5(0x2c2,'olCt')](-0x73f+0xc*-0xb4+0xfb0),'r':1.8,'fill':'#B45309'},_0x5cca06);});const [_0x65ce7,_0x3a45eb]=_0x57bead(-0x12bf*-0x2+0xa8*0x1d+0x1c0b*-0x2,-0x197b+-0x13*0x121+0x2efe);_0x408465(_0x1efab2(0x23d,'xoki'),{'x':(_0x65ce7-(0x1567+0x567+0x1*-0x1ac2))[_0x1efab2(0x2b3,'%d0*')](-0x9dc+-0xa5e*0x3+0x28f7*0x1),'y':(_0x3a45eb+(0x15b9*-0x1+0x13f3+0x1d3))[_0x1efab2(0x27e,'AVQh')](0x7d8+0x772*-0x1+-0x65),'font-size':8.2,'font-weight':0x2bc,'fill':_0x1efab2(0x1de,'RKC(')},_0x5cca06)[_0x1efab2(0x4c0,'e)np')]=_0x1efab2(0x25d,'jT$4');const _0x1361f9=[[0x47*0x71+0xfea+0x1769*-0x2+0.9200000000000017,0x3*-0x3a6+-0x184c+-0xa*-0x387+0.6500000000000004],[0x1*-0x167e+-0x1ce5+0x33d3+0.9000000000000057,-0xa9c*0x2+-0x1fcc+0x350d+0.8499999999999996],[-0x1*0x1da5+0x10*-0x2f+0x2107+0.35999999999999943,-0x1c9d+0x1db9*-0x1+-0x20*-0x1d3+0.3800000000000008],[0x1426*-0x1+-0x1bb+-0x3*-0x771+0.6500000000000057,-0xe*0x175+-0x609+-0x10f*-0x19+0.8699999999999992],[-0x3*-0x62b+-0x1a02+0x7f2+0.8400000000000034,0x2122*0x1+-0x7c3+-0x1954+0.05000000000000071]];_0x1361f9[_0x1efab2(0x2f9,'xoki')](([_0x22eb37,_0x561dc8])=>{const _0xed2890=_0x1efab2,[_0x3b527b,_0x543f45]=_0x57bead(_0x22eb37,_0x561dc8);_0x408465(_0xed2890(0x49f,'#ZM$'),{'cx':_0x3b527b['toFixed'](-0xdf0+-0x578+-0x1*-0x1369),'cy':_0x543f45[_0xed2890(0x147,']m5U')](-0x20+-0x187a+0x189b),'r':1.8,'fill':'#B45309'},_0x5cca06);});const [_0x146b73,_0x258c41]=_0x57bead(-0x110f+0x1b7d+-0x9fd+0.29999999999999716,0xcbe+0x1*0x16b7+-0x4*0x8db+0.8000000000000007);_0x408465(_0x1efab2(0x335,'Yg(4'),{'x':(_0x146b73-(0x21b3+-0x285+-0x1*0x1f1a))[_0x1efab2(0x125,'HZhi')](0xd3e+-0x2029+-0x4bb*-0x4),'y':(_0x258c41+(0xee*0xf+0x1*-0x172f+-0x1*-0x94f))[_0x1efab2(0x16e,'$]!w')](0xa4*-0x29+-0xa54*-0x1+0xff1),'font-size':8.2,'font-weight':0x2bc,'fill':_0x1efab2(0x142,'[S3u')},_0x5cca06)[_0x1efab2(0x36f,'yI8d')]=_0x1efab2(0x1e6,'#ZM$'),_0x408465('text',{'x':(_0x146b73-(0x165+-0x1654+0x14ff))[_0x1efab2(0x2b3,'%d0*')](0x10a8+0x1f7b*0x1+-0x3022),'y':(_0x258c41+(-0x1081+-0x4a9*0x7+0x4*0xc4f))[_0x1efab2(0x2d5,'e)np')](-0x1*-0x2051+0x1*-0xc49+-0x1407),'font-size':7.5,'fill':_0x1efab2(0x434,'%H1m')},_0x5cca06)[_0x1efab2(0x13b,'N2IR')]='(Khánh\x20Hoà)';const [_0x536293,_0x873c76]=_0x57bead(-0x3*-0xc3b+-0x805+0x96b*-0x3+0.5999999999999943,-0x2179*-0x1+-0x2*-0x10d1+-0x430d+0.5);_0x408465(_0x1efab2(0x46d,'#ZM$'),{'x':_0x536293[_0x1efab2(0x2ce,'CPZC')](0x32b*-0x7+-0xcbe+0x22ec),'y':_0x873c76['toFixed'](0x1b4f*0x1+0x1ea4+-0x2*0x1cf9),'font-size':8.5,'font-weight':0x320,'fill':_0x1efab2(0x453,'deuB'),'transform':_0x1efab2(0x4d1,'2zk$')['concat'](_0x536293[_0x1efab2(0x3aa,'kyYF')](0x1104+0x1ba5+0x2ca8*-0x1),'\x20')[_0x1efab2(0x2b1,'@H1[')](_0x873c76['toFixed'](0xb9d+-0x190e*-0x1+-0x24aa),')')},_0x5cca06)['textContent']=_0x1efab2(0x50c,'e)np');const [_0x3a37fe,_0x244ef3]=_0x57bead(-0x1fcc+0xce7+-0x7*-0x2c3+0.5,-0x80f*0x3+0x1a2c+-0x1f2);_0x408465(_0x1efab2(0x219,'%d0*'),{'x':_0x3a37fe[_0x1efab2(0x3f3,'G@&k')](-0x225d+0x11*-0x143+-0x1*-0x37d1),'y':_0x244ef3[_0x1efab2(0x4be,'jT$4')](0x11*0x2+-0x253a+0x2519*0x1),'font-size':9.2,'font-weight':0x2bc,'font-style':'italic','fill':_0x1efab2(0x486,']Pfz'),'transform':'rotate(-48\x20'['concat'](_0x3a37fe['toFixed'](-0x124b+-0x8ec+0x1*0x1b38),'\x20')[_0x1efab2(0x27f,'@aIM')](_0x244ef3['toFixed'](0x1c54+-0x1d*-0x157+-0x432e),')')},_0x5cca06)[_0x1efab2(0x379,'4u&*')]=_0x1efab2(0x258,'N2IR'),_0x408465(_0x1efab2(0x1b7,'olCt'),{'x':0xa,'y':0xdc,'font-size':7.5,'fill':_0x1efab2(0x180,'2zk$')},_0x5cca06)[_0x1efab2(0x4b0,'xoki')]=_0x1efab2(0x2f8,'RjST');}function _0x22afe4(_0x59c668,_0x10fd2e){return new Promise((_0x261975,_0x561645)=>{const _0x1d7ca1=a0_0x2f78,_0x174a43=document[_0x1d7ca1(0x15d,'%H1m')](_0x1d7ca1(0x10e,'Yg(4'));_0x174a43[_0x1d7ca1(0x497,'gc6Z')]=_0x59c668,_0x174a43['async']=!![];const _0x73c63d=setTimeout(()=>{const _0x62546d=_0x1d7ca1;_0x174a43[_0x62546d(0x327,'4u&*')](),_0x561645(new Error(_0x62546d(0x311,'Rd9w')));},_0x10fd2e);_0x174a43[_0x1d7ca1(0x39a,']qG5')]=()=>{clearTimeout(_0x73c63d),_0x261975();},_0x174a43[_0x1d7ca1(0x16f,'RjST')]=()=>{const _0x37d78c=_0x1d7ca1;clearTimeout(_0x73c63d),_0x174a43[_0x37d78c(0x1e4,'JmhC')](),_0x561645(new Error(_0x37d78c(0x17e,'(7NN')));},document[_0x1d7ca1(0x324,'$]!w')][_0x1d7ca1(0x11c,'zZmI')](_0x174a43);});}async function _0x1e9402(){const _0x2ff143=_0x19e014;try{await _0x22afe4('https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js',-0x104b+-0x833*0x1+-0xa*-0x3d1),await _0x22afe4(_0x2ff143(0x34b,'HZhi'),-0x608+-0x678+0x1a2c);const _0x385233=new AbortController(),_0x174d6a=setTimeout(()=>_0x385233[_0x2ff143(0x4cb,'VSdG')](),0x4f*0x59+0x1be1+-0x1f*0x148),_0x1c38c8=await fetch(_0x2ff143(0x397,'@aIM'),{'signal':_0x385233[_0x2ff143(0x2dc,'4u&*')]});clearTimeout(_0x174d6a);if(!_0x1c38c8['ok'])return;const _0x4f7caa=await _0x1c38c8['json'](),_0x35620c=topojson['feature'](_0x4f7caa,_0x4f7caa[_0x2ff143(0x4f2,'RjST')][_0x2ff143(0x184,'!Dhc')])[_0x2ff143(0x289,'$]!w')],_0x125887=d3[_0x2ff143(0x118,'N2IR')]()[_0x2ff143(0x3b0,'*5FB')]([_0x1bd3d6,_0x5be9fd])[_0x2ff143(0x1a2,'Yg(4')](_0x3efd37)[_0x2ff143(0x46a,'%H1m')]([_0x486415,_0x149ff6]),_0x5822f2=d3[_0x2ff143(0x26b,'2zk$')]()['projection'](_0x125887),_0x599b52=new Set([_0x2ff143(0x504,'G@&k'),'418','116',_0x2ff143(0x1f3,'CPZC'),'104']),_0x38d370=_0x35620c[_0x2ff143(0x1a1,'AVQh')](_0x2d1d94=>String(_0x2d1d94['id'])===_0x2ff143(0x465,'zZmI'));if(!_0x38d370)return;const _0x22197b=document['getElementById'](_0x2ff143(0x2d7,'wQ2M'));_0x22197b[_0x2ff143(0x437,'*5FB')]='',_0x35620c[_0x2ff143(0x332,'7A9B')](_0x40df67=>_0x599b52[_0x2ff143(0x303,'AVQh')](String(_0x40df67['id'])))[_0x2ff143(0x513,'anke')](_0x240ce5=>{const _0x5dc879=_0x2ff143;_0x408465(_0x5dc879(0x229,'r&4j'),{'d':_0x5822f2(_0x240ce5),'fill':_0x5dc879(0x1b4,']qG5'),'stroke':_0x5dc879(0x32f,'7A9B'),'stroke-width':1.1},_0x22197b);});const _0x199be9=_0x5822f2(_0x38d370);if(_0x199be9){_0x3d50bf(_0x199be9);const _0xd3b480=topojson[_0x2ff143(0x360,'$]!w')](_0x4f7caa,_0x4f7caa[_0x2ff143(0x456,'deuB')][_0x2ff143(0x259,'wQ2M')],(_0x56fb04,_0xba84f2)=>_0x56fb04!==_0xba84f2),_0x4ab24a=document['getElementById']('bordersLayer');_0x4ab24a[_0x2ff143(0x197,'gc6Z')]='',_0x408465('path',{'d':_0x5822f2(_0xd3b480)},_0x4ab24a);const _0x3fbca0=d3[_0x2ff143(0x525,'deuB')]()['center']([_0x3566c8,0x88b+-0x26af+0x1e33+0.5999999999999996])['scale'](_0x16d64d)[_0x2ff143(0x1c9,'zZmI')]([0x1826*0x1+-0x5*-0x699+-0x38c3,-0x1*-0x2359+0x158+0x2*-0x121f]);_0x1f3ad1(_0x38d370,d3['geoPath']()[_0x2ff143(0x4dd,'yI8d')](_0x3fbca0)),document['getElementById']('geoSourceTag')[_0x2ff143(0x291,'fFPD')]=_0x2ff143(0x1b3,'JmhC');}}catch(_0x2af23a){}}const _0x13d03d=[{'year':_0x19e014(0x464,'e)np'),'pill':_0x19e014(0x105,'y9O0'),'title':'Vương\x20triều\x20Mạc\x20ra\x20đời','desc':'Đầu\x20thế\x20kỉ\x20XVI\x20nhà\x20Lê\x20khủng\x20hoảng.\x20Năm\x201527,\x20Mạc\x20Đăng\x20Dung\x20ép\x20vua\x20Lê\x20nhường\x20ngôi,\x20lập\x20ra\x20Triều\x20Mạc\x20tại\x20Thăng\x20Long\x20(Đông\x20Kinh),\x20thực\x20hiện\x20chính\x20sách\x20ổn\x20định\x20đất\x20nước.','mac':0.9,'nam':0x0,'ngoai':0x0,'trong':0x0,'gianh':0x0,'luy':0x0,'bz':[],'arrows':[],'focus':_0x19e014(0x2c9,'e)np')},{'year':_0x19e014(0x378,'^XGw'),'pill':_0x19e014(0x44e,'@aIM'),'title':_0x19e014(0x366,'Yg(4'),'desc':_0x19e014(0x41a,'#ZM$'),'mac':0.95,'nam':0.95,'ngoai':0x0,'trong':0x0,'gianh':0x0,'luy':0x0,'bz':[],'arrows':[],'focus':_0x19e014(0x487,'JmhC')},{'year':_0x19e014(0x190,'fFPD'),'pill':'1533–70','title':'Giai\x20đoạn\x20hai\x20bên\x20cầm\x20cự','desc':'Quân\x20Nam\x20triều\x20xây\x20dựng\x20căn\x20cứ\x20ở\x20vùng\x20Thanh\x20–\x20Nghệ,\x20tấn\x20công\x20vùng\x20Sơn\x20Nam\x20và\x20trung\x20du,\x20đồng\x20bằng\x20Bắc\x20Bộ\x20nhưng\x20chưa\x20thay\x20đổi\x20được\x20cục\x20diện.','mac':0.85,'nam':0.9,'ngoai':0x0,'trong':0x0,'gianh':0x0,'luy':0x0,'bz':[_0x19e014(0x1d3,'2Sch')],'arrows':['arrows-s2'],'focus':_0x19e014(0x507,'7A9B')},{'year':_0x19e014(0x1a7,'fFPD'),'pill':_0x19e014(0x463,'fFPD'),'title':_0x19e014(0x44b,'y9O0'),'desc':_0x19e014(0x2bf,'olCt'),'mac':0.95,'nam':0.75,'ngoai':0x0,'trong':0x0,'gianh':0x0,'luy':0x0,'bz':[_0x19e014(0x160,'kyYF')],'arrows':[_0x19e014(0x284,'!Dhc')],'focus':_0x19e014(0x38b,'Zasr')},{'year':_0x19e014(0x3a8,'e)np'),'pill':_0x19e014(0x4f6,'anke'),'title':'Nam\x20triều\x20tổng\x20phản\x20công,\x20chiếm\x20Thăng\x20Long','desc':_0x19e014(0x2ba,'zZmI'),'mac':0.25,'nam':0x1,'ngoai':0x0,'trong':0x0,'gianh':0x0,'luy':0x0,'bz':[_0x19e014(0x134,'gc6Z')],'arrows':[_0x19e014(0x401,'Zasr')],'focus':_0x19e014(0x150,']Pfz')},{'year':_0x19e014(0x398,'7A9B'),'pill':_0x19e014(0x495,'#ZM$'),'title':_0x19e014(0x155,'!Dhc'),'desc':'Từ\x20năm\x201627,\x20Trịnh\x20–\x20Nguyễn\x20giao\x20chiến\x207\x20lần\x20(Trịnh\x206\x20lần\x20đánh\x20nam\x20sông\x20Gianh;\x20Nguyễn\x201\x20lần\x20ra\x20nam\x20sông\x20Lam).\x20Luỹ\x20Thầy\x20kiên\x20cố\x20khiến\x20không\x20bên\x20nào\x20thắng\x20quyết\x20định.','mac':0x0,'nam':0x0,'ngoai':0.9,'trong':0.9,'gianh':0x1,'luy':0x1,'bz':[_0x19e014(0x1d5,']qG5')],'arrows':['arrows-s5'],'focus':_0x19e014(0x28b,'%H1m')},{'year':_0x19e014(0x3cd,'Cyt7'),'pill':'Sau\x201672','title':_0x19e014(0x1ba,'deuB'),'desc':_0x19e014(0x388,'Yg(4'),'mac':0x0,'nam':0x0,'ngoai':0.95,'trong':0.95,'gianh':0x1,'luy':0x1,'bz':[],'arrows':[_0x19e014(0x2d2,'Ec^k')],'focus':'phuongnam'}],_0x5678b4=[{'front':'1527','back':_0x19e014(0x49d,'[S3u')},{'front':_0x19e014(0x4a8,'(7NN'),'back':_0x19e014(0x116,'$]!w')},{'front':_0x19e014(0x44f,'wQ2M'),'back':'Nguyễn\x20Kim\x20mất,\x20Trịnh\x20Kiểm\x20nắm\x20toàn\x20bộ\x20binh\x20quyền;\x20mâu\x20thuẫn\x20Trịnh\x20–\x20Nguyễn\x20nảy\x20sinh.'},{'front':_0x19e014(0x210,'zN(b'),'back':_0x19e014(0x16c,'xoki')},{'front':_0x19e014(0x16d,']Pfz'),'back':_0x19e014(0x459,'y9O0')},{'front':_0x19e014(0x385,'wQ2M'),'back':_0x19e014(0x441,'HZhi')}],_0x1fb580=[{'q':_0x19e014(0x410,'*5FB'),'opts':[_0x19e014(0x46c,'e)np'),'B.\x20Năm\x201533,\x20do\x20Nguyễn\x20Kim\x20lập\x20nên.',_0x19e014(0x21f,'anke'),'D.\x20Năm\x201592,\x20do\x20Mạc\x20Đĩnh\x20Chi\x20lập\x20nên.'],'ans':0x0,'exp':_0x19e014(0x21b,'anke')},{'q':_0x19e014(0x337,'wQ2M'),'opts':['A.\x20“Bình\x20Ngô\x20phục\x20quốc”',_0x19e014(0x318,'[S3u'),_0x19e014(0x4d0,'4u&*'),_0x19e014(0x352,'AVQh')],'ans':0x1,'exp':_0x19e014(0x195,'Yg(4')},{'q':_0x19e014(0x390,'xoki'),'opts':[_0x19e014(0x123,']m5U'),_0x19e014(0x2c8,'@aIM'),_0x19e014(0x4d6,'Rd9w'),_0x19e014(0x212,']Pfz')],'ans':0x2,'exp':'Năm\x201592,\x20quân\x20Nam\x20triều\x20tổng\x20phản\x20công\x20ra\x20Bắc,\x20chiếm\x20Thăng\x20Long\x20(Đông\x20Kinh),\x20nhà\x20Mạc\x20chạy\x20lên\x20Cao\x20Bằng.'},{'q':_0x19e014(0x29e,'*5FB'),'opts':[_0x19e014(0x3de,'gc6Z'),_0x19e014(0x1f8,'jT$4'),'C.\x20Thành\x20Tây\x20Đô\x20ở\x20Thanh\x20Hoá.',_0x19e014(0x245,']Pfz')],'ans':0x1,'exp':_0x19e014(0x313,'VSdG')},{'q':_0x19e014(0x518,'W!7A'),'opts':[_0x19e014(0x2a7,'Cyt7'),_0x19e014(0x2f6,'Zasr'),_0x19e014(0x34a,'[S3u'),_0x19e014(0x2f5,'*5FB')],'ans':0x0,'exp':_0x19e014(0x2ab,'xoki')}],_0x436022={'mode':_0x19e014(0x2aa,'CPZC'),'stageIdx':0x0,'playing':![],'playTimer':null,'showGrid':!![],'showLabels':!![],'showArrows':!![],'soundOn':!![],'zoom':0x1,'panX':0x0,'panY':0x0,'ansHidden':![],'quizAnswered':Array(_0x1fb580[_0x19e014(0x394,']m5U')])[_0x19e014(0x3e5,'zZmI')](null),'audioCtx':null},_0x70bd54=document[_0x19e014(0x411,'RKC(')](_0x19e014(0x1bb,'Cyt7')),_0x4e19b3=document['getElementById'](_0x19e014(0x129,'jT$4')),_0x1cebe0=document['getElementById'](_0x19e014(0x18e,']m5U')),_0x3d9fb4=document[_0x19e014(0x42e,'$]!w')](_0x19e014(0x223,'fFPD')),_0x11ca19=document[_0x19e014(0x211,'2zk$')](_0x19e014(0x153,'@aIM')),_0x489819=document[_0x19e014(0x290,'gc6Z')]('hud'),_0x55e160=document[_0x19e014(0x227,'yI8d')](_0x19e014(0x445,'deuB')),_0x2b06a1=document['getElementById'](_0x19e014(0x474,'G@&k')),_0x29cc78=document[_0x19e014(0x24d,'anke')]('hudStepBadge'),_0xc4e6a6=document[_0x19e014(0x1e1,'Yg(4')]('hudTitle'),_0x27d02e=document['getElementById'](_0x19e014(0x516,'Yg(4')),_0x20259b=document['getElementById'](_0x19e014(0x376,'zZmI')),_0x310fc2=document[_0x19e014(0x42e,'$]!w')](_0x19e014(0x256,'RKC(')),_0x4a41bc=document['getElementById']('btnPrev'),_0x2f5e6e=document['getElementById'](_0x19e014(0x2c5,'!Dhc')),_0x437203=document[_0x19e014(0x4b2,'W!7A')](_0x19e014(0x2e1,'KS(T')),_0x75f6b1=document[_0x19e014(0x28e,'jT$4')](_0x19e014(0x328,']m5U')),_0x2da252=document[_0x19e014(0x24d,'anke')]('btnLabels'),_0xf9e249=document['getElementById'](_0x19e014(0x447,'%H1m')),_0x47ed56=document[_0x19e014(0x28e,'jT$4')](_0x19e014(0x257,'RKC(')),_0x36161c=document[_0x19e014(0x3ec,'xoki')](_0x19e014(0x427,'yI8d')),_0xadcb66=document['getElementById'](_0x19e014(0x1ee,'anke')),_0x209c6f=document[_0x19e014(0x169,']Pfz')]('btnZoomModel'),_0x5b91f2=document[_0x19e014(0x2d3,'y9O0')]('btnZoomTabs'),_0x5e18e0=document[_0x19e014(0x299,'@H1[')](_0x19e014(0x27a,'wQ2M')),_0x55600a=document[_0x19e014(0x429,'(7NN')](_0x19e014(0x510,'AVQh')),_0x5dc54b=document[_0x19e014(0x127,'@aIM')](_0x19e014(0x46e,'zN(b')),_0x470c5f=document[_0x19e014(0x1a6,'Rd9w')](_0x19e014(0x1dc,'zZmI')),_0x35fd9e=document[_0x19e014(0x169,']Pfz')](_0x19e014(0x148,'2zk$')),_0x47074=document[_0x19e014(0x169,']Pfz')](_0x19e014(0x167,'gc6Z')),_0x2d895a=document[_0x19e014(0x24d,'anke')](_0x19e014(0x22b,'e)np')),_0x54973b=document[_0x19e014(0x121,'Zasr')](_0x19e014(0x395,'4u&*')),_0x2300c1=document[_0x19e014(0x211,'2zk$')](_0x19e014(0x224,'r&4j')),_0x1ca615=document[_0x19e014(0x4bb,'zN(b')](_0x19e014(0x17f,'xoki')),_0x1831f0=document[_0x19e014(0x28e,'jT$4')]('labelsLayer'),_0x4c13b0=document[_0x19e014(0x26d,'deuB')](_0x19e014(0x1d1,'Yg(4')),_0x9cbe41=document[_0x19e014(0x171,'AVQh')](_0x19e014(0x499,'anke'));function _0x423e84(_0x3d72f1,_0x334a3b,_0x2e3c66){const _0x27406c=_0x19e014;if(!_0x436022[_0x27406c(0x241,'RKC(')])return;try{if(!_0x436022[_0x27406c(0x3c3,'$]!w')]){const _0x1dfed7=window[_0x27406c(0x40e,'N2IR')]||window[_0x27406c(0x220,'zN(b')];if(!_0x1dfed7)return;_0x436022['audioCtx']=new _0x1dfed7();}if(_0x436022[_0x27406c(0x13d,'olCt')]['state']===_0x27406c(0x115,'HZhi'))_0x436022[_0x27406c(0x2b4,']m5U')][_0x27406c(0x3bc,'gc6Z')]();const _0x7dde81=_0x436022['audioCtx'][_0x27406c(0x274,'$]!w')](),_0xe2cfb=_0x436022['audioCtx'][_0x27406c(0x4d9,'HZhi')]();_0x7dde81[_0x27406c(0x47b,'%d0*')]=_0x2e3c66||'sine',_0x7dde81['frequency'][_0x27406c(0x42f,']Pfz')](_0x3d72f1,_0x436022[_0x27406c(0x1e8,'yI8d')][_0x27406c(0x1df,'2zk$')]),_0xe2cfb['gain']['setValueAtTime'](-0x1*0x1d1b+-0x20b5+0x3dd0+0.08,_0x436022['audioCtx'][_0x27406c(0x4b6,'fFPD')]),_0xe2cfb['gain'][_0x27406c(0x3bd,'2zk$')](0x1*-0xdb+0x9f2+-0x917+0.001,_0x436022['audioCtx'][_0x27406c(0x4ae,'RjST')]+_0x334a3b),_0x7dde81['connect'](_0xe2cfb),_0xe2cfb[_0x27406c(0x2a6,'r&4j')](_0x436022[_0x27406c(0x22a,'fFPD')]['destination']),_0x7dde81[_0x27406c(0x2f7,'4u&*')](),_0x7dde81[_0x27406c(0x251,'#ZM$')](_0x436022['audioCtx'][_0x27406c(0x2f4,'!Dhc')]+_0x334a3b);}catch(_0x2279af){}}function _0x5bae99(){const _0x4a6c0f=_0x19e014,_0x28f347=window['innerWidth'],_0x4cfc1b=window[_0x4a6c0f(0x11b,'!Dhc')],_0x2e604f=_0x28f347/Math[_0x4a6c0f(0x235,'jT$4')](_0x4cfc1b,-0x157a+0x9e6+0x251*0x5)<=-0x1a06+-0x2511+0x3f18||_0x28f347<=0x124d+-0x24cc+0x1f9*0xb;if(_0x2e604f||_0x436022['mode']===_0x4a6c0f(0x3e3,'2zk$')){_0x1cebe0[_0x4a6c0f(0x2b9,'@aIM')][_0x4a6c0f(0x373,'Z*rj')]='';return;}const _0x310bd5=_0x4e19b3[_0x4a6c0f(0x200,'%H1m')](),_0x2555f1=_0x489819[_0x4a6c0f(0x350,'RKC(')]();_0x310bd5[_0x4a6c0f(0x365,'%d0*')]>-0xf9*0x3+0x1*0x2e7+-0x2*-0x142&&_0x2555f1[_0x4a6c0f(0x523,'e)np')]>-0x1*-0x1b11+0x87c+0x238d*-0x1?_0x1cebe0[_0x4a6c0f(0x1c3,'%d0*')][_0x4a6c0f(0x339,']Pfz')]=_0x2555f1[_0x4a6c0f(0x21c,'gc6Z')]+(0x6*0x5f2+0x188f*0x1+-0x3c29)+'px':_0x1cebe0[_0x4a6c0f(0x4af,'RKC(')][_0x4a6c0f(0x16a,'deuB')]=_0x4a6c0f(0x143,'r&4j');}function _0x339ade(_0x3747e3){const _0x30e270=_0x19e014;_0x436022['mode']=_0x3747e3,_0x70bd54['setAttribute']('data-mode',_0x3747e3),_0x209c6f['textContent']=_0x3747e3===_0x30e270(0x1c6,'deuB')?_0x30e270(0x2c4,'4u&*'):_0x30e270(0x418,'2zk$'),_0x5b91f2['textContent']=_0x3747e3===_0x30e270(0x309,'zN(b')?_0x30e270(0x3d1,'^XGw'):'⛶\x20Tab',requestAnimationFrame(_0x5bae99),_0x423e84(-0x2152+-0x9*0x22d+-0xb1*-0x4f,0x22fb+0x1849+-0x3b44+0.09,_0x30e270(0x3ff,'HZhi'));}_0x209c6f[_0x19e014(0x1b5,'zZmI')](_0x19e014(0x3c2,'jT$4'),()=>_0x339ade(_0x436022[_0x19e014(0x4a0,'kyYF')]==='model'?_0x19e014(0x33a,'Ec^k'):_0x19e014(0x1cf,'^XGw'))),_0x5b91f2[_0x19e014(0x2af,'W!7A')](_0x19e014(0x41e,'xoki'),()=>_0x339ade(_0x436022[_0x19e014(0x514,'W!7A')]===_0x19e014(0x186,'olCt')?_0x19e014(0x454,'@H1['):'tabs')),_0x5e18e0[_0x19e014(0x420,'y9O0')](_0x19e014(0x42b,'G@&k'),()=>_0x339ade('split')),_0x55600a[_0x19e014(0x131,'@aIM')]('click',()=>_0x339ade(_0x19e014(0x288,'!Dhc'))),document[_0x19e014(0x403,'Yg(4')](_0x19e014(0x2d6,'Ec^k'),_0x3beb31=>{const _0x10997f=_0x19e014;if(_0x3beb31[_0x10997f(0x285,'e)np')]===_0x10997f(0x2cf,'VSdG')&&_0x436022['mode']!=='split')_0x339ade(_0x10997f(0x4d2,'Cyt7'));}),_0xadcb66[_0x19e014(0x1cb,'gc6Z')](_0x19e014(0x3bf,'N2IR'),()=>{const _0xc4a788=_0x19e014,_0x3a377f=document[_0xc4a788(0x370,']m5U')];if(!document[_0xc4a788(0x2eb,'AVQh')]&&_0x3a377f['requestFullscreen'])_0x3a377f[_0xc4a788(0x45f,'KS(T')]()[_0xc4a788(0x2c3,'%d0*')](()=>_0x339ade(_0x436022[_0xc4a788(0x1d0,'Yg(4')]===_0xc4a788(0x111,'[S3u')?_0xc4a788(0x11e,'yI8d'):'model'));else document[_0xc4a788(0x4cf,'@H1[')]&&document[_0xc4a788(0x506,'2Sch')]?document['exitFullscreen']()[_0xc4a788(0x52b,'VSdG')](()=>{}):_0x339ade(_0x436022['mode']===_0xc4a788(0x405,'KS(T')?_0xc4a788(0x29d,'deuB'):_0xc4a788(0x2db,'%H1m'));}),window[_0x19e014(0x297,'2Sch')](_0x19e014(0x521,'RjST'),_0x5bae99);if(window[_0x19e014(0x3da,'deuB')])new ResizeObserver(_0x5bae99)[_0x19e014(0x205,'#ZM$')](_0x4e19b3);function _0x59bef1(){const _0xec3a07=_0x19e014;_0x310fc2['innerHTML']='',_0x13d03d[_0xec3a07(0x236,'*5FB')]((_0x309b49,_0x471ed0)=>{const _0x1af172=_0xec3a07,_0x2986ec=document[_0x1af172(0x39d,'2Sch')]('button');_0x2986ec['type']=_0x1af172(0x400,'olCt'),_0x2986ec['className']='step-pill'+(_0x471ed0===_0x13d03d['length']-(0x3*-0x169+0x1*0x13eb+-0x323*0x5)?'\x20last-wide':'')+(_0x471ed0===_0x436022[_0x1af172(0x2a0,'*5FB')]?_0x1af172(0x3eb,'$]!w'):''),_0x2986ec[_0x1af172(0x1b2,'RKC(')]=_0x309b49[_0x1af172(0x20c,'%H1m')],_0x2986ec[_0x1af172(0x498,'7A9B')]=_0x309b49[_0x1af172(0x304,']Pfz')]+':\x20'+_0x309b49[_0x1af172(0x4a4,'r&4j')],_0x2986ec[_0x1af172(0x1f2,'N2IR')](_0x1af172(0x4d5,'CPZC'),()=>{const _0x388dae=_0x1af172;_0xef3df4(),_0x40f903(_0x471ed0),_0x423e84(0xb4b+-0x82e+0x1*-0x115+_0x471ed0*(-0x55c+0x1*-0x474+-0x3*-0x351),-0x1*0xb5d+-0x1500+0x205d+0.1,_0x388dae(0x4c2,'W!7A'));}),_0x310fc2[_0x1af172(0x126,'CPZC')](_0x2986ec);});}let _0x4f2dc6=[];function _0x40f903(_0xa253c7){const _0x3c0fac=_0x19e014;_0x436022['stageIdx']=Math['max'](-0x1*-0x1763+-0x1695+-0xce,Math[_0x3c0fac(0x3d2,'r&4j')](_0x13d03d[_0x3c0fac(0x108,'(7NN')]-(0x2387+0xe9*0x23+-0x2f*0x16f),_0xa253c7));const _0x32e607=_0x13d03d[_0x436022[_0x3c0fac(0x2cc,'JmhC')]];_0x2b06a1[_0x3c0fac(0x379,'4u&*')]=_0x32e607[_0x3c0fac(0x4c5,'W!7A')],_0x29cc78[_0x3c0fac(0x1ef,'wQ2M')]=_0x3c0fac(0x215,'r&4j')+(_0x436022[_0x3c0fac(0x2a0,'*5FB')]+(-0x176c+-0x12c4*0x2+0x3cf5))+'\x20/\x20'+_0x13d03d['length'],_0xc4e6a6[_0x3c0fac(0x3a9,'AVQh')]=_0x32e607[_0x3c0fac(0x4de,'e)np')],_0x27d02e[_0x3c0fac(0x39f,'zN(b')]=_0x32e607[_0x3c0fac(0x484,'deuB')],_0x20259b[_0x3c0fac(0x29a,'HZhi')]=String(_0x436022[_0x3c0fac(0x32d,'e)np')]),_0x310fc2[_0x3c0fac(0x3d5,'Yg(4')](_0x3c0fac(0x2c0,'kyYF'))[_0x3c0fac(0x44d,'deuB')]((_0x561566,_0x839e72)=>{const _0x2d1c49=_0x3c0fac;_0x561566[_0x2d1c49(0x473,'zZmI')][_0x2d1c49(0x281,'CPZC')](_0x2d1c49(0x4ec,'%H1m'),_0x839e72===_0x436022[_0x2d1c49(0x2cc,'JmhC')]);}),document['getElementById']('terr-mac')['setAttribute']('opacity',_0x32e607['mac']),document[_0x3c0fac(0x412,'*5FB')](_0x3c0fac(0x4fc,'Yg(4'))[_0x3c0fac(0x232,'r&4j')](_0x3c0fac(0x344,'G@&k'),_0x32e607[_0x3c0fac(0x3ac,']Pfz')]),document['getElementById'](_0x3c0fac(0x4fe,'%d0*'))[_0x3c0fac(0x2ee,'Zasr')](_0x3c0fac(0x247,'JmhC'),_0x32e607[_0x3c0fac(0x3a6,'(7NN')]),document[_0x3c0fac(0x262,'2Sch')](_0x3c0fac(0x14c,'zN(b'))[_0x3c0fac(0x276,'Cyt7')](_0x3c0fac(0x2a3,'W!7A'),_0x32e607[_0x3c0fac(0x137,']m5U')]),document[_0x3c0fac(0x411,'RKC(')](_0x3c0fac(0x270,'HZhi'))['setAttribute'](_0x3c0fac(0x2c7,'anke'),_0x32e607[_0x3c0fac(0x3dc,'KS(T')]),document[_0x3c0fac(0x4ef,']m5U')](_0x3c0fac(0x353,'kyYF'))['setAttribute'](_0x3c0fac(0x494,'Cyt7'),_0x32e607[_0x3c0fac(0x1bc,'*5FB')]);const _0x59f707=_0x32e607[_0x3c0fac(0x49b,'zN(b')]>-0x10*0x146+0x37*0x8+-0x3*-0x638||_0x32e607[_0x3c0fac(0x4ad,']qG5')]>-0x160d*0x1+0x8ad+0xd60;document[_0x3c0fac(0x384,'!Dhc')](_0x3c0fac(0x342,'wQ2M'))[_0x3c0fac(0x225,'kyYF')](_0x3c0fac(0x19d,'deuB'),_0x59f707?-0x49e+-0x1*0x23ef+0x288e:0x2*-0xecf+-0x1374+-0x476*-0xb+0.25),document[_0x3c0fac(0x227,'yI8d')](_0x3c0fac(0x340,'@aIM'))['setAttribute'](_0x3c0fac(0x1e2,'*5FB'),_0x59f707?0x2*-0x89b+-0x102b*0x1+-0x2162*-0x1:-0x18db+-0x1*0xbfb+0x73*0x52+0.25),[_0x3c0fac(0x1d3,'2Sch'),_0x3c0fac(0x152,'4u&*'),_0x3c0fac(0x2e2,'jT$4')][_0x3c0fac(0x268,']m5U')](_0x40400e=>{const _0x992225=_0x3c0fac,_0x1fa2dc=document[_0x992225(0x187,'RjST')](_0x40400e);if(!_0x1fa2dc)return;_0x1fa2dc[_0x992225(0x42c,'%H1m')][_0x992225(0x28a,'Z*rj')]=_0x32e607['bz'][_0x992225(0x501,'Ec^k')](_0x40400e)?'1':'0';if(!_0x32e607['bz']['includes'](_0x40400e))_0x1fa2dc[_0x992225(0x43a,'Z*rj')]('opacity',-0x1923+0x1*-0x22fe+0x3c21);}),['arrows-s2',_0x3c0fac(0x3a3,'gc6Z'),'arrows-s4',_0x3c0fac(0x483,'$]!w'),_0x3c0fac(0x1d6,'Rd9w')][_0x3c0fac(0x242,'^XGw')](_0x47ecff=>{const _0x3bfd60=_0x3c0fac,_0x3d65cc=document[_0x3bfd60(0x121,'Zasr')](_0x47ecff);if(_0x3d65cc)_0x3d65cc[_0x3bfd60(0x14e,'RKC(')](_0x3bfd60(0x38a,'!Dhc'),_0x32e607[_0x3bfd60(0x3e1,'Z*rj')][_0x3bfd60(0x146,'jT$4')](_0x47ecff)?0x10f5*0x1+-0x23d*0x3+0xa3d*-0x1:-0x1123+-0x1*-0x18a5+-0x2*0x3c1);}),_0x9cbe41[_0x3c0fac(0x4fb,'W!7A')]='',_0x4f2dc6=[],_0x436022['showArrows']&&_0x32e607[_0x3c0fac(0x154,']qG5')][_0x3c0fac(0x48c,'(7NN')](_0xb10688=>{const _0x50cb1f=_0x3c0fac,_0x27db74=document[_0x50cb1f(0x20b,'Ec^k')]('#'+_0xb10688+_0x50cb1f(0x11d,'Z*rj'));_0x27db74[_0x50cb1f(0x467,'7A9B')]((_0x889f11,_0xf289da)=>{const _0x197803=_0x50cb1f,_0x34fa22=_0x889f11[_0x197803(0x208,'Ec^k')](),_0x3aa64f=_0x889f11[_0x197803(0x2a9,'wQ2M')](_0x197803(0x2e3,'G@&k'))||_0x197803(0x30b,'[S3u');for(let _0x1dd93d=0x899+0x25be+0x2e57*-0x1;_0x1dd93d<-0x3*-0x81b+0x12ac+-0x2afb*0x1;_0x1dd93d++){const _0x3d4aa6=_0x408465(_0x197803(0x476,'deuB'),{'r':'4.2','fill':_0x3aa64f,'stroke':_0x197803(0x1f6,'*5FB'),'stroke-width':_0x197803(0x3fb,'HZhi')},_0x9cbe41);_0x4f2dc6[_0x197803(0x1d8,'e)np')]({'path':_0x889f11,'len':_0x34fa22,'el':_0x3d4aa6,'offset':_0x1dd93d*(-0x829*-0x1+-0x2e4*0x8+0xef7+0.5)+_0xf289da*(0x4*-0x1e5+0x1209+-0xa75+0.17)});}});}),document[_0x3c0fac(0x109,'olCt')](_0x3c0fac(0x18d,'RKC('))['forEach'](_0x412656=>{const _0x38683=_0x3c0fac,_0x49d757=_0x412656[_0x38683(0x4cc,'#ZM$')](_0x38683(0x333,'%H1m')),_0x487273=_0x412656[_0x38683(0x2b0,'RjST')]('data-id')===_0x32e607[_0x38683(0x104,'fFPD')];_0x49d757['setAttribute']('stroke',_0x487273?_0x38683(0x196,'CPZC'):_0x38683(0x31f,'AVQh')),_0x49d757[_0x38683(0x496,'yI8d')](_0x38683(0x263,'deuB'),_0x487273?_0x38683(0x31e,'W!7A'):'2.2');}),_0x5bae99();}function _0xef3df4(){const _0x59a02b=_0x19e014;_0x436022['playing']=![],_0x436022[_0x59a02b(0x39c,'JmhC')]&&(clearInterval(_0x436022[_0x59a02b(0x3ce,'zZmI')]),_0x436022[_0x59a02b(0x1fa,']qG5')]=null),_0x2f5e6e[_0x59a02b(0x519,']qG5')]=_0x59a02b(0x529,'N2IR');}function _0x4bcc2c(){const _0x4f442c=_0x19e014;if(_0x436022[_0x4f442c(0x2b2,'deuB')]){_0xef3df4();return;}_0x436022[_0x4f442c(0x176,'$]!w')]=!![],_0x2f5e6e[_0x4f442c(0x27d,'olCt')]=_0x4f442c(0x162,'kyYF');if(_0x436022[_0x4f442c(0x511,'AVQh')]>=_0x13d03d[_0x4f442c(0x1fc,'4u&*')]-(0x1*0x250f+0x22e1+-0x47ef))_0x40f903(-0x641*0x2+-0x2110+0x2d92);_0x436022[_0x4f442c(0x265,'zN(b')]=setInterval(()=>{const _0x37a982=_0x4f442c;_0x436022[_0x37a982(0x32d,'e)np')]<_0x13d03d[_0x37a982(0x40c,'fFPD')]-(0x419*0x7+-0x11c4+-0xaea)?(_0x40f903(_0x436022[_0x37a982(0x325,'Rd9w')]+(0x1337+0x2486+0x7b*-0x74)),_0x423e84(0x2e5*0xb+0x39+-0x1e30+_0x436022[_0x37a982(0x4dc,'2zk$')]*(0x124d+-0x22a4+0x17f*0xb),-0x180d*-0x1+-0x3*0x38a+-0xb5*0x13+0.09,_0x37a982(0x286,'xoki'))):_0xef3df4();},-0x5b7*-0x1+0x8a0*-0x2+0x803*0x3);}_0x4a41bc[_0x19e014(0x27b,'CPZC')]('click',()=>{const _0x395b17=_0x19e014;_0xef3df4(),_0x40f903(_0x436022['stageIdx']>0x11d1*0x1+-0x1*0x1295+0xc4?_0x436022[_0x395b17(0x1cc,'%H1m')]-(-0xd*0x134+0x200c+-0x1067):_0x13d03d[_0x395b17(0x138,'W!7A')]-(0x1129+0xe2c+0x1f54*-0x1)),_0x423e84(0x3ce*-0xa+-0xfbb+0x3793,-0x1*-0x22fe+-0x86*0x24+-0x1026*0x1+0.08,_0x395b17(0x428,'%d0*'));}),_0x437203[_0x19e014(0x198,'jT$4')]('click',()=>{const _0x101b49=_0x19e014;_0xef3df4(),_0x40f903((_0x436022[_0x101b49(0x193,'2Sch')]+(-0x2026+-0x17b*0x4+0x169*0x1b))%_0x13d03d['length']),_0x423e84(-0x11c1+-0x2*0xc46+0x2c69*0x1,0x2131+0x22e5*-0x1+0x1b4+0.08,_0x101b49(0x492,'!Dhc'));}),_0x2f5e6e[_0x19e014(0x131,'@aIM')](_0x19e014(0x13c,'JmhC'),_0x4bcc2c),_0x20259b[_0x19e014(0x1f0,'(7NN')](_0x19e014(0x36c,'*5FB'),()=>{_0xef3df4(),_0x40f903(parseInt(_0x20259b['value'],0x427+0x121d*0x1+0x239*-0xa));}),_0x75f6b1[_0x19e014(0x420,'y9O0')](_0x19e014(0x52d,'RjST'),()=>{const _0x2490f0=_0x19e014;_0x436022['showGrid']=!_0x436022[_0x2490f0(0x269,'Z*rj')],_0x1ca615['style']['display']=_0x436022[_0x2490f0(0x11f,'%H1m')]?'':'none',_0x75f6b1['classList'][_0x2490f0(0x449,'HZhi')](_0x2490f0(0x19f,'olCt'),_0x436022[_0x2490f0(0x1c2,'yI8d')]),_0x75f6b1[_0x2490f0(0x2b8,'2Sch')](_0x2490f0(0x462,'xoki'),String(_0x436022[_0x2490f0(0x48d,'fFPD')])),_0x423e84(-0x128d+0x86c+-0x83*-0x17,0x1d8*0x15+0xa94+-0x2*0x18a6+0.06,_0x2490f0(0x52a,'@aIM'));}),_0x2da252[_0x19e014(0x135,'2zk$')](_0x19e014(0x41e,'xoki'),()=>{const _0x389d1c=_0x19e014;_0x436022[_0x389d1c(0x213,']Pfz')]=!_0x436022[_0x389d1c(0x47a,'deuB')],_0x1831f0[_0x389d1c(0x36b,'xoki')][_0x389d1c(0x408,'@aIM')]=_0x436022[_0x389d1c(0x50f,'^XGw')]?'':_0x389d1c(0x47f,'@aIM'),_0x2da252[_0x389d1c(0x44c,'fFPD')][_0x389d1c(0x2cd,'*5FB')]('active-btn',_0x436022[_0x389d1c(0x1ea,'fFPD')]),_0x2da252[_0x389d1c(0x276,'Cyt7')](_0x389d1c(0x204,'CPZC'),String(_0x436022[_0x389d1c(0x39e,'zZmI')])),_0x423e84(0x7eb*0x2+-0x5ce*0x2+0x2*-0x14b,0x16b*0x13+-0x1*0x9af+-0x1*0x1142+0.06,_0x389d1c(0x45c,'jT$4'));}),_0xf9e249[_0x19e014(0x4c7,'G@&k')]('click',()=>{const _0x41deee=_0x19e014;_0x436022[_0x41deee(0x4b5,'Z*rj')]=!_0x436022['showArrows'],_0x4c13b0[_0x41deee(0x32e,'!Dhc')][_0x41deee(0x51a,'jT$4')]=_0x436022[_0x41deee(0x35f,'%d0*')]?'':_0x41deee(0x23a,'Zasr'),_0x9cbe41[_0x41deee(0x19e,'G@&k')][_0x41deee(0x4ac,'4u&*')]=_0x436022[_0x41deee(0x2d4,'xoki')]?'':_0x41deee(0x440,'Yg(4'),_0xf9e249[_0x41deee(0x302,'Zasr')][_0x41deee(0x2f1,'$]!w')](_0x41deee(0x4ed,'RKC('),_0x436022[_0x41deee(0x435,'2zk$')]),_0xf9e249['setAttribute'](_0x41deee(0x33f,'2zk$'),String(_0x436022['showArrows'])),_0x40f903(_0x436022[_0x41deee(0x18a,'W!7A')]),_0x423e84(0x37d+-0x396+0x1bd,0x1247+0x169*0x3+-0x1682*0x1+0.06,_0x41deee(0x136,'r&4j'));}),_0x36161c[_0x19e014(0x178,'VSdG')](_0x19e014(0x32b,'zZmI'),()=>{const _0x49846f=_0x19e014;_0x436022[_0x49846f(0x369,'wQ2M')]=!_0x436022[_0x49846f(0x2a5,'zZmI')],_0x36161c[_0x49846f(0x1d2,'W!7A')]=_0x436022[_0x49846f(0x275,'@H1[')]?'🔊':'🔇',_0x36161c['setAttribute']('aria-pressed',String(_0x436022[_0x49846f(0x305,'7A9B')]));if(_0x436022['soundOn'])_0x423e84(0x1548+0x1*-0x26a8+0x5*0x3ef,-0x15*-0x1cd+-0x1e57+0x6*-0x13f+0.08,_0x49846f(0x2df,'JmhC'));});function _0x119e4f(){const _0x32226a=_0x19e014,_0x42e5f4=Math[_0x32226a(0x128,'RjST')]((0x1be6+0x8b0+0x11e7*-0x2)/_0x436022[_0x32226a(0x3db,'Cyt7')]),_0x1407c0=Math[_0x32226a(0x164,'W!7A')](_0x42e5f4/(-0x18ec+-0x78f*-0x3+0x241));document[_0x32226a(0x28e,'jT$4')](_0x32226a(0x442,'W!7A'))[_0x32226a(0x4b0,'xoki')]=String(_0x1407c0),document[_0x32226a(0x28e,'jT$4')](_0x32226a(0x490,'wQ2M'))[_0x32226a(0x264,']Pfz')]=''[_0x32226a(0x4a3,'r&4j')](_0x42e5f4,_0x32226a(0x175,'HZhi'));}function _0xc2e6b0(){const _0x220775=_0x19e014,_0x312de8=(-0x2*0xe6e+-0x1d3c+0x128*0x34)*(_0x436022['zoom']-(-0x2337+0x3*-0x3e1+0x2edb)),_0x219b02=(0x1ff5+-0x1833+-0x60a)*(_0x436022[_0x220775(0x149,'fFPD')]-(-0xc3e*0x1+0x15fb+-0x9bc));_0x436022['panX']=Math[_0x220775(0x3f8,']m5U')](-_0x312de8,Math[_0x220775(0x250,'Ec^k')](_0x312de8*(-0x6dc+-0x233a+0x2a16+0.45),_0x436022[_0x220775(0x23f,'KS(T')])),_0x436022[_0x220775(0x4fd,'y9O0')]=Math[_0x220775(0x14b,'G@&k')](-_0x219b02,Math[_0x220775(0x19a,'wQ2M')](_0x219b02*(0xff9+0xbaf+-0x1*0x1ba8+0.45),_0x436022[_0x220775(0x293,'N2IR')])),_0x11ca19[_0x220775(0x43a,'Z*rj')](_0x220775(0x356,'wQ2M'),_0x220775(0x436,'e)np')['concat'](_0x436022[_0x220775(0x40d,'2Sch')][_0x220775(0x469,'Z*rj')](0xfe6+-0x17d*-0xb+-0x2044),',\x20')[_0x220775(0x509,'VSdG')](_0x436022[_0x220775(0x46f,'^XGw')][_0x220775(0x3a0,'Ec^k')](0x140+-0x1604*-0x1+-0x3*0x7c1),')\x20scale(')[_0x220775(0x37b,'(7NN')](_0x436022['zoom']['toFixed'](-0x16a8+-0x259d*0x1+0x18*0x283),')')),_0x119e4f();}function _0x349ab3(_0x37c81b){const _0x1cdba3=_0x19e014,_0x1e4b05=_0x436022['zoom'];_0x436022['zoom']=Math[_0x1cdba3(0x141,'Yg(4')](-0x807*0x2+0x864+0x7ab,Math[_0x1cdba3(0x50a,'olCt')](-0x12e6+-0x2*-0xffb+-0xd0d+0.20000000000000018,_0x37c81b));if(_0x436022[_0x1cdba3(0x25b,'e)np')]===0x43e+-0x2157+0x1d1a)_0x436022[_0x1cdba3(0x493,'N2IR')]=-0x175e+0x91c+0xe42,_0x436022[_0x1cdba3(0x10b,']m5U')]=0x71*0x17+-0x191d+-0x17f*-0xa;else{const _0x4ba3f8=_0x436022['zoom']/_0x1e4b05;_0x436022[_0x1cdba3(0x2b5,'[S3u')]=_0x436022[_0x1cdba3(0x15f,'%d0*')]*_0x4ba3f8-_0x486415*(_0x4ba3f8-(0xff4+-0x19*0x15d+0x1222))*(0x24b*0x5+0x6*0x549+-0x2b2d+0.85),_0x436022[_0x1cdba3(0x181,'deuB')]=_0x436022[_0x1cdba3(0x25e,'Ec^k')]*_0x4ba3f8-_0x149ff6*(_0x4ba3f8-(-0x2419+0x42a+-0x10*-0x1ff))*(-0xa37+0x1bdf+-0x11a8+0.85);}_0xc2e6b0();}_0x5dc54b[_0x19e014(0x131,'@aIM')](_0x19e014(0x13c,'JmhC'),()=>_0x349ab3(_0x436022[_0x19e014(0x173,'2zk$')]+(-0x1b1c+0x43f*0x1+-0x3*-0x79f+0.4))),_0x470c5f[_0x19e014(0x403,'Yg(4')](_0x19e014(0x102,'gc6Z'),()=>_0x349ab3(_0x436022[_0x19e014(0x312,'zN(b')]-(0x9b5+-0x2021+-0x59b*-0x4+0.4))),_0x47ed56['addEventListener'](_0x19e014(0x15e,']qG5'),()=>{const _0x103ce5=_0x19e014;_0xef3df4(),_0x436022['zoom']=0x25bb*-0x1+0x1f*-0x7b+0x34a1,_0x436022[_0x103ce5(0x15f,'%d0*')]=0x1dd6+0xdd4+-0x51*0x8a,_0x436022[_0x103ce5(0x41f,'4u&*')]=0x75*-0x2f+-0x2398+0x1*0x3913,_0xc2e6b0(),_0x35fd9e[_0x103ce5(0x413,'%d0*')][_0x103ce5(0x240,']qG5')](_0x103ce5(0x119,'G@&k')),_0x40f903(-0x6c7+0x10ca+0xb*-0xe9),_0x423e84(-0x4e6*0x3+0x955*-0x1+0x27*0xa9,0x1*0x281+-0x38e*-0x2+-0x17*0x6b+0.08,'triangle');});function _0x1d6436(_0x2c449f,_0x39e13b){const _0x5ba147=_0x19e014;try{const _0x1a066e=_0x3d9fb4[_0x5ba147(0x329,'CPZC')]();if(!_0x1a066e)return;const _0x5354dd=_0x3d9fb4[_0x5ba147(0x267,'e)np')]();_0x5354dd['x']=_0x2c449f,_0x5354dd['y']=_0x39e13b;const _0x3be6eb=_0x5354dd[_0x5ba147(0x132,'%d0*')](_0x1a066e['inverse']()),_0x11b87c=(_0x3be6eb['x']-_0x436022[_0x5ba147(0x151,']qG5')])/_0x436022['zoom'],_0x4cde64=(_0x3be6eb['y']-_0x436022['panY'])/_0x436022['zoom'],[_0x1e3785,_0x158c1c]=_0x293373(_0x11b87c,_0x4cde64);_0x158c1c>=0xb92+0x57+-0xbe4&&_0x158c1c<=-0x13d1+-0x2109+0x34f4&&_0x1e3785>=0x1bd1+0x1*0x174f+-0x32c0&&_0x1e3785<=0x13*0xc2+0xe38+-0xe14*0x2&&(_0x55e160[_0x5ba147(0x17c,'@H1[')]=_0x5ba147(0x40a,'yI8d')+_0x770431(_0x1e3785,_0x158c1c));}catch(_0x4242f8){}}let _0x1b2cc3=null;_0x3d9fb4[_0x19e014(0x2d9,'kyYF')](_0x19e014(0x24c,'W!7A'),_0x223f54=>{const _0x41ad02=_0x19e014;_0x1d6436(_0x223f54[_0x41ad02(0x4e9,'@H1[')],_0x223f54[_0x41ad02(0x201,'RKC(')]);if(_0x223f54[_0x41ad02(0x3e6,'fFPD')][_0x41ad02(0x391,'e)np')](_0x41ad02(0x4f9,'G@&k')))return;if(_0x436022['zoom']<=0x2335*-0x1+0xa9a+0x189c)return;_0x1b2cc3={'id':_0x223f54['pointerId'],'x':_0x223f54[_0x41ad02(0x3f5,'*5FB')],'y':_0x223f54[_0x41ad02(0x217,'CPZC')],'px':_0x436022[_0x41ad02(0x51d,'VSdG')],'py':_0x436022['panY']},_0x3d9fb4[_0x41ad02(0x22e,'gc6Z')](_0x223f54[_0x41ad02(0x314,'fFPD')]);}),_0x3d9fb4[_0x19e014(0x4e5,'#ZM$')]('pointermove',_0x316295=>{const _0x4a80ee=_0x19e014;_0x1d6436(_0x316295['clientX'],_0x316295[_0x4a80ee(0x30f,'N2IR')]);if(!_0x1b2cc3||_0x316295['pointerId']!==_0x1b2cc3['id'])return;const _0x5cf6e9=_0x3d9fb4[_0x4a80ee(0x461,']m5U')](),_0x831a97=(-0x1*-0x1efd+-0x25f0+-0x7*-0x18d)/Math['max'](_0x5cf6e9[_0x4a80ee(0x266,'fFPD')],-0xa6*-0x2+0x1169+-0x26*0x7e),_0x11c75d=(0x1667+-0x91e*-0x4+-0x3797*0x1)/Math[_0x4a80ee(0x14b,'G@&k')](_0x5cf6e9['height'],0x15*-0xeb+0x1e14+-0x1*0xacc);_0x436022[_0x4a80ee(0x194,'jT$4')]=_0x1b2cc3['px']+(_0x316295[_0x4a80ee(0x4e9,'@H1[')]-_0x1b2cc3['x'])*_0x831a97,_0x436022[_0x4a80ee(0x12f,'(7NN')]=_0x1b2cc3['py']+(_0x316295['clientY']-_0x1b2cc3['y'])*_0x11c75d,_0xc2e6b0();}),_0x3d9fb4[_0x19e014(0x1b5,'zZmI')]('pointerup',_0x1b0a23=>{if(_0x1b2cc3&&_0x1b0a23['pointerId']===_0x1b2cc3['id'])_0x1b2cc3=null;}),_0x3d9fb4[_0x19e014(0x15c,']qG5')](_0x19e014(0x1f9,'N2IR'),_0x56e61f=>{const _0x3bd7d6=_0x19e014;_0x56e61f[_0x3bd7d6(0x1f5,'N2IR')](),_0x349ab3(_0x436022[_0x3bd7d6(0x1b8,'wQ2M')]+(_0x56e61f[_0x3bd7d6(0x508,'zN(b')]<-0x1d9*-0x13+0x7bc+0x3e5*-0xb?-0xb2*-0x2+0x1*0x11b+0x27f*-0x1+0.25:-(-0x2*0x133f+-0x24c8+0x4b46+0.25)));},{'passive':![]});function _0x503ec6(_0x87bdd){const _0x1f975b=_0x19e014,_0x29efef=_0x2c62b8[_0x1f975b(0x477,'G@&k')](_0x4f1ad4=>_0x4f1ad4['id']===_0x87bdd);if(!_0x29efef)return;_0x47074['textContent']=_0x29efef[_0x1f975b(0x310,'Yg(4')],_0x2d895a[_0x1f975b(0x415,'Ec^k')]=_0x1f975b(0x26e,'AVQh')+_0x770431(_0x29efef[_0x1f975b(0x3d9,'yI8d')],_0x29efef[_0x1f975b(0x3b4,'@aIM')]),_0x54973b['textContent']=_0x29efef[_0x1f975b(0x145,'zN(b')],_0x35fd9e[_0x1f975b(0x413,'%d0*')][_0x1f975b(0x4db,'$]!w')](_0x1f975b(0x2cb,'CPZC')),_0x423e84(0x1007+0x1*0x72f+-0x14ca,-0x2533+-0x2*-0xad0+0xf93+0.08,_0x1f975b(0x2fa,']Pfz'));}function _0x4f52bc(){const _0xb36d0b=_0x19e014;document[_0xb36d0b(0x457,'y9O0')](_0xb36d0b(0x3ba,']m5U'))['forEach'](_0x5440ee=>{const _0x1b22b8=_0xb36d0b,_0x5ea74e=_0x5440ee[_0x1b22b8(0x2b0,'RjST')](_0x1b22b8(0x4b4,'yI8d'));_0x5440ee['addEventListener']('click',_0x1b413c=>{_0x1b413c['stopPropagation'](),_0x503ec6(_0x5ea74e);}),_0x5440ee[_0x1b22b8(0x524,'fFPD')]('keydown',_0x40100d=>{const _0x23b98a=_0x1b22b8;(_0x40100d[_0x23b98a(0x46b,']m5U')]===_0x23b98a(0x3e2,'N2IR')||_0x40100d[_0x23b98a(0x191,'RjST')]==='\x20')&&(_0x40100d[_0x23b98a(0x3f9,'olCt')](),_0x503ec6(_0x5ea74e));});});}_0x2300c1[_0x19e014(0x354,'RjST')](_0x19e014(0x170,'Rd9w'),()=>_0x35fd9e['classList'][_0x19e014(0x222,'yI8d')](_0x19e014(0x119,'G@&k')));const _0x435ad2=window['matchMedia'](_0x19e014(0x158,'AVQh'))[_0x19e014(0x306,'2zk$')];let _0x2611e6=performance[_0x19e014(0x3ca,'JmhC')](),_0x1894d1=0x40*-0x91+0x2638*0x1+-0x3*0xa8;function _0xe8037e(_0x5c282c){const _0x340530=_0x19e014,_0x1dd9b6=Math[_0x340530(0x1f7,']qG5')](-0x79*-0x47+-0x4f*-0x44+0x1*-0x368b+0.05,(_0x5c282c-_0x2611e6)/(-0x7*-0x305+0x3b7+-0x14f2));_0x2611e6=_0x5c282c;if(!_0x435ad2){_0x1894d1=(_0x1894d1+_0x1dd9b6*(-0x1*-0x11d7+0x9*0xcf+0xa*-0x283+0.42))%(-0x26b*-0x7+0x1610*-0x1+0x524*0x1);for(let _0x445df6=0x26bc+0x2465+0x190b*-0x3;_0x445df6<_0x4f2dc6['length'];_0x445df6++){const _0x602136=_0x4f2dc6[_0x445df6],_0x1ef3b6=(_0x1894d1+_0x602136[_0x340530(0x364,']qG5')])%(0xd3*-0x25+0x1*0x23c5+-0x545),_0x14df72=_0x602136[_0x340530(0x139,'anke')][_0x340530(0x423,']Pfz')](_0x1ef3b6*_0x602136[_0x340530(0x331,'%d0*')]);_0x602136['el'][_0x340530(0x4c8,'VSdG')]('cx',_0x14df72['x'][_0x340530(0x446,'anke')](-0x1*-0xf47+0x842*-0x4+-0x2*-0x8e1)),_0x602136['el']['setAttribute']('cy',_0x14df72['y'][_0x340530(0x316,'gc6Z')](-0xc40*-0x1+0x1364+0x26f*-0xd));}const _0x591ece=0x3*0x506+-0x2404+0xa79*0x2+0.45+(-0x181+0x20bd+-0x1f3c+0.45)*Math[_0x340530(0x4ab,']qG5')](_0x5c282c*(-0x1*0x226f+-0x253b+0x47aa+0.0045));[_0x340530(0x163,']Pfz'),_0x340530(0x1a4,'RKC('),_0x340530(0x4df,'%d0*')][_0x340530(0x1a0,'VSdG')](_0x5bc958=>{const _0x2cc243=_0x340530,_0xeacd65=document[_0x2cc243(0x3f6,'fFPD')](_0x5bc958);if(_0xeacd65&&_0xeacd65['dataset'][_0x2cc243(0x36d,'RjST')]==='1')_0xeacd65[_0x2cc243(0x1e3,'$]!w')](_0x2cc243(0x344,'G@&k'),_0x591ece[_0x2cc243(0x39b,'Zasr')](0x1*-0x98f+0x6c8*-0x1+0x87*0x1f));});}else for(let _0x413648=0xfd2+0x2557+-0x3529*0x1;_0x413648<_0x4f2dc6[_0x340530(0x3cc,'Ec^k')];_0x413648++){const _0x303e1a=_0x4f2dc6[_0x413648],_0x4053b4=_0x303e1a[_0x340530(0x470,'gc6Z')][_0x340530(0x2e4,'RKC(')]((0x2404+-0x1fb*-0x7+-0x31e1+0.5)*_0x303e1a[_0x340530(0x3b1,'2zk$')]);_0x303e1a['el'][_0x340530(0x4ba,'@aIM')]('cx',_0x4053b4['x'][_0x340530(0x125,'HZhi')](0x8*-0x3bc+-0x80a*-0x4+0x35*-0xb)),_0x303e1a['el']['setAttribute']('cy',_0x4053b4['y'][_0x340530(0x1b1,'[S3u')](0x7c*-0x25+0x2e*-0x9b+0x2dc7));}requestAnimationFrame(_0xe8037e);}const _0x2ee526=Array[_0x19e014(0x3e9,'!Dhc')](document[_0x19e014(0x375,'[S3u')](_0x19e014(0x209,'Cyt7'))),_0x2d355e=Array[_0x19e014(0x40f,'2Sch')](document[_0x19e014(0x202,'7A9B')](_0x19e014(0x528,'(7NN')));function _0x320358(_0x50039a){const _0x226820=_0x19e014;_0x2ee526[_0x226820(0x4e8,'2Sch')]((_0x435409,_0x1eb46b)=>{const _0x57b196=_0x226820,_0x2cd0d4=_0x1eb46b===_0x50039a;_0x435409[_0x57b196(0x4a7,'KS(T')]('aria-selected',String(_0x2cd0d4)),_0x2d355e[_0x1eb46b][_0x57b196(0x3f4,'G@&k')][_0x57b196(0x133,'olCt')]('active',_0x2cd0d4);});}_0x2ee526['forEach']((_0x15a317,_0x1a40d5)=>{const _0x2a368d=_0x19e014;_0x15a317[_0x2a368d(0x189,'zN(b')](_0x2a368d(0x24e,'KS(T'),()=>{const _0x22c575=_0x2a368d;_0x320358(_0x1a40d5),_0x423e84(0xd02+-0x2*-0xa6d+-0x1fe8,0x1*-0x5ec+0x31*-0x7d+0x1dd9+0.06,_0x22c575(0x2d0,'yI8d'));}),_0x15a317[_0x2a368d(0x37f,'r&4j')](_0x2a368d(0x3e7,'^XGw'),_0x303eb7=>{const _0x3d9ad0=_0x2a368d;if(_0x303eb7[_0x3d9ad0(0x35a,'Ec^k')]===_0x3d9ad0(0x33e,'zZmI')){_0x303eb7[_0x3d9ad0(0x15a,'deuB')]();const _0x2abb3e=(_0x1a40d5+(-0xed*0x15+-0x21ee+0x3560))%_0x2ee526[_0x3d9ad0(0x3c1,'RKC(')];_0x2ee526[_0x2abb3e]['focus'](),_0x320358(_0x2abb3e);}else{if(_0x303eb7[_0x3d9ad0(0x35a,'Ec^k')]===_0x3d9ad0(0x1e5,'zZmI')){_0x303eb7[_0x3d9ad0(0x18f,'^XGw')]();const _0x24f915=(_0x1a40d5-(0xaff*-0x1+-0xdbe+0xc5f*0x2)+_0x2ee526['length'])%_0x2ee526[_0x3d9ad0(0x174,'Z*rj')];_0x2ee526[_0x24f915][_0x3d9ad0(0x471,'anke')](),_0x320358(_0x24f915);}}});}),_0x2d355e['forEach'](_0x522e62=>{const _0x2701f5=_0x19e014;let _0x5cd151=null;_0x522e62['addEventListener'](_0x2701f5(0x4fa,'gc6Z'),_0x2bf150=>{const _0x44538e=_0x2701f5;if(_0x2bf150[_0x44538e(0x4d8,'xoki')]!==_0x44538e(0x515,'gc6Z'))return;if(_0x2bf150['target'][_0x44538e(0x33b,'*5FB')](_0x44538e(0x26a,'Yg(4')))return;_0x5cd151={'y':_0x2bf150[_0x44538e(0x51b,'gc6Z')],'top':_0x522e62[_0x44538e(0x206,'anke')],'id':_0x2bf150['pointerId']},_0x522e62['classList'][_0x44538e(0x38c,'Z*rj')](_0x44538e(0x1ed,'%H1m'));}),_0x522e62[_0x2701f5(0x3d4,'xoki')](_0x2701f5(0x260,'W!7A'),_0x1486b7=>{const _0x123aa2=_0x2701f5;if(!_0x5cd151||_0x1486b7[_0x123aa2(0x216,'r&4j')]!==_0x5cd151['id'])return;_0x522e62[_0x123aa2(0x407,'Cyt7')]=_0x5cd151[_0x123aa2(0x20a,'2zk$')]-(_0x1486b7[_0x123aa2(0x2ea,'W!7A')]-_0x5cd151['y']);});const _0x2be2f3=()=>{const _0x24da4b=_0x2701f5;_0x5cd151=null,_0x522e62['classList'][_0x24da4b(0x1c5,'zN(b')](_0x24da4b(0x159,'7A9B'));};_0x522e62[_0x2701f5(0x296,'7A9B')](_0x2701f5(0x17a,'VSdG'),_0x2be2f3),_0x522e62[_0x2701f5(0x4c7,'G@&k')]('pointercancel',_0x2be2f3);});const _0x43ddff=document['getElementById'](_0x19e014(0x1d7,'HZhi')),_0x518576=document[_0x19e014(0x45a,'e)np')](_0x19e014(0x4e7,'olCt'));_0x518576['addEventListener']('click',()=>{const _0xf8670e=_0x19e014;_0x436022[_0xf8670e(0x1ad,'[S3u')]=!_0x436022[_0xf8670e(0x404,'Cyt7')],_0x43ddff[_0xf8670e(0x4cd,'kyYF')]['toggle'](_0xf8670e(0x503,'zN(b'),_0x436022['ansHidden']),_0x518576['textContent']=_0x436022[_0xf8670e(0x12a,']m5U')]?_0xf8670e(0x3d8,'(7NN'):_0xf8670e(0x2fc,'fFPD');});const _0x25b851=document[_0x19e014(0x1e1,'Yg(4')](_0x19e014(0x1ce,'!Dhc'));_0x5678b4[_0x19e014(0x101,'Cyt7')](_0x3e0562=>{const _0x17c2e3=_0x19e014,_0x2ad2d1=document[_0x17c2e3(0x3b8,'gc6Z')](_0x17c2e3(0x1ac,'zN(b'));_0x2ad2d1['type']=_0x17c2e3(0x34c,'xoki'),_0x2ad2d1[_0x17c2e3(0x431,'Zasr')]=_0x17c2e3(0x49a,'^XGw'),_0x2ad2d1['innerHTML']='<div\x20class=\x22fc-front\x22>'[_0x17c2e3(0x488,'CPZC')](_0x3e0562[_0x17c2e3(0x4b8,'#ZM$')],_0x17c2e3(0x326,'zN(b'))[_0x17c2e3(0x2e7,'7A9B')](_0x3e0562[_0x17c2e3(0x253,'AVQh')],':</b>\x20')[_0x17c2e3(0x43d,'gc6Z')](_0x3e0562[_0x17c2e3(0x107,'4u&*')],'</div>'),_0x2ad2d1[_0x17c2e3(0x1b5,'zZmI')]('click',()=>{const _0x59de4d=_0x17c2e3;_0x2ad2d1['classList'][_0x59de4d(0x359,'wQ2M')](_0x59de4d(0x12c,'xoki')),_0x423e84(_0x2ad2d1[_0x59de4d(0x38d,'deuB')][_0x59de4d(0x42a,'AVQh')](_0x59de4d(0x12c,'xoki'))?0x320+0x205d*0x1+0x5*-0x695:0x25f3+-0x114d+0x12*-0x10b,0xcbb*-0x1+-0x18d1+0x6*0x642+0.07,_0x59de4d(0x1d4,'#ZM$'));}),_0x25b851[_0x17c2e3(0x336,']m5U')](_0x2ad2d1);});const _0x4d99f5=document[_0x19e014(0x301,'JmhC')](_0x19e014(0x3cb,'4u&*')),_0x46f532=document[_0x19e014(0x355,'KS(T')](_0x19e014(0x117,'!Dhc')),_0x9494b7=document[_0x19e014(0x299,'@H1[')](_0x19e014(0x4c6,'jT$4'));function _0x108278(){const _0x31e8e1=_0x19e014;let _0x203a93=0x114c+0x9a*0xb+0x2*-0xbf5;_0x1fb580[_0x31e8e1(0x409,'olCt')]((_0x237d71,_0x186ee4)=>{const _0x44a1d1=_0x31e8e1;if(_0x436022[_0x44a1d1(0x500,'2Sch')][_0x186ee4]===_0x237d71[_0x44a1d1(0x433,'!Dhc')])_0x203a93++;}),_0x46f532['textContent']=_0x31e8e1(0x452,'4u&*')[_0x31e8e1(0x2bd,'y9O0')](_0x203a93,_0x31e8e1(0x15b,'fFPD'))['concat'](_0x1fb580[_0x31e8e1(0x317,'deuB')]);}function _0x3094fe(){const _0x5967f8=_0x19e014;_0x4d99f5[_0x5967f8(0x37d,'7A9B')]='',_0x1fb580[_0x5967f8(0x4b3,'gc6Z')]((_0x517eff,_0x1892cd)=>{const _0x5bb450=_0x5967f8,_0x155f23=document[_0x5bb450(0x399,'RKC(')](_0x5bb450(0x41b,'fFPD'));_0x155f23['className']=_0x5bb450(0x3c8,'y9O0');const _0xd4a6cc=document[_0x5bb450(0x502,'#ZM$')](_0x5bb450(0x249,'W!7A'));_0xd4a6cc['className']=_0x5bb450(0x319,'%H1m'),_0xd4a6cc[_0x5bb450(0x4c0,'e)np')]=_0x517eff['q'],_0x155f23[_0x5bb450(0x45b,'anke')](_0xd4a6cc);const _0x114944=document[_0x5bb450(0x1cd,'4u&*')](_0x5bb450(0x3ad,'RKC('));_0x114944[_0x5bb450(0x1fd,'zN(b')]='q-opts';const _0x58f42d=document[_0x5bb450(0x3b8,'gc6Z')](_0x5bb450(0x402,'7A9B'));_0x58f42d[_0x5bb450(0x183,'xoki')]='q-exp',_0x58f42d[_0x5bb450(0x255,'Yg(4')]=_0x517eff[_0x5bb450(0x35e,'%H1m')],_0x517eff['opts']['forEach']((_0x5b8aca,_0x11c694)=>{const _0x4be07b=_0x5bb450,_0xb8963a=document[_0x4be07b(0x348,'VSdG')](_0x4be07b(0x4ce,'(7NN'));_0xb8963a[_0x4be07b(0x29c,'r&4j')]=_0x4be07b(0x362,'zZmI'),_0xb8963a[_0x4be07b(0x16b,'^XGw')]=_0x4be07b(0x51f,'[S3u'),_0xb8963a[_0x4be07b(0x39f,'zN(b')]=_0x5b8aca,_0xb8963a['addEventListener'](_0x4be07b(0x13c,'JmhC'),()=>{const _0x522527=_0x4be07b;if(_0x436022[_0x522527(0x3b7,'kyYF')][_0x1892cd]!==null)return;_0x436022['quizAnswered'][_0x1892cd]=_0x11c694,_0x114944[_0x522527(0x4e4,'@aIM')](_0x522527(0x374,'fFPD'))[_0x522527(0x430,'#ZM$')]((_0x505506,_0x21ffd1)=>{const _0x2690cb=_0x522527;if(_0x21ffd1===_0x517eff['ans'])_0x505506[_0x2690cb(0x4e3,'Z*rj')][_0x2690cb(0x168,'anke')]('correct');else{if(_0x21ffd1===_0x11c694)_0x505506[_0x2690cb(0x32a,'[S3u')]['add'](_0x2690cb(0x345,'Rd9w'));}}),_0x58f42d[_0x522527(0x372,'2Sch')]['add']('show'),_0x108278(),_0x423e84(_0x11c694===_0x517eff[_0x522527(0x2ed,'7A9B')]?-0x745+-0x5ab*0x1+0xfd4:0x1*0x1a56+-0xf1*-0x24+-0x3b36,0x244f+-0x1344+-0x110b+0.14,_0x11c694===_0x517eff[_0x522527(0x14a,'e)np')]?_0x522527(0x3b5,'G@&k'):_0x522527(0x43b,'2zk$'));}),_0x114944[_0x4be07b(0x48f,'y9O0')](_0xb8963a);}),_0x155f23[_0x5bb450(0x4b7,'RjST')](_0x114944),_0x155f23[_0x5bb450(0x358,'r&4j')](_0x58f42d),_0x4d99f5[_0x5bb450(0x426,'gc6Z')](_0x155f23);}),_0x108278();}_0x9494b7[_0x19e014(0x51e,'@H1[')](_0x19e014(0x244,'Zasr'),()=>{const _0x2712ea=_0x19e014;_0x436022[_0x2712ea(0x1bf,'Yg(4')]=Array(_0x1fb580[_0x2712ea(0x3c1,'RKC(')])[_0x2712ea(0x47d,'N2IR')](null),_0x3094fe(),_0x423e84(-0x1*-0x327+0xf21+-0x1040,0x188f+-0x1fe4*0x1+0x755+0.08,_0x2712ea(0x4f4,'e)np'));}),_0x3a79fe(),_0x5384a1(),_0x366d74(),_0x383a2f(),_0x11e983(),_0x5beee9(),_0x243772(),_0x259d63(),_0x59a33b(),_0x298664(),_0x1f3ad1(null,null),_0x4f52bc(),_0x59bef1(),_0x40f903(0x2103+0x1*0x661+-0x2764*0x1),_0x119e4f(),_0x3094fe(),requestAnimationFrame(_0xe8037e),requestAnimationFrame(_0x5bae99),_0x1e9402();}()),(function(){const _0x2be8f0=a0_0x2f78;let _0xa8576e=0x124*0x6+0x1440*0x1+-0x1b18;const _0x3eb112=_0x2be8f0(0x2e6,'Ec^k');function _0x507c64(){const _0x321720=_0x2be8f0;let _0x3829fe=document[_0x321720(0x3ef,'deuB')](_0x321720(0x448,'xoki'));if(_0x3829fe&&_0x3829fe[_0x321720(0x320,'Rd9w')]&&_0x3829fe[_0x321720(0x30c,'HZhi')][_0x321720(0x2f0,'RKC(')](_0x3eb112)!==-(0x141f+-0x15ce*-0x1+-0x29ec*0x1))return _0x3829fe;const _0x5d827c=document[_0x321720(0x13e,'wQ2M')]('footer,\x20.foot,\x20.footer,\x20.copyright,\x20[id*=\x22foot\x22],\x20[class*=\x22foot\x22],\x20[class*=\x22brand\x22],\x20div,\x20span,\x20p');for(let _0x559b3d=0x1b3f+-0x4ff+0x590*-0x4;_0x559b3d<_0x5d827c[_0x321720(0x4c1,']qG5')];_0x559b3d++){const _0x4b08f5=_0x5d827c[_0x559b3d];if(_0x4b08f5[_0x321720(0x10f,']qG5')][_0x321720(0x4d4,'e)np')]<=-0x2704+-0x2549+0x65c*0xc&&_0x4b08f5['textContent']&&_0x4b08f5[_0x321720(0x39f,'zN(b')][_0x321720(0x522,'4u&*')](_0x3eb112)!==-(0x1b4c+-0x1*0x1396+-0x7b5*0x1))return _0x4b08f5;}return null;}function _0x35e18a(){const _0x1b0b5d=_0x2be8f0;if(!_0x507c64()&&document[_0x1b0b5d(0x1ab,'Cyt7')]){const _0x553f87=document[_0x1b0b5d(0x361,'%d0*')](_0x1b0b5d(0x2c1,'AVQh'));_0x553f87['id']='foot',_0x553f87[_0x1b0b5d(0x1f4,'Z*rj')]='©\x20'+_0x3eb112,_0x553f87[_0x1b0b5d(0x2e0,'W!7A')]['cssText']='position:fixed;bottom:6px;right:10px;font-size:11px;font-family:sans-serif;color:rgba(120,120,120,0.75);z-index:9999;pointer-events:none;user-select:none;',document[_0x1b0b5d(0x26c,'kyYF')][_0x1b0b5d(0x2bb,'N2IR')](_0x553f87);}}function _0x180aa9(){const _0x48418c=_0x2be8f0,_0x4d5581=_0x507c64();if(!_0x4d5581||!_0x4d5581[_0x48418c(0x2ef,'zZmI')]||_0x4d5581['textContent'][_0x48418c(0x22d,'^XGw')](_0x3eb112)===-(-0x1*-0x1047+-0xb*-0x171+0x66d*-0x5))return![];const _0x382d83=window[_0x48418c(0x18c,']m5U')](_0x4d5581);if(_0x382d83['display']==='none'||_0x382d83['visibility']===_0x48418c(0x2ff,']Pfz')||parseFloat(_0x382d83['opacity'])<0x3d*-0x21+0x1345+-0xb68+0.3||parseInt(_0x382d83['fontSize'],-0x13b4+0x1c17+0x1*-0x859)<0x17f*-0x13+0x239c+-0x1*0x729)return![];const _0x599670=_0x4d5581[_0x48418c(0x12b,'2Sch')]();if(_0x599670[_0x48418c(0x4f8,']m5U')]<=0x2b3+-0xf*-0x1f8+-0x2039||_0x599670[_0x48418c(0x32c,'$]!w')]<=0x3*0x4b5+-0x1f59+0x1*0x113c)return![];return!![];}function _0x4e9644(){const _0x5b70af=_0x2be8f0,_0xb053a1=document['querySelector'](_0x5b70af(0x3fa,'$]!w'))||document[_0x5b70af(0x1a8,'r&4j')](_0x5b70af(0x33d,'%d0*'))||document['querySelector'](_0x5b70af(0x52c,'yI8d'))||document['querySelector']('canvas');_0xb053a1&&(_0xb053a1['style'][_0x5b70af(0x2de,'VSdG')]=_0x5b70af(0x38e,'olCt'),_0xb053a1[_0x5b70af(0x2b9,'@aIM')][_0x5b70af(0x1ff,'%d0*')]=_0x5b70af(0x17b,'G@&k'),_0xb053a1[_0x5b70af(0x338,'[S3u')][_0x5b70af(0x166,'Rd9w')]='none');if(!document[_0x5b70af(0x3ea,'olCt')](_0x5b70af(0x2ae,'r&4j'))){const _0x193101=document[_0x5b70af(0x399,'RKC(')](_0x5b70af(0x481,'deuB'));_0x193101['id']=_0x5b70af(0x273,'W!7A'),_0x193101['style']['cssText']=_0x5b70af(0x323,'Zasr'),_0x193101[_0x5b70af(0x35d,'2Sch')]=_0x5b70af(0x230,'@aIM')+_0x3eb112+'</b>\x20để\x20tiếp\x20tục\x20sử\x20dụng\x20bài\x20giảng\x20tương\x20tác\x20này.</p></div>',document[_0x5b70af(0x1ae,'VSdG')][_0x5b70af(0x182,'@H1[')](_0x193101);}}document[_0x2be8f0(0x2fb,'W!7A')]===_0x2be8f0(0x14f,'fFPD')?document[_0x2be8f0(0x482,'wQ2M')](_0x2be8f0(0x43f,'kyYF'),_0x35e18a):_0x35e18a(),setInterval(function(){!_0x180aa9()?(_0xa8576e++,_0xa8576e>=-0x1322+-0xa72+0x21d*0xe&&_0x4e9644()):_0xa8576e=-0xa28+0x456+0x5d2;},0x13b3+0x106e+-0x1a5d*0x1);}()));function a0_0x214f(){const _0x37f7fd=['W450uhG','W5zgcGqE4Og5kmo1CmkUra','aKhdMYmMjGr5pce5','bCkvWRxcRSkTW6mm','F8kVWOveWQVcTqu','WPL9sW','mCoaW6u','xNTVWQJcQv81','DMdcLh3cTNhcPa','W4OpWOC3xmkw','WOyJW5C','j8ooW7hdRmoMW6HwWOJdUmotWOmpW78lW7FcIu8TW5/dTWCpda','aKhdMYm','pmoWWPq','bCk5WQqCW7uNEre','DY3dSW/dOeH9rG','amkpWPRcVCkuW6GBsbNdOSkwmW','WRvPu24VW7dcM8oZW5VdLYPIW7S','CaldRfFcRKpdKW','EbRcRmoWWPhdP2vr','W75VeSoIuW','WQr+rxO2W7a','WO8+W4L4W7fIz8o1ECozrmochwPPsXZdQSolWOldHmk9WQmbBJD0WQq','pCkDWPldTGlcPcy','kSkEWR3dVbe','WONdNZNcII/hOLXGEEg4G01bx+g5QMpdK1KeW7tHUA8ZWPVcGef+sCoIq+g6P8kJhCosW6ldJIxcMUkcPNNdNdpcICo9cH8ox8koWPbRWPRcQmk/uqbtx1zdW69SWR51ECo44BQfACkbmog7R8kPWO/hHdqoW6pdR8o3ExxcHmoKWPTH4BM8W443W6ZHUQ/cTSk4W7CB4BMMW5nR4OgIpWTcW64GWQGC4OgXW7FcNKJdQSkZFCokuog5TH0y4OobWOzxwmkC4BU1jCkNwf3dLmoGW6ff4BM4CM/dLSoI4BUoW4qmlLzazCoYrEg4JCo7pxTZDxNHUPhcVSolXPVcSCkhWQddNCoDC0pdTSkzrdz5','oComW73dQSk6WRi','W4RdIY3dH0a','WPJcNvfvWRvAWO0B','WPbRrNqTWQlcH8oiW4hcQCkDyq','W5iIW5JcTCoc4BUQda','CM7cTKFcUNxcSKi','dSoRW7ZdPwm/','pmoHWQLpWQJcHq','WO7dG+g6RSocw8kB4BIpotRdJetHUQy9WRfO4BIIqXhcVCokl8kBW5ZdGNxdGCoIx3pHUAnFWPxdS8kVzEg5PSkC','psVdNW','W5lcKJLYW5VdJCo1W6O','sSktlZqVW4O','ExvCW6hdOaXMW6O','W4VcImkwfqr/exvb','W7qQWOZcS8kYWO8aWQ8','m8oLctNcL3tdSa','4OAZWO4iC8omaSovW6yTmCofna','b3uO','eCoVW6K','EIBdTcVdOKr8xmkHW5r0W7eNjmkAWRS','imkQWP9ib8oLW5ddMc7cHIxdUConW53dOCoJ','id5lWQn3WOW2','xmoHW4WUmmkTCqD9W4jG','8loaQZ3cMmod4BQ7iSo8XjZdLmonWRXxWR4','kJ5x','Ea3cGf/dMSkxW4zgmx0dfI5q','uhTgWQW','W7/dU2RcPNa','mmoHhhW','WPC1fLSZDCkWW7FcNSouj8oSWQ/dUog7Lr3dU+g7GYWzWQvfzaVHU7i9WPZcUW','ftqMn8k2W6ldR8oP','jmo+WQyvECoyxG','W61YfCoJqmk8','dmkCWQddUGG','WP4NW5TK','xXRcNX7cG8kCW6XnjxatdZLLFMxdHWy','W53cJCkBaa','CSoIcSkKWPtdRq','qColmN/dIHtcMW','fSkUWRK4W7CLEbeLWONcSKVcImot','W4xdLgFcNa','tXpcTmk0WPf6W7HNW73dLatcVwhcHW','W5NcI0boWQH8WPCx','FcFdPcVdUer/tCkdW4LfW7WllG','rapcUCoCWOL3W7r7WR7dLYFcQeq','W4OfWOCGwmkq','wX3cLKtdMCkHW6Xij3SfdZK','jYVdRNVdOb7dTG','cCoRW6/dPs05WOBcQa','hfLgcxJdGrTmthBdMue5CCkpWQ7dLwaDsW','bCkKWOSuW6mLCq','eSkNWQWoW6GmFaC/','W4OgWOaMv8kqW4W','yCoMdmkgWP3dVd53E8omWP8ZbKq','W5a5fSkuyHRcQ1W','oXpcUW','watcPCkhWPHXW6fgW7BdHIFcSutcLW','W5RcM0fDWR18','WPNcMSkq','kLVcGJRdRSseibyE4BIbaXy4eJ7cPSow4BU7W4VdJMvJn0O','WQ3cGedHUPhcTdNcSqZcHa','WOPAWQ90d8osW5e','W5ZdHSonsSoPxSomW4S','sGpcTmkfWPjX','W59NvN/cIdddG3tcSq','WODNra','mmk7WP5/cmotW5VdGaFcJcldOSoAW7ldQmo9','s3PAWONcUf41WR1T','W7xdVw/cRxq','oIRdHNFdQJpdHSolW4S','wxDBWQ7cVvyfWRDZ','nmo4WPmmBCoCqW','tHNcSSk0WPX8W70','eJ7HUPJdHSsh4BI2zbK','d8kXW5RdRCksWPTT','ASoMfSkKWOxdSq','rKT/W6m','cmkhWRddTHxcGI3dVhGeWQPm','ufH+W5y','W6RcImkCyWJdNSk0kSseXjGQW57dUfTOgog5IfxdQCkI4BMXW4NcGSscXRdHU6n0WQTnWQfQjdhdQSoG4BIoB8oGsmkGp8oyzSszWP7dM8ohy3KSymoVAehdN23cI30uXydHUlRdSmkVrSs/4BUgWOxcIG','mSomW6FdImkIWR8xW43cP8kuW7nAWPzE','W44pWP0gvCkbW7KzW5RdJqBdGmkrsW','i8oScwFcIfRdTrpdJG','aNmYWPhcPSkXWPO','uSktosCyW41blmkUFfu','qGjaW4leI8kNW5XsWPFdMSo1EbhdS0ldJKeR','W58fC8k1','4PICzSo0W6pcV2/dPCoVEa','ASkXWPBdM0/cHhm','wmEJvmockMBdJ0NdR8ksW5PXdmkQ4BUpW4/cGeKcWQnWs8kVWQBdHrPzW4a4utNcGCoiW7hcMg0ad8oRW6hgOwqSfSo2uUg5RW4rW5HpxSoTW57cKaCfX6DJW7/IGBLRWQxdISkwWPHgW6WiW4JHUiXEivRHURdcP+kbLJJfTSE0lcFdT8kAW5G1W47dTSkDEmorWQqJaxhdN8k5WQ/dHsvedwf+rcBcRCk+D1tHU4CLlZaOXiNHUOT2hSA14BUMjG7dSog6I2JcUmok4BIyW6ddR33cUmou4BMPnrTD4BMYW75eySkyxCoeq+g4KSoey+g5MrDGD8kOWOddS0JHUiTrda','ySoQdG','WOKMW4K','hMqY','Ec7dUq3dVW','W5pcHJ5r','lmkOWQ5RWQZcHdLAuCo3aKpdO1ffuq','zmATjJVcLfBdJmk/AwtdGdTEWRhdRSkxvSk5WOWTgmkCWRHXW7qk4BIMW6vWWRtHU6eiWRdcPgdcSog4HLRdRKOIBmkUhSowW6RcGUg6HCoWWPtdSwNfLSo6k8owjYZcRt1cWOGLWRabFIJHUOldR8kKW5nH4BUpW7pcJmo+WR3cGSo5cHmyomkH4BUPWR10j8kGimkvWPhcKJlcGmkerqFcOIiOtmoYW5FdRd10W5RcLCo0dc07nmkvCb0yWRTIFEg4V8ojWO5b4BIVW5ldUHWuySoXW6FHUPiPWOSSW6pcTmomW5/HUzFdPmoIWRFdL8sdW7NdLG','emkyWOa','WPb5uSofBSkdxgCbW53cSwZcNc/dHmog','WQj+tNSyW7RcSmoRW5VdLdS','BSo6W74zW67dMru','WRDRrMO1W7hcNCo3W5FdLIS','jcvxWRv5WPOWxq','m8oPbNe','W5ypACkvW4yziCk5y0hdV8oLW7/cTa','fuVdJsmeiar+','eSkNWQqEW7a','WOlcMCkRcJtdTNu','W4i5n8kLCrdcRq','WP7cJuf5WRz8WPqgc8k2bCkqC8oj','WOr5uSodymkgr3ybW53cQwdcNY0','Cmkps8kNEJdcLa','W515rwpcJa3cJ2RdOa','gmEIW7RcVZlcRSkIW7XRqCkbwq','W4ldIhS','W4xdJmoOxNlcPtG','WPKUW5zGW551E8oUz8ol','WPmbu1LnbMNcScdcVW','W4aeWOCMs8kSW4aXW7G','C8oxW5vfrmknEa','W7qQWPNcRSk4WOmk','W79Le8onq8k7WPXDWP/dQ8kppG','WPKNW45JW7bOFCoP','p8kJWR5pWQ7cHh8dkmkSuq','WRv0wgW6W6e','fuVdJtqepq','nCk1WR7cHmk6W6GCwHldPmk/oh8pvSoR','p8kWWPrF','WP/cLmoi4BQmW6KzW4FdH2L2WPrcWOddLEg7NCozWPf5WP3HU7RcR0Da4OkiWOucyCotWO7HUyu7Afyq4BIMWQZcOSkvcI1UW6yTW4ldUmojeGxcSX/cNCkRWOD8zCo1fxGS4BUUs1fEWOVcOCkoWONfSaWFimkBo8k5W61RWOiwWRZdKHlhJ8ooW4/cGLG0CCk7umo/nW','W4HpyH4cwYTaWQ1TW7a','jmkIWQrlWQJcQqnJuq','oCkPWRjAWPNcJJLAEmoWbq','sqFcNetdHmkGW6XfjNCefa','gLfIasJcLK0','WOtcJmkXkJxdOw5Mva','octdVWhdOa','W5ZdM8odtmoRxa','WOyNW40','d+g5O8kPdSkUWPm+4BUVAmk+av/HUkvraeb4W5xdTq8wEGxcGmomW51rW5ldGSki4OojW7dcHmksDEg4Rq','zCoVgCkWWOldLtPHyq','taFcGxpdGCkrW6e','yCkKW5np','WRfWW6VdSG','r8sbWPOwW6msWQLPi20','W4xdIxRcTmkXW4mr','XRpcJUg6K2xcRCke','cv/cSatdPmodWRS','WRhdHJVcI3S','CSoSpSkQWONdVdC','rqRcMvpdG8kgW7O','pmk5WQ9CWQpcSJjcEmo9bvJdTh5mtW','CSoMamk3','aEg5QCkZdSk54BI6D0BHU5dcVJ9qW7ng4BULtCkSW5ddUSoBdSo9sSoo4BMbW4uqW4JdGSoD4BMLW7ZdQSkD4BUqW4RcLtRHUlDuuM3gNt9ZW6OvW7T8nMZgOCkfdSomWQFcOs7dN+g5VCkeW5BdHCkEbuJcI03cSdJcSCoZX7VHUjxcUCoNxmoc4BQQW5PvWOpIGyRcKdvAW5VdMog6VLZcTmoqWPRdHhfGW5VHU4VcUG','WOawrNjsd2xcOsVdOZr6AmoH','d05udt7cL2OucsNcHq','W5RdJIRdGq','ySkpF8klyZBcMa','mJ5/WO9UWOO6','W6RdT3RcVx3cOqhdIIOCDCkjW4VdMCkFp8ky','t8kAW7FcVmofW50','mrFcT8ogWO3dOMrbW7lcISkdW4tdH1lcNKvDeLvVWRu','EJddUq/cUvfGtCkEW45IW6e','n8k2t8oZ4OoIWQfG','W5zgaaa','WOZdLmod','xSk/W5NcO0utW58','WOvHqha4WRxcNq','W4dcIdXNW6u','W7HViCoLt8kQWOO','WPlcISk+bttdV2bLqG','prFcUG','WQzDeNNeVqCOW7vWWQvblWhdOCkwW50c4BI7W5BcSmwtXiDtdKVcPeddGhWpuEg7NtXClCkCECom','ySkfqCkw','fJi6aSkUW5/dP8oeBa','wSopjui','WQz6qMC','cffhhsm','j8ogW6FdRmk6WR9sWP3dVCoa','W5JcImkwhYnAfwnh','gCk+WQKKW74HzW','WPlcL8kzaJ/dTMu','sqhcGvxdJmkx','f8kIWQmz','ASoNaa','WO9VrG','wqdcNehdRmktW6TblMS','nmo5ghe','qmkAW7C','l8kBWRJdSW','W5FcIbzHW6/dGCoI','pSo+WO4z','oSkxWRxcSHBcOY4','tGhcHq','W6eHWRVcGSk2WOmaWRZcRmkefSkgDMBcUNC','WPJcMKDtWQ1QW5qqua','tG3cGfu','mJrbWPi','W5qSfCkJomkRaW','jYxdKxBdTW','s8oRW5O5eSk2','WOOOW5bYESovW5C','W6bHcCoOwSkUWPXFWO7dKSkAiSojWO4','ymoQfmkV','W5CfB8kvW4SFja','DCoRf8k0WRBdQZP2','oCktWQddTW','lmk8WRPlWRtcHrrgDmoYfq','W7mMWR7cQ8kLWQqpWRRcPCkdaq','eCoRW7pdShq/','W5ddJ2BcLa','oCktWRRdHW','rwriWQlcUe4O','j8owc8ov4Ocizmoo','ntrnWQDIWPSSuc3dICoQvW','WQvPvq','WPDNrLK8','d1bnbrlcLKGyeW','tmockMJdJqdcLmo/iq','gIe7oCkO','jSoVgLhcMNxdTa','mog4R8o+WRFeKmwuWONcONmCWQKUW5JcTvJdJshcSHpcTMldUbBdJvxdTSEH4BQZW4tdJmoHWOJdQSo4cCkQWQ7dHog4NMb7dCosW5ddIYrC4BQRyfVcRog4PaFdTa','CmoDW4a','DCkjs8kbDZy','hmkvWPFcOG','WPrs4BU0qxVgHqRdKCo5','W6JcT8kXW6FhKaDoWOtHUzS','cxmOWOhcT8kQ','hNuYWO7cSW','wCosW5VdQCo+WQ9dfLFcUCoyCW','hNmaWOVcRSk7WOO','W6VdT3/cIwZcPGFdPt0fBCkF','WObFlSoJ','oCkPWRHCW7FcJdzn','pSkJta','W7xcICoV','W4FcJIn4W7VdHCo/','W7lcKSoUW7VdPW','t8kaW6VcRCobW4CVW5aadYS','jSoDW6RdOCkR','BYFdQbRdL058xmkiW5nZ','wYPWW5FdR8oOWPBdU8kGW53cG8o0','W5XjDZClFcDxWO5WW5znWRpcKW','WRb0reO6W7BcTG','iJbnWOC7WOy6','W79Ocmo7DSk9WPXBWORdRq','zCo2cSkXWPtdTYDgFmovWRG','tCkfW6NcUSokW40yW6WadIO','CmksvSkmBW','WRaGeNiWWRFcM8oj','i8o0WPq9DCojsgxdTWy2yW','eYmGhCkTW5xdP8oOBf8KWQldHCkd','XlFHUzuUCWVdISovEmkAz8oC','lSkxWQddMHBcPc/dT2ivWPbbW77dTa','W53dIaldJvpcHc4','r3vz','WPmwsKn9bwBcScddUqi','W6RcHCoVW7ldTcW','W4HfBrC','WPmwsKm','eSkvWP3cPmk0W7i','W4jjyGa','W4VdKYRdTK7cLtJdGvpdHW9g','emkVWQK4W60LEWahWPtcG0BcPmozW6mc','CwRcPLxcUMdcSL8YW4ezfa','qSkAWP0wW6JHUzhdOa','omkXWPrFdmo+W6hdUqC','y23cVwBcUG','z8kvxmkqyGdcMrBcPSorW6b5cW','eSkwWPlcTmkMW4ObtaG','W5mFACkKW4us','WQtdGZVcJNZcKmoAjx/cIMKnEmkOzCkDwq','W6ddIxdIGjtdGCorW6FcVL3dKINIGBGYW648pCoGpr/dTUg4JmkoW67IGjG','WPGPW412W6TIiCk3iSky','wwrfWQJcPq','X7lHUQ1DfrVHUBFcLSojWOpcKmkgASoGnLpgGG','WOSwxfbkaG','s8oOW505ga','W6D4zCkXzCkrWQSBrmo5W5/dJWhcVCoN4BQFw8oLB8kGWRNHUlDPW6tfNCwc4BQ7W61YFsFeISkdWP7cS8opW4SeW6dcKCkNWQ5nW5ldRvBHUliqWPy5W7BHUBFcUfdcQ8klWPvSWRuncvig4BIJW4xcHSkY','xGFcTv/dMmkxW60','AY3dUqddOerGFmkuW41I','W4VdHSobsSoZxmoNW49HDW','c3iVWO/dU8kUWO/dV8k5','WPJcJfe','WPKYW5HWW7PoBCo5','nInwWOXZWOWQucddKG','WPmArLTB','iSo6rwxcJNFdSGFdMmk9W6KG','W4GZmCkuDqhdQeH6W7NdKCkgg8kO','WO8MfYJdHNpdMgddN8kDW7vLza','jd5lWOjZWP0TDs7dHCo7qa','W69SbSo/rmkdWODhWOK','iCoKWOuoEmoUx2ddSba2ACo+Acn1','D8kexCkNBtBcKG7cJ8oBW6DIhmk9B8ot','WP/cNNFcNbVcMbRdUwZdOru','sGlcRSkLWPj4W7jUW7BdOsJcTW','uevJW74ofcO','WQhdMJ7cH2hcH8oW','W4VcVcVhMog7I8k8eSkSerfW','wGyDxwddGXKQbZdcLZHq','WOxcJCkTgsldVxu','nmokW6FdPmk4WR9xW4RcVCko','uCkRW5m','mrFcT8obWO7dSMDaW7xcKmkMW77dOL8','d0XwbYFcSuujbq','hSoHW7pdTgeJ','q8kxW7pcUSohW50O','W4upzCkKW6KtiSkOAfVdIq','WPqAxfi','WPxcH1S','xWSDwG','W4a8eG','irVcP8oWWOO','x8kJWQijW6GWEGa','WQz0x2eVW7dcRmo7W5hdJse','W5jcBrCvur5/WQW','jCk6WOHiu8oyW5tdMq','pCkTWQr3','nmoLgMBdLNldVq7dNCk6W6aNWR3dRq','W6mQWRhcPmkHWPi','r194W4eUgtelW5nzW5OM','t8kyiJ8UW4zkkW','DCksxmkdBZBcUrBcPSoFW7f4dq','fsGNDCkPW5NdRSoPz0u','qmo+W7S','zCkxlNmz4BItqt/dQZP1yatdMSosWRhdPbxdUwqv4BQgwbG','u1j4W48PaI4qW4viW40NsLq','WPDMu1S+WRRcMSopW4q','ecm4lmkGW6K','ywdcVhFcR2a','rr/cRG','juxdLNDsAqBHUQO3BYPQW6VcPmk5xSoqFog6I8oTB0xHUPFcTWGHWQtcTKuREL7HU5LuWPhdRKZHU5JdKSosW6NdG0rweUkbStbRW4ryuNhdNHBcM10MW5lcS+g6V1hcLUg7MSoTp8kJWPhHUkhdGaKz4OgSW4KShGqh4BIwpmoJWQNHU7WRkNddSr4fpMJcK8opECoCjY5cDaXOWR49W5OYtmog4BMWj8o0WOZdP8kVkfxdGUg6LCkkpCE64BMwsCopW6deO+g4ImoGfCkbaW4BW5lcOmsmamkBW4L5WPVdGbZdGv1dW6FdH8ks4BQqhqiuWPPN4BMrghHFn27dT8AiW4vjWQFdJSo6A8ozDNxdQqGZwog4UCoyWPFdVL1XabVdRCkiWO0','WRe64BU0yX4KsCkj','rrFcSmoCWPf9W7K','W4hdIxRcLCk1W5juWOuJWQzYAq','wCogjgZdQqlcL8oOktC','eKVdGdWOjG5Onq','bvddGJaaaa51','CgdcPNxcUNhdQbTLWOXn','cffwlthcKee','W5zdzXC','WRT0q3W+','oCkQWP5+g8ofW5y','c8k0W7jTrCo0wG','W7JdJNzsuInQCaPQWRrx4BMBWPNcOupcQ3NHUyFcIbSNW5dHUBDiW7ZdTqtHU4bKxmoI4BQFyMpcKY7HUyRcQJGzW6tHUOzuaCorw8kpxSodXRNHUiddNCkzB8od4BUpkGWr4OkEWRiEmKddPEg6Q8oUc8AMWQVcQMpHUQ1WDr12FwhHUy5Ro8o84BMsW7iXW7JcUf7cQmkwsX8QuSorWQZdPdO7XRVHUyfyWPpcLUg7IqXhWPWTWRRcNvdcTv/HUQtcS8Am4BIEWQWSDhBHUQJcKCkF','W7lcHCo5W6hdGYSHWO0nW5BdHa','W43dJJFdLeFcGdm','WRv3x2O1W6hcHW','k8kiW7NdQXlcOcZdUMigWRPD','CM7cVeW','WQpdKJpcP3NcLSognfBcJv8vEmkRzCkb','dmkJW7ldP3q','bCkFWOVcS8kwW6KgsXNdVSkh','xSkqW6RcTSoEW4W','W4RcItrTW6/dQ8oG','WPaAvKnw','z8oNhmkgWOFdVd1MwCorWQ4+kK5qkG','tq3cNhVdHCkaW6PfnNCd','mdBdH2xdTG','iCkgWQddR0ddRM3dPxSwW7XpWOtcVSoKiYKpnWRcQwFcPSorW6pcNG','WP8EFmkYW5ODiSk5','4PE/W5lcGog5RLRhKog6M8o8AW','i8o4WO4z','yw7cPNFcPG','kZbqWOG','t8kzW7dcVmop','r8kemZWSW6ncoSkUya','thTBWOtcSfK5','WRv3x2WW','WPy1cSkkysFcLW','ymoSg8k2WOi','Fmo5W7Gz','W4OfWOuSsW','W4hcHJnJ','W50pC8k3W54u','wqpcPCkdWOrmW7bUW7BdGZlcQ1RcOSonhW','W4RdIcRdH0RcLq','jHpcRCoD','xNvh','qmoRW4CUhCkJCHy','iSk8WOHtdSoc','W6xcImoOW7NdPdyQWPC','BSkoW74BW6NdKw4','emoHW7NdSMW','rxewW6pcLUg5LdOYEvJdVsy64BUzfCwiWRFdLmkdD8oBW4NcPcpHU6TOW7aQWP8IWQdcKog7O8oAWQJcUSkPWOCSW6RcOrdHU6FcQSkWq39FW5tHUjacW6dcGIxcJIJdO0NdNEg4MfNcQuJHUOVcHvddOf4WWOrwpCoIFHBcNmkwW4uC4BMwgxNhR+g6JqxdR2ZcRCocd8o6iSAT4BUgbu524BMvyh7cHSo9ymo/W6JcTog4Hb1oW7KzEeuEDg/HUQhcM0v+k1JcTmoBqSkjW4ddJeFcRLnuubxcSCkB4OkNs2S0qSoHxY7cUfOfySkeWQXamSw6XAxHUPRcMMFcGZNcMquWuCkRWRe2W61pWOrX4BM1W5ZdKSkS4BQpW6dcNryGzmoMW7NcHf4hpCoeACoPwmo6qIGlWRn94BM1WOhdJSk84BMYWQpIGzGj','fmoGW7pdSNiFWRpcIb8','W7vlDGVHUQj3ANRcJ8oKW7PtW5RcJ8kGdCoLz0JcIvXZW5BHUiDiW7ZdTqtHUOiWkmoKxEg6OwRcKWJdPgC4hxmMf0xHUzHaWOyzWPdHUzNdUCohW55tW5JHU4m0xXhdRSo9pNvbW64pW6KlW5VcQmkQwwTQlog6QNL9wCoHWRePWQNcV8k1l8oPWRntW6ddLEg7NqqShmks4BItjmwe4BUqW4VcSeFHUBJdJdig4BUiWOtdRSEf4BICbmoHw+g6TSkZW6JdL8kW4BUvqt8h4BIOWOdcQxBHURhcGe3cQJmC4BMUwmw54BUnWRLnWP0vk2VcImolWQ7cHmoO4BM+W5ffErhdPZOfssKvW4VHUktcMmo74BMxjmA5W458WPTJW6bFW4lcMJ5B','W5VdGCoxw8oIv8oeW4TS','WRFcJ0bf4BIFD8ozkaZcR2FcHEg6L8oDbSkGW43dL3zlW4tdTog5PxLm4BMbD2bAW4y2lmosfmkbcJa24OkDWRuIoCk5dCktWRz5EUg5Oh4gA+g5Q8kJ4OguFCk2rvzm4BIPWRhcK8Ai4BUXW45UW6lcICoqWRpcQSsw4BIvbalcOr3dQSkl4OcEWPDw4BUvgSkLtmkdWQVHU4NdVJu','W5ldK2hcI8kdW4mwWPaV','lSkxWRVdKH/cSYhdS3GoWQa','hSk7WQGt','s8omoa','W4RdIgBcLmkIW6GCWOSTWQ9O','W5RcLmkhct5Yp3HAW67cQa','WQWUbSoIxSkIW4neWPZdQSkt','nsfvWO9I','WPxcKmkWhaddOwH1','pmohW7ddOCk7WR4FW5S','W5LWufxcKYBcG2ldQ8klW49Vqmod','CCkftCkNDZBcKr/cRCogW5zVmmk3','f1ZdO8omWOpdVIPhCCkkW4tdReyBWPneW4LGXOdHU5FcOKxdO1ddMafUXjmQeXxfHEg6S2nSWOFeNog6S8k+WR7HUlHEamk7WQBdOmokWQRdKa05vJq','E1JdOmk8fZ/dLSo2W73dHW','W5ZdM8oIqSo/xmoe','sCo0W4q/hCkMxbTXW4bW','n8o0WPq5BCoyv2NdUWCaF8oftq','xSkAW6ZcSCoa','W4tdIcddGuC','nXZcSmomWOVdS25aW7u','uu9LW7KaaIWyW59fW5Gbq1n8W7ZdHmoondvj','Fs7dUr7dPer2','WO9Vufa1WQxcUCoaW5RcUCkB','W5JcI8kzdZfI','W4elC8kj','Ec3dVG3dTvu','mCo1WOq5D8oyvhJdMrOXCSoPrYPR','lCoHhgBcKM7dIbldM8k6W7qUWRpdTKy','xbNcP8kwWPf6','WRrHg206W7BcVmoW','WOSIW51sW6LIz8o1xmorw8oKgwL8Bq','gxuOWOC','iGdcRmoQWOu','W5DjBrutCq','hL9qaa','D8EMB3mpW4RHU7P4WOH6va','pCkxWQZdQZNcRIZdPMKpWQy','mcJdGxhdSW','sqpcPmkyWPjCW6f6','W7eWWRRcTCk5WRulWQtcHCkoeCkDyuNcS2K','WOSAxfi','nsu3pCkYW4pcQSojz0upWR7dQa','pmk+WOi','xSk/W5JcPtLKWQu','wJjZWPdcS8kZ','W5ryzCkNn8oyba','fIKWiq','W4ddIsFdIf7cHs/dIW','iH3cHCoTWPRdSM4','WOiPW41KW69OFCocCCokta','FmoSf8kU','WOyDqq','hmkQWRu','acmMkSoSW5tdQ8oJzv8uWRtdOSka','WPGDr0yIxxi','jSomW6FdJmk6WQ4iW4hcQ8kvW4vg','ASoSgCkNWPJdTZq','WPr9sCo3ymkevq','W7BcGCoVW40','W4hcNx18W7/dHCoOW7z/x2eo','pCoWWPaQAmoytxZdUGe2','W6FcKSoZW7RdTZC','W7VdK2BcLSoWXRhHUQdcLMRcK27HU4PtW6fC4OcmE3dcPCk6WPlHU6lcUCoCWPdcJsSj4BI6WOqrW5JcR8ouW6idaHhcMog5HWj2','h0hdTSohW45vW41YW7FdLbq','qrJcRSkuWO9xW4fpW58','xLtdKtidlbH+Dd0Oz8o/WQJdVfNcLxHBW7CMsfZdUqGJWQKWxMHRhW','WOD8u1i+WR/cM8og','wHRcLKddHCkCW71Gj34qfsDw','jSkSwa','W6FcHmoLW5ddTIeHWO0KW5hdG8oOFNTXWQK','WOxcISk6cJpdTKr9qSoVW7hcIse','W6xcJmoOW7BdQW','mmoHbKW','e8kaW57cS8k9W6CgvXldT8kBmG','qKvxW5ixeIy','4O6jW5RcP+g5PSk4WQym4BUueSo3','WPvMc8o3ymkjuhW','W4LdDHWd','W4ufw8k5W5izka','W5eLimksqXBcQv5PW6W','WR54yMyVW7NcUW','d1Pa','WPb5uSoqBCkpx3yUW53cV3dcUYW','rG3cLui','sCockMJdLI3cLmoGia','vspdVu7dOfn74BUPWPJcNwtdRsVHU7xcKSoPWRZcLSwQW4v6W4iPCY0SWOhdKCkmqmkPw8oe4BIzvGD5xUg4Lmk/W7hcNg7cJCk8dwNdNxLq4BM3WR7dUmo5xCo3WQ7dN8oeuSAD4BQ6WOTAFSoClCky4Og+sqdHURhcSCkvW4BdUIFHUj93q8obmUg6QmkVW48T4BIwd8oc','W4yQfmkI','WO3cH3nvWQj8WP0','q8kBW7ZcRCowW4yP','W4C6lmkdEW','euhdLXijlaDOnZSpESodWQ8','W5XMWO0','WPaPW5z6','W6bLcCoRq8kN','WOJdN8oj','WONcHfrfWRn3WP4','WRVcOJJdVIhcK0q','y2VcTLhcUhhcRKiCW50Ebx1rE8kc','gSo8W7ZdOY07WOxcQq','CMdcU3RcUNhcSKmG','h8kKWQmy','WRBdKY/cLKZcNmognh/cILG','aCkoWOa','W50fFmk0WOOzpSkUyKC','FdddSrRdVujNrmkiW7fMW7WNoa','W4LYWO4IWQOXma','wGNcNw8','WQpdHIFcH2hcL8oRkhpcIeG','Ec7dSr3dP29ZrCki','W4ddIx3cN8kKW5iqWOC5','W6RdU33cRwRdVXNdRJm','xbFcOSkc','s8kqW63cMSoiW4W2W6ehfGZcRCo/WPW','W69PfCoVw8kQ','fsiWhCk3W5xdPmo5tKivWQ/dQCkjfMG','W4HyyHucuc5k','W4LXW7OLW5S2oW','mrFcT8ohWO3dUNPqW6/cGCkaW5tdN0lcL04','E8obW7ZdUCk9WQOvW5W','jqBcOSoJWOFdGhHeW6S','wSoClM3dGa3cGCojicldIIzBW6u','n8k2s8oWW5hIGOPZiYdcJ8oT','r8kqW6a','W6hdSHtdKdNdGCkE','rv5WW5WkpIye','W5NdHIRdVa','h8k4WO9d4BQ7W5JcLCo/iSkiCCo64BIAW6xcRCoRWQL7hmocW59QrmEiCmoc4Oc7dMldVfpcStT5ymk54BM/CmokW4VHUjbw4OopEHpfPmAjW5CGqUg4T1FcJ8kkqCAV4BQbj0CsWP1dWO5V4BQKW7Pjch7dH8oZW7y1W7DYW6hcTCoKWOxcQG1bxUg6OCoQWQzzECkxE8kqi1vCh8kZmb5CktKLWQa0F8kHWRLcW6jxeSoXc8oR4BMJextfI+g7TvZcK8s54BQxW57cRHpHU5mYW5hdOSkRW6xHUOb0fG','c8ocWO1TqmoZkq','WR91wgOPW53cISosW7i','W4JdGYddOv3cHctdJe7dMXviW6hcJIJcIW','gvRdGapcLmodWRXjkfCFbrO','W60SWRe','gSoCW7tdIXpHUiaS','WPpcH1Xs','rrJcKLxdICkgW7a','aSk/WRqrW74','srxcTmkyWOT6WRHGW6FdJG','zgdcOfhcR3FcQa','ee3dJtm','iSk8WPTwgW','CokcGSoa','n8otWR7dUCkMWRSuW4dcP8khW5Lg','jCkWWRXtbSotW5e','W4mZmCkLFbBcQf5KW6ZdSmkwpmkR','n8k2t8oZW5hIGOPZiYdcGmoU','g2KJWPdcR8knWOVdP8k0W4FcR8ooW7G','WQbpFXGjWOpdMmoIW6VcLCkO','ssHXW5FdO8oOW5C','shTnWRG','fJmGlmkUW54','hmoGW67dN2KZWOpcOd0','ygdcTM0','hfLgcxJdGqvCuxBdK0eQEmkAWQFdL3evtmo0W5BdKa','WRpdGmkY','cCoHW5VdVNGYWOm','iComW6VdUCknWRuuW5ZcRmkoW4u','g+g6G8kiCCoWeUg4RCoZWR1rkNFcLe4NWOFcJCkBhCo3x8o3WOJdMSohoCkHW6hdHJz4WQSQWOtdRXVdQqBdMSkL','W7pcKSoTWR3cOYOQWPapW5ddKSoZAvjMWRRdHCoJ','W5RcGmktkszZeMr/W6VcV8oHWQuqWPmk','kmkaWQBdSa3cGY7dP2K','xbpcUmkf','W7OQWRdcQG','WOK0W5X2W6TItmoTDCovtCo+ceLk','AqdcMLFcGmkr4BIMugleImkrdIWcqMpdJmopf8og4OoaWQZfQKlcHNJdPrVcK2jqB8kcWPhdHdy9W67cLfBcL8oGWRTtWOLRXPVhVmkHtSkzBCk6eG','s2rz','W4uFWPa','W4/cI8kXbsHZga','W5RdGJddPv/cLtJdKwddHXjz','imkQWPnap8oyW4BdGY7cLZtdSG','W5ZcGCkdktXZexvDW7BcJSoSWOKA','W5ZdM8o3x8o1umooW4K','ntLwWPfrWP03xq','m8o0exJcNG','WPbNsfa','bIm5n8k3W5u','rWFcL1pdJa','W6xcJ8oVW7BdOta','W6RcLCoIW7ZdOsOQWP0DWPBdHSoY','W4/cLSkwaIn6hwrw','W4ipACkrW54ipSk1B0ddICo5','WRD/uKOTW7dcSmoRW7ldKZX4W6RdMXem','WPxcJmk+dcldMMvP','W4dcLtvPW6pdGCodW7j0vwWfzG','W4xdIMNcGSk4W6ClWOSU','r8obl37dIq','pmkWWP5F','mmkTWOHvcCofW7NdLtlcGcm','W49jEWyKDIrgWOvQW6a','vfa8W5Kofcat','zCkjv8kh','W6tcMSkSW6tdTsuHWP4kW5hdNSo0','W4uKn8kpzWddQeG8','W4VdMCouF8oMw8omW4S','WPCgqv8','tSoRW4yFeSkHDW','F8oBWRNcL+g5T8ohpa','WRDRrMmI','W5NcKmkznJ95ev9gW7y','wmkAW5/cTSoCW4W/','DSkyW5BcV8o3W6K4','WOKZW4TLW7PPFCovECovtq','uCk2W5m','nSk6WO5/eSotW5JdKsxcKrpdR8o2W7G','W4yAWOGGumkqW60','WORcJuf9WQ5TWOSkb8k3m8km','ishdHx3dRH4','W7RcLSkfaYDAgxzh','r8EWf8octYhfJog6P8kTW5xcTeuy','DSsRW7LoXOtHUOb7cmkHxMNdRq','jYrDWO95WQWQqq','B8oTfSkMWOpdKqDFwq','DCoRf8k0WR3dUdf3ECol','iCogW5xdPmk2WR8E','lmk4WQTa','WOlcISk+dcddUM92','dePklGm','W7qGWQFcS8kdWOKaWRZcHCkdeq','W5aoECkvW5WziSkOqvZdJSoOW5pcVSovW54','ichdIwddUXm','kmkwWRddMGZcPcZdPKaiWQfmW5ldVSoUiW','h8kYWOa','W7HLh8o4DmkGWObaWPJdSmkp','oCkaWRhdQr/cRZBdLMKhWRnnW5VdPa','WOOSWQ8f','W6VcICoV','W6VcIwtdQf7HUjHQW6XQ4BIvhXZcRmkmoog4GbBhUWBcT0BcKcpcG2JcGog7II/cOUg7MSoct8k24BQ0W6ZdHSk+WQ0x4BI8WQO','pSkAWRhdUHy','W7BcJmoGW6ZdLc0IWPWA','Fb7hG8kFWPO/W5LTW73dH2BdRms4f8opfmkqesmiW5vC','W4/cGJ5VW6pdJa','fYO1k8kYW77dQ8oGzW','WPJcPSodwwmMrq','mmoVaxRcJ3pdRIxdJmkXW6K8WQ8','WOhcNCkRksJdPM91tSoSW7pcPdNdPCksf8kqWPRdGuNdJW','nSofW7RdQmkGWQ4J','WPj7v0CGWOxcKmonW4BcV8kDA8o1v2NdHW','WPONW41/','sCo2W507xSkYBrzRW59Xwq','ECkcsSkhAsxcMq','hv1wbZZcN30tea','gwGPWPi','qCktnqC0W5zonmkhD09VWPddNa','cwbiWQpcOHOZWQ13ge1gW45zW4XhBCk1WRJcVCkDedeg','WP4PW4K','v8kdjceIW7fknmkUCvvNWPBdTCowW70','WPBcKCkZbW','XRNHUjFdIWVdHmonWOddUSo8','W4VdM8oirmo1','iHFcU8oWWQhdUgrrW77cISkq','rxnTAG','WO0JW41sW7nIzmoKFSomASoPnwm','WRmYbSoD4BUmW4PMyEg6I8ohWPuPX6pcQCoEW4BcICkg4BIeWRnWtEg4OmohWPSDqSkq4BIuW5BdMqBHUO3cJmkorog7VKVcNmo9WQnOWOpdTcHR4BUPlmo+kog5VKC','WOr0sCoItCkluhySW5O','ecCNma','kxtHU7hcJmkXW74','gNmVWOZcOSk7WPZdGSk1','s8oOW50/hCk2rG','sWtcR8kgWPm','nmoLega','W4bmbGbQW6BdJa','XB7HUPLrsctcM+g6LLWl4BQmW4e1xadcG8oWWPpcSquUlmoeWPlcPUg4I37dUYj7WR7HUQVdSL7cT8oVpmEvyCkRpdigwJiMwEg5TNFdSCwGXOtdMmo9mCoJW4z5W7hdTsniW7NdSxPoe8khW5b5WO/cUSE/4BMBWPBdNqJcTHNdR8kcrJJcPEg4MmkKdmkECvNdQCoGWQxHUBXIWOCy4BMiWQur','WQfYuNSZ','WRDPrgaSW5lcRmo6W5VdLa','W5a5a8kjAbBcOq','lraejSwtWP4jtvvXW5rbkI3dJmk+WQ8J4BUUdmkUW4tcSSkN4BIVFCk8BUg6VSkHkmoYW5pdOSoH','aYm2m8kOW4tdI8o4zKijWPJdO8kjb39HbG','W4VcVcVcHCo7','ndruWOLGWOO','DCo3gCkKWPq','aN8fWO7cUCkTWOS','aSkFWOFcHSkHW7iAvH7dPCkhmG','W6ZdVu3cOwdcTXe','itrnWQn6WOOZxchdImoCs8kmWQm','BMRcVhpcUNW','gN0YWOO','z8o2hmkQWP7dMIDQ','WO8qCvHrggW','mcVdHNhdUq8','q8oal37dNsZcKW','WQv+qL80W7ZcSmoRW5VdIaXTW7/dGqemWR4','W51dCtCgEIi','Bmo1WOKkiCootNxdUrz/jmoUscXYv8oWW70bW5JcIhbdwSkur8kqWO/cV8oVWR3cHCotW7ldQMRdKabZWQiYWRlcKCk4W5ddUvuRE8o7W4u4WPNdIhHSW6tcKmkaWOVcOh3cT3dcU8kpW67cTgbKxYRdGHtdI21yW4JcUKfVquWOpx/cNSkdWOVcQ3nIhhbMkdbjWOf7WRXjmSkRkSkaWOOlDZ11jKv5WQC/W4KgWPvSWQ/dVmoKrNtcSmkjWQWiW6P5WQNdMuFdI8ogWPtdIqVdImkYfmoKneFdRmk+W4FcRItcOmkJWPVdLSodWQzsgCoezmotW6VdHmkyWRBdUCkkWPm4br4dpmouW4VdTSoQWQCWW5xdUMxcGmkoW7/dUYhdVCktW4TkWRNcON/cUvyvW7CSAaqoWQniCmkZwSkLW74fgSk7W45+W77dMwanqCoPW5i/sSo7rc004BQuq8kTEYrPWR3cG3NHU4bgWOpcMJFdT+g4P3C1WPxcM15eW7b3nblcJCkAW7tdVvDHjw8fW4SpW4xcLCooD08FrmoQW5vFWPWxW7lcN8oVW43cNgavg214qmoPj8kKWQiJW5ldNCk+DCobWPtdLtHzW4/cNCotW7PRC1mhWRdcM1xHURXSlf1mrSoewCkGW5dcQfZcQ8oXW5SmW6/cTrZdQ+g5SmozFrldVmor4BUoECopkCo4W78','zqqXXQVHURWzjvZdUeRdLG','gxKYWQpcOSkQWPZdOSkZW5hcR8oe','fMyX','hSoVW7ldTwe5WOa','W4tdHJW','W48fWPSgwmkhW7W','W7BcJM7dLZ/dG8kyfN3cKvO0rW','jCkYpmo3WRtdNwS','dvfkcZhcHW','W5b6sNu','buhdLXyrprHKoZO5zG','naJdRSoMWOpdTgHk','BYFdQbO','hCkKWQm','W6JdS2xcKa','W7tcHCoSW7RdTIe','jSogW6BdO8kQWPuu','tmobov7dHadcNq','sci9lSoHW4pdVSo0BK5BW7NdUmkcc240eX8pEmoMe8oPWQtdKmohe8ogvvmDj8oVt8kDW6FdImkxW5hcNSo+jmoEWQpdV8knW7tdO8olW4vwySksW47cHSkyW7JdGvTFWOBcOt8UmqvrySkgpHxdG8kNWOKcWORdLaOz4BMlgIhdNog6USkZxUg6JLRcUCoS4BMmWRH0FmoAEIa7W4ZcKmo6w+g7RSoCWRddVgxdIuNdMCofheRHUPybk8oT4BILgcNdLuhdLog4UaJcPmkR4BUneWJdK8kDWOxdR8odpCkar8otimkkzK/dUxxdH8kMW7PAW4i','W515txpcLa','WRmYbSobAqPCE2ddVCkvXiRcNc/cKmoIW4BcISocW7RHUO8fX70hWRSDf8kNWRBdLXKBaG','W50pWPe3','pdtdIxhdSq/dQW','qCkuW6NdSSoiW4S3','W59fDq','tColp17dIqBcMmoOkZddQsP+W7u','rbNcRG','W4TdAHWtFdHwWO9ZW7O','cvTqltZcLKqzdJhcOXrdlq','W7VdVMlcQ3m','W5pcHIrG','s8kFlW','zCkuvSks','WOxcL8kXccBdPW','efBdJdKr','hSoNW6/dTgWY','jCk6WOjopCozW5VdGc7cIYu','jSoDW7BdVCkEWRmwW4tcUG','n8oDW73dN8kRWQKFW5W','c8k74BIwW5fAX5hcLSoCsW','W6mQWQRcQCk0WPqhWQ3cKW','W4HdBruaCcTCWOG','WP0CxvO','wbFcTmkz','W7JgT2RcHgpcJSkQW5zLWPi1xq','vSkxlWO','ESkjv8kh','W4TdAHWtFdHFWO9YW7e','W5jFBXmjFtL+WOf9W7fg','uu9LW74deI8zW5HFW707zL4','wrZcGvNdI8kxWQrtk3Wfca','WOn5xSoHqSkfxgCLW4FcIq','bcO1iCkvW5NdP8oOCa','CCoQhmk3WPK','WOqbv1zkd1VcKGldHXLQt8oX','mb3cSCobWOpdTgi','W79Ocmo7Cmk9WODq','m8kQWO5oeCoyWPNcLclcIYhdO8olWRdcRCoU','WO0JW5zhW75Zyq','e8kvWPFcVG','tq3cH3pdJmkxW6rblgWZgqjg','iKVHUij3XBtHUPbqlq','i8oVbhVcIq','W4RdM8owt8oIs8knW4LHEmoAsq','aHRhGmoQWOxcT0zkW7xcG8oeWQ/gU8opWPvmcqTzySkPta','WPT9rmoWBq','W5DzybSgD2DEWO9NW78zWPxcGCkSeCkPCmor','WPRcMLbDWQ58WRyqbSkRk8kfw8ozsCkC','WRhdMslcJgVcVmog','wxfDWOdcPu4JWRfHgvzn','imkCWRRdUGJcIrBdN0a','W6FcKSoZW7RdTXyQWP0','zx3cS2dcP3FcTvO1W7Gmch1n','W6qQWRZcRmktWO8kWQ0','sCoGW5aFbCkNCqDuW4vNsCkvBqOI','emk5WR8sW6WsCba','xbpcUmkfWR5WW7T2W7BdJJi','aKVdPt4Dla4','m8o+WO4Fymoj','rSobjq','xmoRW5m9h8kN','W5CdCCk8','Bx1iW6hhGEg7St/cScneCKdePCAkW41mkmogW7VcPmov','W4ldLhRcNSkNW5nuWPf5','WOWwsW','AcVdVGS','XAelWOm6WRSurZSfWRO','W5ddLMtcMmkK','WP/cJvriWQ9RWPWq','W61Je8oLqCkQ','WORcJCkMhY/dSNG','WRLOWPLF4BIYCG','W4RdJJBdH0FcHa','W47dGJddOuFcHcFdNwZdHIrfW43cHa','W5BcHCkhqtX0ea','WRf+qKO3W7dcS8o6W5ddJG11W4BdKq','CSoMamk3WRldTJ1MCmowWQK','naJdRSo1WPFdTMrcW7NcJCkkW68','oCktWRRdHG','XB/HUP1lsbpHUkbhxcpHUOO','v1HJW5qyns4jW5m','WOjQvNaVWRpcM8ovW6/cTCkACmoIEgddMq','v051W74zeIWiW7PcW4W2sLr8W6a','qmkuW60','WQxdKYpcP2pcLSofjxtcKg4yvmkH','W57dLCoixSoI','xNfrWRu','hMu2WOC','wrJcN1/dLa','W6RcImkCyW3dNSk0kmogW5yQW57dUeXV4BQOW6OaWRhcMSk+W43cGSsc4BUzDdFdN0VHUildPcj54OozWQZdRxJcTuFHUOu+W5GGk8ofW4NcNSkJ4OcflcC5FXFcMwhdINZHU7nXWQFdTUg4MqHjqCkaW509WPWVdCk2fUg6GW13vSo+l8kRWOFdI0tdLgNHURtcSMnplN/HUjbYWOxeN+g4PHT+W4ZcS+g4PIuvWP7cN8o2XjtHUk4YW7BdHCoLemkXCudHUByPiuhHUj/dRCoVbSkbWRNcPreO4BMab0ldVCocWP3cNqxcTSkC4BQjWRxcVCoO','W4reCqv6wZO','W5OEWOGKxmkTW7ae','W5qTySkHrmkUcG','WPRcGuDFWRz8','W5rCyHeoBtm','W6PVfCojvSkSWOy','W4JcI8kcaJrzeG','cxmOWOZcS8k9WPO','AZOjWPxcUCoamSo4XjlHU4vBcmo2W4RdGaVeMEg5Q8oUW6NcMbSZp8oqW7Cnqog5NCoOXkCpWQhdLuxcT8oZuSofgY1nW7rMa8AXW7vpW5vfcHzLWQ5tBmk6ut7cTWVdN8oQWP8HomkMaLnMXOJHUjBdTsFdTKfDb8oqW4WECYfPWOJHUPjmzUg4JqFdTSo7A8ooiCo9hCoPrEg4Qmk0','WPTGiW','W6CGWQVcHSk0WPiCWQhcGSkyeCkx','w8o0W5GZbW','vsRdUEg6R8oHaCsd4BUlWPNcNwpdRgiUhCkNW4JcIUg6GSklXi0cc3TJbCokWP4cqwKnACoxfCs3W7PyW5ldPSkfWOldQ8knW7TUXjLrECsd4BMVWQNcV8kSfCoUWRxdMCkda8o5WOldNW5cus7dKe0ckN/cU8kvW4ldOmkVW750WPRdJd0TX5pHUyO9W58lWOtdPmkDmZ/dGHxcR8kHmw3dTvWODmovWQ8/EbZdKq0JWRRHUO3cJSEr4BQ2WRhdKJPz4BMsW4RdVSEFXk/HUlpdOSk/r+g5G8k5WQ3HUk7cQxZcVG','cCoSFY7cLLpdJa','yLldSa','bMKLWOVcT8kWW4pdP8k+W4FcSmkmW6u4la3dOSoZWOW','W5PizZCrFcrgWQXTW6DaWP/cMCkSeq','s8kqW63cNSoqW50PW60lfZRcSq','WQhdMtNcGw7cHW','wGtcKK/dICkCW64','nmoVlN3cG3pdUa','nWFcP8oTWO3dLh5D','dCoVW7pdJW','qmkFlt8','W4/cGCkfhN1Yhx5uW6ZcQ8o6WQex','ru9LW7OBaZavW5rEW4SN','i8oLWPKqza','W6JcHCkctdT+ftbq4BMLWQldSSoGhEg4P1GN4BUitwzZX5dHURHbiqqqW7XVWQNdMYtcGsRcJSk1W7hdGSkG4BQrimo6XPpdRmkrBrBdSYpcIZlHUOZcNN3cSaJeIW3dOmk6EHf5WO/dHSo3WOldLEg5KCoeB8A8XQ3HUQ1vb8ouW4xfGI/cTmkzxCouBmktm1teLGxdVXldR8ovW4BcQmkrW4G0WRL+rSkRW5jP4BIUW60fDgZHUjjgWQW2WPJdVCkVW4ldG8kRhJRHUBVdNSowW7jJlhLcW419X4hHUAxdPHqvWRD5EokcG3pdMUg6PSkTW7X1mwtHU4SOwColW5tHUypcRZVdTEg4Tmk/rG','kmkcWQtdUHtcPqhdUMunWRy','WP4PW79+W6DIBq','lSkJWQrnWRVcLq','iCoYgNVcJgxdKahdG8kXW7u','EqmIWP/dNv3HUlPHWRpdLdtcREg7QCkwWOeDW5GZ4BQle8kDgEg6VmoDmSE9a8opW7HKWRZdPwvZXiJHUQHaWQlcMtPYkCo/mEkaNwWZjxJHU7XRqJZdRfBdMSoGbUg5JtfVWOZHUA4klmk34BU8WQXZW6LEWP/dNCo9WRyvWP5jXjRHU4FdSmkKhCoWWRpHUR3cTfBcMsXtvIxcTUg7H8kCgaldUSk4W5G2hcuL4BMzW67dSZagXRFHUOa/w3XIWQhHUO/dRfddHCoY4BIhmdm','x8kjWOFcOSkLWQSyvHddVa','eK3dLq','xbNcHSkyWOv6W7e','i8oHhhFcKW','4Os6W4Ctymo+W4xcPSo1Eu1Nda','W4hdKMBcOCk8W4ea','WRxdLSo/i+g7QSoM','au5fcZNcH1a','eSk/W4aTDf9ulmox4BUCisBdUfSM4BUyrCkIXOpcLCoyWOrQaUg6NCkBaCoAWPKYW63dSSk5WOJcVmo4lmkquUg7GSk2DSkI4BMzWR/cL8kxd35LW6VdNUkbICowW7r7yEg5KCkt','WPmBu1LzbMFcQIi','XlVHU4VcNbBdQog5KCoGbaX5ha','r8o0W5e0','idddIxxdVtldTSo+','W50fWO4KvCkb','xmoRW7iZc8kNEW','r3ZcSxxcVNe','ntHxWOm','gCkec2FdUSkTfMa','r8kemZWSW5eck8o9','kSkPWR5RWRBcHdPlC8oQm07dJ1S','AcRdVXNdLvnGr8kAW44','WPmCDf5gd2W','tCktodC0W5vb','W64GWRBcOmkOWOqbWRRcK8kHbmklDNO','WPlcNCkNhW','emkEWPFcGSkJW6mgsZddUCkai3SfvSo9','aqOL','WOVcL8k7dIS','W5dcJJDMW7BdIa','jmo0WPGi','zgBcVMdcQ2y','ic3dHNC','W4HyEH4c','W7RdPMxcHN3cQGe','W4VdNwNdLv7cGctdN2ddMWHu','fCkQWRKCWRyJEHGKWO8','mSomW6FdNCkHWRmuW5ZcImkuW71gWRfDWRRdMa','WOpdQIG','ASkdiJO6W4XQpmk+','WObHxfy4WQi','W4bLymo3B8knEa','WOVcH0fDWQ58W5fovSo0zW','W5HaAHCjBrm','efhdJZSwkHHOpceiB8oVWQBdVfpdJa','W7lcImo0W7tdRIWGWPG','WOjGqq','W41WufhcIZFcNg7dP8kkW7LZ','W4/cGCkpgbn5eMrwW6ZcUa','pmohW7FdQmk2WPuC','WO3cH1jBWRz8','W4C5k8kdCqC','WRddMCkYWQ3cSd0FWRGgW6VdGW','W4ddK3RcG8k1W44nWRyJWQP5','W61eW4NfK8AjWOxcTa3dGvSQWPNhIEg7TNnrXPNHUOhcOmopWOBdG+g5PwCGDh7HUlrxW6NdQCk+n8kTWQZdJUg7GmoGtog6Mt7cNYHPWPlcLCooWQn6W694z2HrW5JHUPJdILBHUPSYW7pdRSkGX5BgJW/cL8kB','W7W7bfpcL+g7PSkdj8oH4BIwW7K2yCoiWOCBnra+W751omoPkEg6RXVeGEg7Ld8Vw8kJfmk9emozW7NHUjq0WOBHURtdTLXu4BUZxmkYW7FdGqeP','W5dcKZf6W6m','BUg5LSo3W7/gTEg5UNVdSaexBSkZ4BM7WPBcSSo/W4O34BQ9imEM4BQFqmoKW4RHUO8ebW','Fs3dOIVdTuj6','WOr1smoW','W4LjyHyEsJ5tWPrH','8j6ZGLJHUAVcN8k5XyldS2xcMdWK','odpHUQ14WPxdMog4RCo0','fgirnmERW6lcVeJdRSk8W6yMWRtcPgpcUhJdKq','WP91qSoXzmke','W7D4zCEWW7a','nchdNfFdTb7dV8oJW6KfjwVcR0K','W515rwpcJa/cH3tdSq','hKxdKa','WO55r8oN','WPbHr1S9WPNcMW','WOCNW410W7DIEG','txfDWOtcVv88WR1TggbrW5Xp','s8kxmx43W4bd','acC2kW','W6RcLCo4W6hdQcu2','xSomWQtcPKnMWQq','W5ZdKCoCx8oevSooW5PTD8oa','geVdJti','fr4MWO5AqxS','kSkEWR3dUHtcTrS','jCk2WO5wgW','W5a/kmkfFWBcSq','dIK7nq','u3OWESoUwSkNqYNHUBeduxVdJd7cMog5UbZdI8kg4BU6Bd1dvtuICsNdT8k4B+g6JCk0xmo7WPK1yIHyW7lHUlKwWOxcNmknpmkGzog4Jw5YWRdcJCkShog7GCoCrepHUBlcVSoDnSk4tEg4UN3gLqv9mCoXESkErMZHU4bBWRvdiuHyW4ZHURdcJSk1dSkmugK3W4xdT+g5JcZdSmoq4BUqiehcPmkhW6JcPsRcSuJcLmkjW6JHU6xcRNpcQc5FWOxHUj8DpmsTjrBdOfeV4BIqWQuJfSovWQ5ktwxcIqVHU4WWWOFcPSsjX4lHU4aTW58','DSoSeCkTWOxdVcfBCq','affkdq','WQj0CgyJW7dcUG','rG3cNvhdLmkA','p8kGWR3IGOTqpX7dPr/cSSo8jmow4BMsW4xcNuZHUAuf4Ook','WPFdLCkShYldVG','W50fWQ8QqCkbW7a','kIFdUJRdPt3dQX97WP1gvq','sXRcQCkbWQT2W7b2W73dGsVcLeNcL8oj','d8ocWQhdRmkrWPKD','WOGcnW','vwldPre','W5aZpCkuuXZcQ09VW7BdHG','WRPUvwy6W7VcU8o7W4VcLcHLW7VdNqeCW7v1yW','mb7cRmoRWPa','W456v3NcIYRcGwNcV8kzW6rUBmodxaf6fgSUihtdRYDKasa2AdzxWRGsW6abWOlcOmkoyCoodSk/BvvaeSkJWONcKeK8jSkcumk+WO0rastcKCoegCo8WO1YwMbPW5pcQSkpwSoXW53dKSkQWOFcR8ogW6eozCo6nXb7FMxdICo7lmkNdXZdQ8kgjWupWPvenIRcMqFdTHpcGtvwW7m3WR3dTY/cJHldNH84WQ7cQLJdLNRdHvVdNeFcICkdE2imeCkxW4/dIdFcOqBcRmkkW7RdPuFdSmoCWQddMLTQfCoEfKlcG2eqqrSnW4WIW4tdQbrNW7pdTspcTWlcO8k0oNpdLdNcUtRcQH3cNa','WPhcJvry','W5CIjmkhDtRcOum','sgKWmCk3WO7cTSoPA11gWRJdOmkgagKKubufmSoGqmoKWRxcNmknnog4KqmEXA3HUPBcQeRHUz7cVSkCWOZdIEg4N8oWo8kFW7hdR8oCWQBdS8kpW5uxBmkxW4pcJmorWRBcGLnpWOBcSdS/m0fuFmoApa','W5hcGJ1NW6hdGq','naBcRCodWPddVM4','t8oHW4ajemkWEHz2W69aCa','hSoIW7ZdPhmBWO7cTIC','W5JcImkEdZS','WPhcJvXBWRjT','WPqhu1bBi2ZcVa','W5ddKNhcNCk1','W4bnChfSWPpdHa','hv/dHqdcK8k4W5fujMWJ','lmoLbG','WOvNxKe8WQq','W4JcKmkSrJxdUM92','WOKPW5D0W75Z','jCk6WOjo','nWlcS8oHWOZdS0LnW7lcImka','W4pcP8kQW6FdSSoCtSkgX6pcGexdGYy7W6WPWRddP8kXWQVcVog4T8k3W6LPbMbpWOrbFCocW7hcTmo6W44ECmogWR19WRLk4BUXWOLwWQxHURhcSNVdSSsqXOldQbRdLeZdM8kS4BQrdqFcSquuySo0qGddGCkiWOJcN+g4I1yJWRHe4BMRdCk9WQBcMmkoWORcOXRdJCkVXB19W4tdLmogW5y','dSo6W6tdU2u','WPT5qmoH','vCkgltOV','W4OgWOyWxmkxW6a','zx3cS2ddO3JcOLO','y8oHggq','W7RcLSkfaYDefxDBW7y','WOS0W5b2WRj3E8oKy8oltCo0','pmoZWOXrzCoCvgVdOqeTAmoR','mSE5WP3dP8k24BMVseSo4BMDWP0WpHlHUOZdUKSM4BI3ir4wWQ/dPIJcK2VdTEg4VSoFw8o6WQxdUHNdO8oWgSoFW5mtz2pdI17cRCwqW4aCW7VcMbNdN0TngwdcLog5RHGOW6tdSKtcHGNcTmkP4BIIyHRdT+g7PCoSCCoM4BMWvfdgMv4UD8ktW6DDxSs34BISA+kcISobzMnuWPtcVX1nBog6M8oQsSod4BQZpEkaJSk1WQSlWRZcS3bJW5urySk+W58G4Oc/WQxcM8kgW6BHUlldOgdcJCoJDd3dOUg6UelcQSkLW4BhQEg7MYWiWQRcTIdHU5r9W7DNWQzOd8oVWQy/4BIUW5aWgSw3WPKA','W6WNWRpdQSkKWOCaWQ/cJSkkcSktEG','tSoOW5S1aq','hSk7WQWEW7i0Ba','W5mKkSkoDW','WPDRsKe','jt5xWOv3WPS','yx3cT3xcUNhcHvO1W5Kih2W','W5FdIu7cMmkOW4uD','pSkGWR3dJ2/cTSohWQFHUPX4WQ4HW5hdVCkrW5PO4BIFd8o3iCoCWPxcJbVdVEg7VHRcISA64BMKWPlcRwlhKog5NCoTWOJdNxC6bSktWOtHUBr2w8wPEfVdKmkZvSoThG','W4ddGmoqw8o0a8kpWOfRFCoAd8kcW48gW5ldNutcMupdR0efW6/cIIj2W4VdMmo0oImzfSoWWRRdRmolWP0VymkJbmoFW5NcLfquW7hdJ8oFW6/cNg5/WRjbCdvAsajsWO3dPCkmW4ujWOKFm8kvgmk3W6ZcPCkbrq','EtFdPbRdU08','pmoLkmkfW7BhJ+g5I8o/W7hdLmkZtmoRBGCEW6pcSSoDWOb7jaNeS+g4HIjiFokcSSk1i0JcOmoyWO3HU7VcVa','acKsmCk5W5xdRG','XAFHUOFdJhC1iCkqlqG64BQCya','mSomW6FdJ8kHWQ8uW4ZcOmkoW5zGWRntWQVdNHDFWORcUKe','sSkxnq','mGRcG+kbIYSObY0OoUg6NgdcQSk4XlHtWPH9W5tIGP4','hCkpWORdQSkHW64jrLhdP8kso3i','tCkrW73cMSosW4W1W7aLcZ3cOmotWPBdT8kL','W7/dT3/cJxtcTXJdQteew8kdW6hdJW','W7q3WR7cQCkZWOabWRRcJq','iHRcOSoQWOxdU2vlW7W','c2W2WOFcUmk6WQ3dO8k4W4JcVW','W7qQWRJcOmkSWOm','tCktoa','x0rIW54Bnc0sW4joW5e2','WOSCxa','x0r/W54DpXyXW7O','WOpcGmkV','m8oOb2pcUMtdRG/dJCkN','WPtcJuzu','i8oYdxxcJ3pdMqZdN8k5W6iMWQG','W5NcKCkdgd94','lmkkWQq','W6NcHSoNW6BdPta','n8oPdgdcKW','h8k+WPCA4OgTWPBdT+g4MYJdHsxdPmow4BMDW7JcR8kGW7KAWORcKxLeax/cIG','XylHU6FdHZldLmkgWRldLCsMhW','W7D4zCk0EEg6SSkR','W7mQWQRcQCkKWQKa','BY3dLGFdRer2','AdBdQqldSq','W4aeWPK2tq','tCkwW63cTSosW4W','wmkCW63cS8ob','mJrbWPjvWOaWtsRdKSoQ','mH3cOmoXWO/dSMrrW57cImkbW6RdJLxcJW','zwRcPLhcONhcRvm+W4aVcffB','vuzWW4GCoYSpW4i','W6bLaCo4','kmoYvCkSWOhdRq','dmo7W7JdPxKeWOlcQty7WQGVW43dLmoDW5e','W4/cJCkAcqn6fxrwW7a','W4dcId5RW7BdKa','g8kBEcG','W5FcGIH8W5tdI8oOW6P0vN0','mJbaWOj5','W5ifC8kZW4Si','W49drrSFFc4','WOPGxfaRWP7cOCoSW68','ANlcNsVcOeNcPSovW4egexdcPa','c3GIWQFcOmk7WOddV8kDW43cQmovW68Gla0','W7lcJ8ohW7ZdUceR','bSkhWRpdGctdUJLCWQFcHW','W7qGWQ3cTCoTWOipWQBcH8kzf8kDFw8','cs7cT3pcLSokW4G','W4tdG3ZcTmk8W4uuWOCKWRnEEhtdRq','WRfZW63dSmoG4Oo1tSo5W5BdMLC','W5ZdKCoCxW','W5O4avW6WOxcHSogW6S','hEg5USkdgG1cW5VdK2VcOJJdT8orW7tcRCoJkhHuWPddKgneW4f2WOVHU7WxkMyBWPtcShNeLstdKsthUMBdN1ldSHHugSozW58Gb+kdSLxdMSkfbLpcTM7IGBrrWPffvg1JW48B4BQ1zCoo4OooWPpdV8kHW74RX4SKWOxcQSozFaWrWQtcLreW4OoLCmoyWPfBWP19W7qTWOVHU7CV4OceEmoMW7rFWQhdSog7JCo2gSsJ4BMMdCkIW4ynDd7dHLVcK8s54BQzW5lcRJ8ummkFW77dUCoNkwbrW5tdIvftcw/dP8kfW5m/XjVHUPGobmkSW7PICdjKwZpcMG','W4/dIdBdOuRcGIi','W4ZdLMNcKSk5W5qa','W4P0xxtcKa','W61KaW','sqtcKKxdK8k+W6bxnG','sHRcTCkdW5uUWQDYW6VcIq','W7BcGCoLW4BdTcu9WO0','wmkGW6voWQCBmMVcMog5PgtcPtO/WPhcRSoiX6/HURddNZ3cRarXy+kbMmknWRpHUy1lAq/dU8or4BU0uJOEWOtdS8oIW4pcPokdSmk8FZ3cI2S7W6BcU+g4Omk2xCo7WRnlW4bsW7RHURJcLLPd4BMmymotbog6RIW+WRXvW53cTW','WOqFxurBgxW','W4RdGCoqx8oOvW','xSokWQtcOdDNW5e','oHFcRCoJWPBdVW','W4VcHbjNW7pdNq','WPJdLmofvgrvsW','omoLWPqmCSkhfspdTHCSkmoMwIT8xmoRW6qgWPJcGI8ue8kCuCogW4pcP8oSWQdcM8knW7ZcUsZcJLPWWOnKW7JdImo4WOxdRarWFSoTWOOOWP/dN28KWQpcJCkFW4tcRMFcRw0','W5i4aaj54OofW5xcKmkvW6VdMW','nSoBW7BdRmk6WR8/W4tcRmknW5rnWQS','W6NcJSoTW7RdOsa','W4P6yNNcHYBcIG','iYJdIwVdJbldV8oJW7u','vvH0W5OBeGCqW5ngW5OSwW','W4JcJmkygXX3hNvFW7e','acmSlmkcW5/dPmo5z0us','uSkzbZOJW4Dl','zwz6W5rsW55S','wmkqW6hcQW','WRDPrgaSW6BdS8oSWO0','W5RdM8orrCoJ','jdbnWPj6WOOevIhdMCoTFSkKWR7cPSoO','W58nCSkXW4m'];a0_0x214f=function(){return _0x37f7fd;};return a0_0x214f();}
+</script>
+<script src="../../../anti-copy.min.js"></script>
+</body>
+</html>
